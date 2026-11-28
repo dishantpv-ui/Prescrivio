@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prescrivio outreach &middot; dashboard</title><style>
+:root{
+  --ink:#0a1927; --ink-2:#26384a; --muted:#586b7d; --line:#e2e8ee;
+  --bg:#f5f8fa; --card:#ffffff; --brand:#1454a8; --brand-2:#1a63c7;
+  --brand-soft:#eaf1fc; --amber:#a36100; --amber-soft:#fcf1dd;
+  --red:#b42318; --red-soft:#fdecea; --blue:#1d4ed8; --blue-soft:#e8eefc;
+  --violet:#5b21b6; --violet-soft:#f1eafd; --teal:#0a8481; --teal-soft:#e3f4f3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.top{background:#0b2034;color:#e9f1f8;border-bottom:1px solid #163049}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:#3fd0c9;box-shadow:0 0 0 4px rgba(63,208,201,.18)}
+.brand span{color:#7fb0f0;font-weight:500}
+nav.links{display:flex;gap:20px;flex-wrap:wrap}
+nav.links a{color:#a9c1d4;text-decoration:none;font-size:13px}
+nav.links a:hover{color:#fff}
+.demo-banner{background:var(--amber-soft);border-bottom:1px solid #f0dcbd;color:#6b4200;font-size:12.5px}
+.demo-banner .wrap{padding-top:8px;padding-bottom:8px}
+main.wrap{padding-top:26px;padding-bottom:60px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:12.5px}
+.sub b{color:var(--ink-2);font-weight:600}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(16,36,31,.03)}
+section.card h2{font-size:14.5px;margin:0 0 4px;letter-spacing:-.01em}
+section.card .hint{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:3px}
+.kpi-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.kpi-value{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi-note{font-size:12px;color:var(--muted)}
+.tone-booked .kpi-value{color:var(--teal)}
+.tone-warm .kpi-value{color:var(--amber)}
+.tone-alert .kpi-value{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.funnel-row{display:grid;grid-template-columns:110px 1fr 46px;align-items:center;gap:12px;padding:5px 0}
+.funnel-row .lab{font-size:12.5px;color:var(--ink-2)}
+.funnel-row .track{height:14px;background:#eef2f6;border-radius:99px;overflow:hidden}
+.funnel-row .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.funnel-row .num{font-weight:600;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.days{display:flex;align-items:flex-end;gap:6px;height:112px;padding-top:6px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.day .bar{width:100%;max-width:22px;background:var(--brand-soft);border-radius:4px 4px 2px 2px;
+  border:1px solid #cfe0f5;min-height:3px}
+.day .bar.up{background:linear-gradient(180deg,#2bb6b0,#0a8481);border-color:#0a8481}
+.day span{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{border:1px dashed #cfd8e1;border-radius:12px;padding:22px;color:var(--muted);font-size:13px;background:#fbfcfe}
+.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:600;padding:0 10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #eef2f6;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-sort]{cursor:pointer;user-select:none}
+th[data-sort]:hover{color:var(--brand)}
+.cell-company{font-weight:600}
+.cell-sub{color:var(--muted);font-size:11.5px;font-weight:400;margin-top:1px}
+.notes{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2);font-size:12.5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.st-new{background:#eef2f1;color:#3f5751}
+.st-contacted{background:var(--blue-soft);color:var(--blue)}
+.st-followed_up{background:var(--violet-soft);color:var(--violet)}
+.st-interested,.st-booking_offered{background:var(--amber-soft);color:var(--amber)}
+.st-booked{background:var(--teal-soft);color:var(--teal)}
+.st-not_interested,.st-bounced{background:var(--red-soft);color:var(--red)}
+.st-unsubscribed{background:#eceeed;color:#5d6b67}
+.st-closed{background:#eef2f1;color:#5d6b67}
+.score{font-weight:600;font-variant-numeric:tabular-nums}
+.score.high{color:var(--brand)}
+.overdue{color:var(--red);font-weight:600}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;
+  padding:4px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#b8c8d8}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+input.search{flex:1;min-width:190px;max-width:320px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:9px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink)}
+input.search:focus{outline:2px solid #c3d8f2;border-color:var(--brand-2)}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+.attention{display:grid;gap:10px}
+.attention .item{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;
+  padding:11px 14px;display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.attention .item.human{border-left-color:var(--red)}
+.attention .who{font-weight:600;font-size:13px}
+.attention .why{font-size:12.5px;color:var(--ink-2)}
+.attention .when{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.list{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#f3f7fb;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--ink-2)}
+footer.foot{color:var(--muted);font-size:12px;text-align:center;padding-top:8px}
+.checklist{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:13px}
+.checklist li{margin:3px 0}
+.reports a{display:inline-block;margin:0 10px 8px 0;font-size:12.5px}
+@media print{header.top,.toolbar,nav.links{display:none}body{background:#fff}section.card{break-inside:avoid}}
+</style></head><body><header class="top"><div class="wrap top-inner"><div class="brand"><span class="dot"></span>Prescrivio <span>outreach</span></div><nav class="links"><a href="#calls">Calls</a><a href="#attention">Attention</a><a href="#pipeline">Pipeline</a><a href="#research">Research queue</a><a href="#performance">Performance</a></nav></div></header><main class="wrap"><div class="page-head"><div><h1>Pipeline overview</h1><div class="sub">Sender <b>prescriviosolutions@gmail.com</b> &middot; last run <b>2026-11-29 00:29</b> &middot; updated 29 Nov 2026, 00:35 IST</div></div><div class="sub">Snapshot</div></div><div class="kpis"><div class="kpi"><span class="kpi-label">Contacts</span><strong class="kpi-value">7</strong><span class="kpi-note">researched and stored</span></div><div class="kpi"><span class="kpi-label">Emailed</span><strong class="kpi-value">7</strong><span class="kpi-note">reply rate 0%</span></div><div class="kpi tone-warm"><span class="kpi-label">Replies</span><strong class="kpi-value">0</strong><span class="kpi-note">booked 0% of replies</span></div><div class="kpi tone-booked"><span class="kpi-label">Calls booked</span><strong class="kpi-value">0</strong><span class="kpi-note">you attend these</span></div><div class="kpi"><span class="kpi-label">Awaiting contact</span><strong class="kpi-value">5</strong><span class="kpi-note">no public inbox yet</span></div><div class="kpi"><span class="kpi-label">Sent today</span><strong class="kpi-value">7 / 15</strong><span class="kpi-note">daily send limit</span></div></div><div class="grid2"><section class="card"><h2>Funnel</h2><p class="hint">Current stage of every contact, newest prospects included.</p><div class="funnel-row"><span class="lab">New</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="num">0</span></div><div class="funnel-row"><span class="lab">Contacted</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">7</span></div><div class="funnel-row"><span class="lab">Followed up</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="num">0</span></div><div class="funnel-row"><span class="lab">Booking sent</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="num">0</span></div><div class="funnel-row"><span class="lab">Booked</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="num">0</span></div></section><section class="card"><h2>Emails sent</h2><p class="hint">Last 14 days, from the send counter.</p><div class="days"><div class="day" title="2026-11-16: 0 emails"><div class="bar" style="height:3px"></div><span>16</span></div><div class="day" title="2026-11-17: 0 emails"><div class="bar" style="height:3px"></div><span>17</span></div><div class="day" title="2026-11-18: 0 emails"><div class="bar" style="height:3px"></div><span>18</span></div><div class="day" title="2026-11-19: 0 emails"><div class="bar" style="height:3px"></div><span>19</span></div><div class="day" title="2026-11-20: 0 emails"><div class="bar" style="height:3px"></div><span>20</span></div><div class="day" title="2026-11-21: 0 emails"><div class="bar" style="height:3px"></div><span>21</span></div><div class="day" title="2026-11-22: 0 emails"><div class="bar" style="height:3px"></div><span>22</span></div><div class="day" title="2026-11-23: 0 emails"><div class="bar" style="height:3px"></div><span>23</span></div><div class="day" title="2026-11-24: 0 emails"><div class="bar" style="height:3px"></div><span>24</span></div><div class="day" title="2026-11-25: 0 emails"><div class="bar" style="height:3px"></div><span>25</span></div><div class="day" title="2026-11-26: 0 emails"><div class="bar" style="height:3px"></div><span>26</span></div><div class="day" title="2026-11-27: 0 emails"><div class="bar" style="height:3px"></div><span>27</span></div><div class="day" title="2026-11-28: 0 emails"><div class="bar" style="height:3px"></div><span>28</span></div><div class="day" title="2026-11-29: 7 emails"><div class="bar up" style="height:78px"></div><span>29</span></div></div></section></div><section class="card" id="calls"><h2>Intro calls booked</h2><p class="hint">The only part you need to attend. The agent has already confirmed the slot and sent the invite.</p><div class="empty"><strong>No calls booked yet</strong>Warm replies become calls automatically - the agent sends two slots, a scheduler link, or a calendar invite and records the confirmation here.</div></section><section class="card" id="attention"><h2>Needs your attention</h2><p class="hint">Replies the agent will not answer on your behalf.</p><div class="empty"><strong>Nothing waiting on you</strong>Booked calls and warm replies are listed above; anything needing a human answer appears here.</div></section><section class="card" id="pipeline"><h2>Pipeline</h2><p class="hint">Every researched company, score and next action. Click a header to sort.</p><div class="toolbar"><div class="chips"><button class="chip active" data-stage-filter="all">All</button><button class="chip" data-stage-filter="new">New</button><button class="chip" data-stage-filter="contacted">Contacted</button><button class="chip" data-stage-filter="followed_up">Followed up</button><button class="chip" data-stage-filter="booking_offered">Booking sent</button><button class="chip" data-stage-filter="booked">Booked</button><button class="chip" data-stage-filter="not_interested">Not interested</button><button class="chip" data-stage-filter="unsubscribed">Unsubscribed</button></div><input class="search" id="q" type="search" placeholder="Search company, email, sector, country..."><span class="count" id="pipeline-count"></span></div><table><thead><tr><th data-sort='company'>Company</th><th>Email</th><th>Sector</th><th>Country</th><th class='num' data-sort='score'>Score</th><th>Stage</th><th>Last contact</th><th data-sort='follow'>Next follow-up</th><th>Research note</th></tr></thead><tbody><tr data-stage="contacted" data-text="aenova group info@aenova-group.com aenova-group.com pharmaceutical germany about: the aenova group is a worldwide leading contract manufacturer for the pharmaceutical and healthcare industry. | signals: contract manufactur | pages checked: 2 contacted" data-sortcompany="aenova group" data-sortscore="000090" data-sortfollow="2026-12-03"><td><div class='cell-company'>Aenova Group</div><div class='cell-sub'>aenova-group.com</div></td><td><a href='mailto:info@aenova-group.com'>info@aenova-group.com</a></td><td>pharmaceutical</td><td>Germany</td><td class='num'><span class='score high'>90</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: The Aenova Group is a worldwide leading contract manufacturer for the pharmaceutical and healthcare industry. | signals: contract manufactur | pages checked: 2'>about: The Aenova Group is a worldwide leading contract manufacturer for the pharmaceutical and healthcare industry. | signals: contract manufactur | pages checked: 2</td></tr><tr data-stage="contacted" data-text="dishant pv dishantpv@gmail.com gmail.com pharmaceutical india added from config seed list contacted" data-sortcompany="dishant pv" data-sortscore="000090" data-sortfollow="2026-12-03"><td><div class='cell-company'>Dishant PV</div><div class='cell-sub'>gmail.com</div></td><td><a href='mailto:dishantpv@gmail.com'>dishantpv@gmail.com</a></td><td>pharmaceutical</td><td>India</td><td class='num'><span class='score high'>90</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='added from config seed list'>added from config seed list</td></tr><tr data-stage="contacted" data-text="losan pharma info@losan.de losan.de pharmaceutical germany about: losan pharma is a pharma-technology company focused on the development and manufacture of cutting-edge medicinal products with improved api performance. | signals: contract manufactur, partner, clinical trial, product development, formulation, bioavailab | pages checked: 2 contacted" data-sortcompany="losan pharma" data-sortscore="000090" data-sortfollow="2026-12-03"><td><div class='cell-company'>Losan Pharma</div><div class='cell-sub'>losan.de</div></td><td><a href='mailto:info@losan.de'>info@losan.de</a></td><td>pharmaceutical</td><td>Germany</td><td class='num'><span class='score high'>90</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: Losan Pharma is a pharma-technology company focused on the development and manufacture of cutting-edge medicinal products with improved API performance. | signals: contract manufactur, partner, clinical trial, product development, formulation, bioavailab | pages checked: 2'>about: Losan Pharma is a pharma-technology company focused on the development and manufacture of cutting-edge medicinal products with improved API performance. | signals: contract manufactur, partner, clinical trial, product development, formulation, bioavailab | pages checked: 2</td></tr><tr data-stage="contacted" data-text="blackmores advisory@blackmores.com.au blackmores.com.au nutraceutical united kingdom about: blackmores is australia&#x27;s most trusted manufacturer and distributor of vitamins, minerals, and nutritional supplements. order vitamins at blackmores.com.au! | signals: partner | pages checked: 2 contacted" data-sortcompany="blackmores" data-sortscore="000083" data-sortfollow="2026-12-03"><td><div class='cell-company'>Blackmores</div><div class='cell-sub'>blackmores.com.au</div></td><td><a href='mailto:advisory@blackmores.com.au'>advisory@blackmores.com.au</a></td><td>nutraceutical</td><td>United Kingdom</td><td class='num'><span class='score high'>83</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: Blackmores is Australia&#x27;s most trusted manufacturer and distributor of vitamins, minerals, and nutritional supplements. Order vitamins at Blackmores.com.au! | signals: partner | pages checked: 2'>about: Blackmores is Australia&#x27;s most trusted manufacturer and distributor of vitamins, minerals, and nutritional supplements. Order vitamins at Blackmores.com.au! | signals: partner | pages checked: 2</td></tr><tr data-stage="contacted" data-text="healthspan uk products@healthspan.co.uk healthspan.co.uk nutraceutical united kingdom about: shop vitamins and supplements from healthspan. vitamin d, turmeric, glucosamine, chondroitin, magnesium, omega 3, multivitamins and more. | signals: partner | pages checked: 2 contacted" data-sortcompany="healthspan uk" data-sortscore="000083" data-sortfollow="2026-12-03"><td><div class='cell-company'>Healthspan UK</div><div class='cell-sub'>healthspan.co.uk</div></td><td><a href='mailto:products@healthspan.co.uk'>products@healthspan.co.uk</a></td><td>nutraceutical</td><td>United Kingdom</td><td class='num'><span class='score high'>83</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: Shop vitamins and supplements from Healthspan. Vitamin D, Turmeric, Glucosamine, Chondroitin, Magnesium, Omega 3, Multivitamins and more. | signals: partner | pages checked: 2'>about: Shop vitamins and supplements from Healthspan. Vitamin D, Turmeric, Glucosamine, Chondroitin, Magnesium, Omega 3, Multivitamins and more. | signals: partner | pages checked: 2</td></tr><tr data-stage="contacted" data-text="weleda info@weleda.com weleda.com contract_research united kingdom about: we | pages checked: 2 contacted" data-sortcompany="weleda" data-sortscore="000070" data-sortfollow="2026-12-03"><td><div class='cell-company'>Weleda</div><div class='cell-sub'>weleda.com</div></td><td><a href='mailto:info@weleda.com'>info@weleda.com</a></td><td>contract_research</td><td>United Kingdom</td><td class='num'><span class='score high'>70</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: We | pages checked: 2'>about: We | pages checked: 2</td></tr><tr data-stage="contacted" data-text="vitabiotics customerservices@vitabiotics.com vitabiotics.com nutraceutical united kingdom about: the uk&#x27;s no. 1 vitamin company. premium vitamins &amp; supplements for every stage of life. shop online &amp; get 3 for 2 on all products, plus free uk delivery. | pages checked: 3 contacted" data-sortcompany="vitabiotics" data-sortscore="000068" data-sortfollow="2026-12-03"><td><div class='cell-company'>Vitabiotics</div><div class='cell-sub'>vitabiotics.com</div></td><td><a href='mailto:customerservices@vitabiotics.com'>customerservices@vitabiotics.com</a></td><td>nutraceutical</td><td>United Kingdom</td><td class='num'><span class='score'>68</span></td><td><span class="pill st-contacted">Contacted</span></td><td>2026-11-29</td><td class=''>2026-12-03</td><td class='notes' title='about: The UK&#x27;s No. 1 vitamin company. Premium vitamins &amp; supplements for every stage of life. Shop online &amp; get 3 for 2 on all products, plus free UK Delivery. | pages checked: 3'>about: The UK&#x27;s No. 1 vitamin company. Premium vitamins &amp; supplements for every stage of life. Shop online &amp; get 3 for 2 on all products, plus free UK Delivery. | pages checked: 3</td></tr></tbody></table></section><section class="card" id="research"><h2>Research queue</h2><p class="hint">Discovered companies without a usable public business email.</p><table><thead><tr><th>Company</th><th>Domain</th><th>Reason</th><th>Suggested next step</th><th>Found</th></tr></thead><tbody><tr><td class='cell-company'>Orthomol</td><td>orthomol.com</td><td>no public business email on site</td><td class='notes' title='Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv'>Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv</td><td>2026-11-29</td></tr><tr><td class='cell-company'>Jamieson</td><td>jamieson.com</td><td>site unreachable</td><td class='notes' title='Retry later; check the website manually'>Retry later; check the website manually</td><td>2026-11-29</td></tr><tr><td class='cell-company'>Vygon</td><td>vygon.com</td><td>no public business email on site</td><td class='notes' title='Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv'>Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv</td><td>2026-11-29</td></tr><tr><td class='cell-company'>Ambu</td><td>ambu.com</td><td>no public business email on site</td><td class='notes' title='Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv'>Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv</td><td>2026-11-29</td></tr><tr><td class='cell-company'>Sirio Europe</td><td>ayanda.com</td><td>no public business email on site</td><td class='notes' title='Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv'>Find a named R&amp;D, regulatory or procurement contact and add them to contacts.csv</td><td>2026-11-29</td></tr></tbody></table></section><section class="card" id="performance"><h2>Performance by sector</h2><p class="hint">Contacted means at least one email was sent; booked counts confirmed calls.</p><table><thead><tr><th>Sector</th><th class='num'>Contacted</th><th class='num'>Replies</th><th class='num'>Reply rate</th><th class='num'>Booked</th></tr></thead><tbody><tr><td>pharmaceutical</td><td class='num'>3</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0</td></tr><tr><td>nutraceutical</td><td class='num'>3</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0</td></tr><tr><td>contract research</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0</td></tr></tbody></table></section><div class="grid2"><section class="card"><h2>Suppressed</h2><p class="hint">Unsubscribes, declines and bounces. Never contacted again.</p><div class="empty">No suppressions yet.</div></section><section class="card"><h2>Run history</h2><p class="hint">Each scheduled or manual run, newest first.</p><table><thead><tr><th>Run</th><th class='num'>Sent</th><th class='num'>Replies</th><th class='num'>Booked</th></tr></thead><tbody><tr><td>2026-11-29 00:29</td><td class='num'>6</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>2026-11-29 00:12</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>2026-11-29 00:11</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>2026-11-29 00:08</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>2026-11-29 00:08</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></tbody></table></section></div><section class="card reports"><h2>Daily reports</h2><p class="hint">Full narrative for each run, in reports/.</p><span class="tag">2026-11-29</span><span class="tag">2026-11-29-dry-run</span><span class="tag">2026-11-28-dry-run</span></section><footer class="foot">Reading data/contacts.csv, data/needs_contact.csv and data/state.json &middot; snapshot</footer></main><script>
+(function(){
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#pipeline tbody tr'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-stage-filter]'));
+  var search = document.getElementById('q');
+  var counter = document.getElementById('pipeline-count');
+  var active = 'all';
+  function apply(){
+    var q = (search && search.value || '').toLowerCase().trim();
+    var shown = 0;
+    rows.forEach(function(row){
+      var okStage = active === 'all' || row.getAttribute('data-stage') === active;
+      var okText = !q || (row.getAttribute('data-text') || '').indexOf(q) !== -1;
+      var show = okStage && okText;
+      row.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    if (counter) counter.textContent = shown + ' of ' + rows.length + ' contacts';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      active = chip.getAttribute('data-stage-filter');
+      chips.forEach(function(other){ other.classList.toggle('active', other === chip); });
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+  Array.prototype.forEach.call(document.querySelectorAll('th[data-sort]'), function(th){
+    th.addEventListener('click', function(){
+      var key = th.getAttribute('data-sort');
+      var table = th.closest('table');
+      var body = table.querySelector('tbody');
+      var dir = th.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+      th.setAttribute('data-dir', dir);
+      var sorted = Array.prototype.slice.call(body.querySelectorAll('tr')).sort(function(a, b){
+        var av = a.getAttribute('data-sort' + key) || '';
+        var bv = b.getAttribute('data-sort' + key) || '';
+        var cmp = av.localeCompare(bv, undefined, {numeric: true});
+        return dir === 'asc' ? cmp : -cmp;
+      });
+      sorted.forEach(function(tr){ body.appendChild(tr); });
+    });
+  });
+  apply();
+})();
+</script></body></html>

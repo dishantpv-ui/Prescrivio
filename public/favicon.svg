@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prescrivio Solution’s">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A63C7"/>
+      <stop offset="1" stop-color="#0E9E9A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0A1B2D"/>
+  <path d="M32 10 50.5 20.5v23L32 54 13.5 43.5v-23z" fill="none" stroke="url(#g)" stroke-width="2.4"/>
+  <path d="M25 43V22h8.2c4.6 0 7.5 2.7 7.5 6.9s-2.9 7-7.5 7H29.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44.6" cy="19.9" r="3.1" fill="#0E9E9A"/>
+</svg>

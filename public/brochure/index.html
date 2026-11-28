@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Brochure 2026 — Prescrivio Solution’s Limited</title>
+<meta name="description" content="Company brochure for Prescrivio Solution’s Limited: about us, scientific services, sectors and quality, why choose us, and how we work on a collaboration basis.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --navy: #061a2b;
+    --navy-2: #0b263c;
+    --navy-3: #103049;
+    --teal: #14b8ab;
+    --teal-deep: #0b8a81;
+    --blue: #2f7df6;
+    --ink: #0a1b2a;
+    --ink-2: #33495d;
+    --muted: #5b7186;
+    --muted-2: #7e93a6;
+    --line: #e2e9f0;
+    --paper: #f4f7fa;
+    --white: #fff;
+    --display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #e6ecf1;
+    font-family: var(--body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------------------------------------------------------- screen shell */
+  .toolbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 22px;
+    background: rgba(6, 26, 43, .95);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    color: #fff;
+    backdrop-filter: blur(10px);
+  }
+  .toolbar__brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .toolbar__brand svg { width: 26px; height: 26px; color: #fff; flex: none; }
+  .toolbar__name {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    line-height: 1.1;
+  }
+  .toolbar__name span {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--body);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .55);
+  }
+  .toolbar__actions { display: flex; align-items: center; gap: 14px; }
+  .toolbar__hint { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .48); }
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #04151f;
+    font-family: var(--body);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #3fd3c5; }
+  .print-btn svg { width: 15px; height: 15px; }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 86px 18px 60px;
+  }
+
+  /* ---------------------------------------------------------------- sheet */
+  .sheet {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.6;
+    box-shadow: 0 30px 70px -34px rgba(6, 26, 43, .5), 0 2px 0 rgba(6, 26, 43, .04);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .pad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 15mm 17mm 12mm;
+  }
+
+  .runhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10mm;
+    padding-bottom: 3mm;
+    border-bottom: .25mm solid var(--line);
+    font-size: 6.6pt;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .runhead b { color: var(--ink); font-weight: 600; letter-spacing: .15em; }
+  .runhead--dark { border-color: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .42); }
+  .runhead--dark b { color: #fff; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.6mm;
+    font-size: 6.6pt;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7mm;
+    height: .5mm;
+    background: var(--teal);
+  }
+  .eyebrow--dark { color: #6fe4d8; }
+
+  h2.page-title {
+    margin: 5mm 0 3mm;
+    font-family: var(--display);
+    font-size: 25pt;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -.024em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .page-title em { font-style: normal; color: var(--teal-deep); }
+  .sheet--dark h2.page-title { color: #fff; }
+  .sheet--dark .page-title em { color: #6fe4d8; }
+
+  .lede { font-size: 10pt; line-height: 1.58; color: var(--ink-2); margin: 0; }
+  p { margin: 0 0 2.6mm; }
+  p:last-child { margin-bottom: 0; }
+  .copy p { font-size: 8.8pt; line-height: 1.62; color: #4b6174; }
+  .copy .lede { font-size: 9.8pt; color: var(--ink-2); }
+
+  .pagefoot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-top: auto;
+    padding-top: 4mm;
+    border-top: .25mm solid var(--line);
+    font-size: 6.3pt;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #90a4b5;
+  }
+  .sheet--dark .pagefoot { border-color: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .4); }
+  .pagefoot b { font-weight: 600; color: var(--ink); letter-spacing: .14em; }
+  .sheet--dark .pagefoot b { color: #fff; }
+
+  /* ---------------------------------------------------------------- cover */
+  .cover__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(.82);
+  }
+  .cover__wash {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 84% 6%, rgba(20, 184, 171, .28), transparent 55%),
+      linear-gradient(168deg, rgba(6, 26, 43, .94) 0%, rgba(6, 26, 43, .7) 44%, rgba(4, 20, 33, .96) 100%);
+  }
+  .cover__rule { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 2.2mm; background: var(--teal); }
+  .cover__molecule {
+    position: absolute;
+    right: -34mm;
+    top: 30mm;
+    width: 148mm;
+    height: 148mm;
+    opacity: .45;
+  }
+  .cover__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 17mm 18mm 14mm;
+    color: #fff;
+  }
+  .cover__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10mm; }
+  .brand { display: flex; align-items: center; gap: 3.6mm; color: #fff; text-decoration: none; }
+  .brand svg { width: 12mm; height: 12mm; flex: none; }
+  .brand__name {
+    display: block;
+    font-family: var(--display);
+    font-size: 14pt;
+    font-weight: 600;
+    letter-spacing: .2em;
+    line-height: 1;
+  }
+  .brand__tag {
+    display: block;
+    margin-top: 2.2mm;
+    font-size: 7.2pt;
+    font-weight: 400;
+    letter-spacing: .16em;
+    color: rgba(255, 255, 255, .62);
+  }
+  .cover__edition {
+    padding: 2.4mm 4mm;
+    border: .25mm solid rgba(255, 255, 255, .28);
+    border-radius: 999px;
+    font-size: 6.6pt;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .8);
+    white-space: nowrap;
+  }
+  .cover__mid { margin-top: 47mm; max-width: 154mm; }
+  .cover__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 3mm;
+    font-size: 6.8pt;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #8bf0e4;
+  }
+  .cover__kicker::before { content: ""; width: 9mm; height: .5mm; background: #8bf0e4; }
+  .cover h1 {
+    margin: 6mm 0 6mm;
+    font-family: var(--display);
+    font-size: 39pt;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    color: #fff;
+  }
+  .cover h1 em { font-style: normal; color: #7defe2; }
+  .cover__lede {
+    max-width: 116mm;
+    margin: 0;
+    font-size: 10pt;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, .78);
+  }
+  .cover__stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 4mm;
+    margin-top: 11mm;
+    padding-bottom: 6mm;
+    border-bottom: .25mm solid rgba(255, 255, 255, .18);
+  }
+  .cover__stats b {
+    display: block;
+    font-family: var(--display);
+    font-size: 16pt;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  .cover__stats b em { font-style: normal; color: #7defe2; }
+  .cover__stats span {
+    display: block;
+    margin-top: 1.8mm;
+    font-size: 6.4pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .5);
+  }
+  .cover__foot {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1.15fr .9fr .8fr;
+    gap: 7mm;
+    padding-top: 6mm;
+  }
+  .cover__foot span {
+    display: block;
+    font-size: 6.2pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .42);
+    margin-bottom: 1.6mm;
+  }
+  .cover__foot b,
+  .cover__foot a {
+    display: block;
+    font-size: 8.8pt;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fff;
+    text-decoration: none;
+  }
+  .cover__note {
+    margin-top: 5mm;
+    font-size: 7.2pt;
+    letter-spacing: .04em;
+    color: rgba(255, 255, 255, .55);
+  }
+  .cover__note b { color: #8bf0e4; font-weight: 600; }
+
+  /* -------------------------------------------------------------- contents */
+  .contents {
+    display: flex;
+    align-items: baseline;
+    gap: 5mm;
+    margin-top: 5mm;
+    padding: 3mm 0;
+    border-top: .25mm solid var(--line);
+    border-bottom: .25mm solid var(--line);
+  }
+  .contents > span {
+    flex: none;
+    font-size: 6.2pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .contents ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6mm 5mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contents li {
+    margin: 0;
+    font-size: 7pt;
+    letter-spacing: .02em;
+    color: var(--ink-2);
+  }
+  .contents li b { margin-right: 1.4mm; font-weight: 600; color: var(--teal-deep); }
+
+  /* --------------------------------------------------------------- about */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: 9mm;
+    margin-top: 6mm;
+    align-items: start;
+  }
+  .about-figure {
+    margin: 0;
+    border-radius: 1.6mm;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .about-figure img { display: block; width: 100%; height: 73mm; object-fit: cover; }
+  .about-figure figcaption {
+    padding: 3mm 3.5mm;
+    font-size: 6.9pt;
+    line-height: 1.5;
+    color: var(--muted);
+    border-top: .25mm solid var(--line);
+    background: #fff;
+  }
+  .about-figure figcaption b { display: block; color: var(--ink); font-weight: 600; letter-spacing: .04em; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+    margin-top: 7mm;
+    padding-top: 4mm;
+    border-top: .25mm solid var(--line);
+  }
+  .stat__value {
+    font-family: var(--display);
+    font-size: 21pt;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--ink);
+  }
+  .stat__value em { font-style: normal; color: var(--teal-deep); }
+  .stat__label {
+    display: block;
+    margin-top: 2mm;
+    font-size: 6.8pt;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .mission {
+    padding: 5mm 5.5mm;
+    border-radius: 1.6mm;
+    background: var(--paper);
+    border: .25mm solid #e7eef5;
+  }
+  .mission h3 {
+    margin: 0 0 1.6mm;
+    font-family: var(--display);
+    font-size: 9.6pt;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--ink);
+  }
+  .mission p { margin: 0; font-size: 7.9pt; line-height: 1.6; color: #50677a; }
+  .values-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4mm;
+    margin-top: 5mm;
+  }
+  .values-line span {
+    padding: 1.5mm 3.2mm;
+    border: .25mm solid var(--line);
+    border-radius: 999px;
+    font-size: 6.8pt;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .values-line span:first-child { border-color: #bfe9e4; background: #f0fbf9; color: var(--teal-deep); }
+
+  /* ------------------------------------------------------------ services */
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm 9mm;
+    margin-top: 6mm;
+  }
+  .svc { padding-top: 3.2mm; border-top: .45mm solid var(--ink); }
+  .svc__no {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 6.4pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    color: var(--teal-deep);
+  }
+  .svc__no i {
+    font-style: normal;
+    color: #a8b8c6;
+    font-weight: 500;
+    letter-spacing: .12em;
+  }
+  .svc h3 {
+    margin: 2.2mm 0 1.3mm;
+    font-family: var(--display);
+    font-size: 11.2pt;
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -.012em;
+    color: var(--ink);
+  }
+  .svc p { margin: 0 0 2mm; font-size: 8.1pt; line-height: 1.55; color: #536a7d; }
+  .svc__tags { font-size: 6.8pt; line-height: 1.5; letter-spacing: .03em; color: var(--muted-2); }
+  .svc__tags b { color: var(--ink); font-weight: 600; }
+  .services-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8mm;
+    margin-top: 6mm;
+    padding: 4.4mm 5.5mm;
+    border-radius: 1.6mm;
+    background: var(--navy);
+    color: rgba(255, 255, 255, .72);
+    font-size: 7.9pt;
+    line-height: 1.55;
+  }
+  .services-note b { color: #fff; font-weight: 600; }
+  .services-note span:last-child {
+    flex: none;
+    font-size: 6.4pt;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #7defe2;
+  }
+
+  /* ------------------------------------------------------- sectors + QA */
+  .sector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 9mm;
+    margin-top: 6mm;
+  }
+  .sector {
+    display: grid;
+    grid-template-columns: 6.5mm 1fr;
+    gap: 0 2.4mm;
+    padding: 4mm 0;
+    border-top: .25mm solid var(--line);
+  }
+  .sector__no {
+    font-family: var(--display);
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--teal-deep);
+    padding-top: .4mm;
+  }
+  .sector h3 {
+    margin: 0 0 1mm;
+    font-family: var(--display);
+    font-size: 9pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .sector p { margin: 0; font-size: 7.3pt; line-height: 1.5; color: var(--muted); }
+
+  .quality-panel {
+    margin-top: 7mm;
+    padding: 6.2mm 6mm 5.6mm;
+    border-radius: 1.6mm;
+    background: var(--navy);
+    color: rgba(255, 255, 255, .68);
+  }
+  .quality-panel__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: .25mm solid rgba(255, 255, 255, .16);
+  }
+  .quality-panel h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 11pt;
+    font-weight: 600;
+    color: #fff;
+  }
+  .quality-panel__head span {
+    font-size: 6.2pt;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #7defe2;
+  }
+  .quality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.4mm 8mm;
+    margin-top: 3.6mm;
+  }
+  .quality h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 2mm;
+    margin: 0 0 .8mm;
+    font-family: var(--display);
+    font-size: 8.4pt;
+    font-weight: 600;
+    color: #fff;
+  }
+  .quality h4 b { font-size: 6.2pt; letter-spacing: .1em; color: #6fe4d8; }
+  .quality p { margin: 0; font-size: 7.2pt; line-height: 1.5; color: rgba(255, 255, 255, .56); }
+  .quality-note {
+    margin-top: 3.6mm;
+    padding-top: 3mm;
+    border-top: .25mm solid rgba(255, 255, 255, .16);
+    font-size: 6.8pt;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .48);
+  }
+
+  /* ----------------------------------------------------------- why dark */
+  .sheet--dark { background: var(--navy); color: rgba(255, 255, 255, .74); }
+  .sheet--dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(90% 60% at 90% 0%, rgba(20, 184, 171, .17), transparent 60%),
+      radial-gradient(70% 50% at 0% 100%, rgba(47, 125, 246, .14), transparent 65%);
+  }
+  .sheet--dark .pad { position: relative; z-index: 2; }
+  .sheet--dark .page-title { max-width: 160mm; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10mm;
+    margin-top: 7mm;
+  }
+  .why {
+    padding: 6.8mm 0 6.1mm;
+    border-top: .25mm solid rgba(255, 255, 255, .14);
+    display: grid;
+    grid-template-columns: 8.5mm 1fr;
+    gap: 0 2.6mm;
+  }
+  .why__no {
+    font-family: var(--display);
+    font-size: 7.6pt;
+    font-weight: 600;
+    letter-spacing: .05em;
+    color: #6fe4d8;
+    padding-top: .6mm;
+  }
+  .why h3 {
+    margin: 0 0 1.1mm;
+    font-family: var(--display);
+    font-size: 9.4pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+  }
+  .why p { margin: 0; font-size: 7.7pt; line-height: 1.52; color: rgba(255, 255, 255, .6); }
+  .why-panel {
+    margin-top: 8mm;
+    padding: 5.6mm 6mm 5.2mm;
+    border: .25mm solid rgba(255, 255, 255, .13);
+    border-radius: 1.6mm;
+    background: rgba(255, 255, 255, .045);
+  }
+  .why-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+    padding-bottom: 4.4mm;
+    border-bottom: .25mm solid rgba(255, 255, 255, .12);
+  }
+  .why-stats b {
+    display: block;
+    font-family: var(--display);
+    font-size: 16pt;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  .why-stats b em { font-style: normal; color: #6fe4d8; }
+  .why-stats span { display: block; margin-top: 1.5mm; font-size: 6.5pt; line-height: 1.4; color: rgba(255, 255, 255, .5); }
+  .why-quote {
+    margin-top: 4.4mm;
+    display: flex;
+    align-items: flex-start;
+    gap: 3.5mm;
+    font-family: var(--display);
+    font-size: 9.6pt;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: rgba(255, 255, 255, .82);
+  }
+  .why-quote svg { width: 5mm; height: 5mm; flex: none; color: #6fe4d8; margin-top: .4mm; }
+  .why-cta {
+    margin-top: 4mm;
+    padding-top: 3.4mm;
+    border-top: .25mm solid rgba(255, 255, 255, .12);
+    font-size: 7.5pt;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .6);
+  }
+  .why-cta b { color: #fff; font-weight: 600; }
+  .why-cta a { color: #7defe2; text-decoration: none; }
+
+  /* ------------------------------------------------------- collaboration */
+  .collab-intro {
+    display: grid;
+    grid-template-columns: 1.18fr .82fr;
+    gap: 9mm;
+    margin-top: 5mm;
+    align-items: stretch;
+  }
+  .collab-intro figure { margin: 0; border-radius: 1.6mm; overflow: hidden; position: relative; min-height: 55mm; }
+  .collab-intro figure img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .collab-intro figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 26, 43, 0) 40%, rgba(6, 26, 43, .75));
+  }
+  .collab-intro figure figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 4mm;
+    right: 4mm;
+    bottom: 3.4mm;
+    font-size: 6.8pt;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, .8);
+  }
+  .collab-intro figure figcaption b { display: block; color: #fff; font-weight: 600; }
+  .collab-models {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5mm;
+    margin-top: 6mm;
+  }
+  .model {
+    padding: 4.2mm 4.8mm;
+    border: .25mm solid var(--line);
+    border-radius: 1.6mm;
+    background: #fff;
+  }
+  .model h3 {
+    display: flex;
+    align-items: center;
+    gap: 2.4mm;
+    margin: 0 0 1.4mm;
+    font-family: var(--display);
+    font-size: 9.2pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .model h3::before {
+    content: "";
+    width: 2.2mm;
+    height: 2.2mm;
+    flex: none;
+    border-radius: .5mm;
+    background: var(--teal);
+  }
+  .model p { margin: 0; font-size: 7.7pt; line-height: 1.52; color: #536a7d; }
+  .collab-steps {
+    margin-top: 6mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: .45mm solid var(--ink);
+    padding-top: 3.6mm;
+  }
+  .step { padding-right: 5mm; }
+  .step:last-child { padding-right: 0; }
+  .step__no { font-size: 6.4pt; font-weight: 600; letter-spacing: .18em; color: var(--teal-deep); }
+  .step h4 { margin: 1.4mm 0 1mm; font-family: var(--display); font-size: 8.8pt; font-weight: 600; color: var(--ink); }
+  .step p { margin: 0; font-size: 7.3pt; line-height: 1.5; color: var(--muted); }
+  .collab-quote {
+    margin-top: 6mm;
+    padding: 4.6mm 5.5mm;
+    border-left: 1mm solid var(--teal);
+    background: #f0faf8;
+    font-family: var(--display);
+    font-size: 10.4pt;
+    line-height: 1.45;
+    letter-spacing: -.012em;
+    color: var(--ink);
+  }
+  .collab-quote span {
+    display: block;
+    margin-top: 1.6mm;
+    font-family: var(--body);
+    font-size: 6.6pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .collab-legal {
+    margin-top: 4mm;
+    font-size: 6.9pt;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .collab-legal b { color: var(--ink); font-weight: 600; }
+
+  /* ---------------------------------------------------------- engagement */
+  .engage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm 9mm;
+    margin-top: 6mm;
+  }
+  .engage {
+    display: grid;
+    grid-template-columns: 7mm 1fr;
+    gap: 0 2.6mm;
+    padding-top: 3.4mm;
+    border-top: .25mm solid var(--line);
+  }
+  .engage__no {
+    font-family: var(--display);
+    font-size: 10pt;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--teal-deep);
+  }
+  .engage h3 {
+    margin: 0 0 1mm;
+    font-family: var(--display);
+    font-size: 9pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .engage p { margin: 0; font-size: 7.5pt; line-height: 1.52; color: var(--muted); }
+
+  .deliverables {
+    margin-top: 6mm;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 7mm;
+    padding: 5mm 5.5mm;
+    border-radius: 1.6mm;
+    background: var(--paper);
+    border: .25mm solid #e7eef5;
+  }
+  .deliverables h3 {
+    margin: 0 0 2.4mm;
+    font-family: var(--display);
+    font-size: 9.4pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .deliverables ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.4mm; }
+  .deliverables li {
+    position: relative;
+    margin: 0;
+    padding-left: 4mm;
+    font-size: 7.5pt;
+    line-height: 1.45;
+    color: #4b6174;
+  }
+  .deliverables li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.5mm;
+    width: 1.6mm;
+    height: 1.6mm;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .deliverables li b { color: var(--ink); font-weight: 600; }
+  .governance {
+    padding-left: 5.5mm;
+    border-left: .25mm solid #dbe5ee;
+  }
+  .governance p { margin: 0 0 2mm; font-size: 7.4pt; line-height: 1.55; color: #536a7d; }
+  .governance p b { color: var(--ink); font-weight: 600; }
+
+  .format-table {
+    width: 100%;
+    margin-top: 5mm;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+  }
+  .format-table caption {
+    caption-side: top;
+    margin-bottom: 2mm;
+    text-align: left;
+    font-size: 6.2pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .format-table th {
+    padding: 0 4mm 2mm 0;
+    text-align: left;
+    font-size: 6.2pt;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    border-bottom: .35mm solid var(--ink);
+  }
+  .format-table td {
+    padding: 2.6mm 4mm 2.6mm 0;
+    vertical-align: top;
+    line-height: 1.5;
+    color: #536a7d;
+    border-bottom: .25mm solid var(--line);
+  }
+  .format-table td:first-child {
+    width: 32mm;
+    font-family: var(--display);
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .format-table td:last-child { padding-right: 0; }
+
+  /* -------------------------------------------------------------- contact */
+  .contact-head { margin-top: 20mm; max-width: 152mm; }
+  .contact-head h2 { font-size: 29pt; margin: 4.5mm 0 4.5mm; }
+  .contact-head .lede { color: rgba(255, 255, 255, .7); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10mm;
+    margin-top: 9mm;
+  }
+  .contact-item {
+    padding: 4mm 0;
+    border-top: .25mm solid rgba(255, 255, 255, .14);
+    display: grid;
+    grid-template-columns: 6.5mm 1fr;
+    gap: 0 3mm;
+  }
+  .contact-item svg { width: 4.2mm; height: 4.2mm; color: #6fe4d8; margin-top: .6mm; }
+  .contact-item span {
+    display: block;
+    font-size: 6.2pt;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .42);
+    margin-bottom: 1mm;
+  }
+  .contact-item b, .contact-item a, .contact-item p {
+    display: block;
+    margin: 0;
+    font-size: 8.8pt;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #fff;
+    text-decoration: none;
+  }
+  .contact-item small { display: block; margin-top: .8mm; font-size: 7pt; line-height: 1.45; color: rgba(255, 255, 255, .48); }
+  .contact-cta {
+    margin-top: 10mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10mm;
+    padding: 4.4mm 5.5mm;
+    border: .25mm solid rgba(255, 255, 255, .18);
+    border-radius: 1.6mm;
+    background: rgba(255, 255, 255, .04);
+  }
+  .contact-cta p { margin: 0; font-size: 8pt; line-height: 1.55; color: rgba(255, 255, 255, .66); max-width: 106mm; }
+  .contact-cta p b { color: #fff; font-weight: 600; }
+  .contact-cta a {
+    flex: none;
+    padding: 2.8mm 5mm;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #04151f;
+    font-size: 7.8pt;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+  .next-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 8mm;
+    margin-top: 9mm;
+    padding-top: 4mm;
+    border-top: .25mm solid rgba(255, 255, 255, .14);
+  }
+  .next-steps div { padding-right: 2mm; }
+  .next-steps span {
+    font-family: var(--display);
+    font-size: 6.6pt;
+    font-weight: 600;
+    letter-spacing: .16em;
+    color: #6fe4d8;
+  }
+  .next-steps b {
+    display: block;
+    margin: 1.2mm 0 .8mm;
+    font-family: var(--display);
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #fff;
+  }
+  .next-steps p { margin: 0; font-size: 7.2pt; line-height: 1.5; color: rgba(255, 255, 255, .52); }
+  .contact-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-top: auto;
+    padding-top: 5mm;
+    border-top: .25mm solid rgba(255, 255, 255, .14);
+  }
+  .contact-foot .brand svg { width: 9mm; height: 9mm; }
+  .contact-foot .brand__name { font-size: 10pt; }
+  .contact-foot .brand__tag { font-size: 6.8pt; margin-top: 1.6mm; }
+  .contact-foot p { margin: 0; font-size: 6.6pt; line-height: 1.6; letter-spacing: .05em; text-align: right; color: rgba(255, 255, 255, .42); }
+  .contact-foot p b { color: rgba(255, 255, 255, .7); font-weight: 500; }
+
+  /* ---------------------------------------------------------------- print */
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .book { display: block; padding: 0; gap: 0; }
+    .sheet { height: 296.9mm; margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .sheet:last-child { break-after: auto; page-break-after: auto; }
+  }
+
+  @media screen and (max-width: 900px) {
+    .sheet { zoom: .68; }
+    .book { gap: 16px; padding: 80px 0 30px; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { zoom: .46; }
+    .toolbar__hint { display: none; }
+    .toolbar__brand svg { display: none; }
+  }
+  @media screen and (max-width: 440px) {
+    .sheet { zoom: .38; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar__brand">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 6.5 55 19.5v25L32 57.5 9 44.5v-25z" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M24 43V21h9c5 0 8.2 3 8.2 7.6 0 4.7-3.2 7.7-8.2 7.7h-4" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="44.6" cy="19.9" r="3.1" fill="#14b8ab"/>
+    </svg>
+    <span class="toolbar__name">PRESCRIVIO<span>Solution&rsquo;s Limited &middot; Company brochure 2026</span></span>
+  </div>
+  <div class="toolbar__actions">
+    <span class="toolbar__hint">A4 &middot; 8 pages</span>
+    <button class="print-btn" type="button" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+      Print / Save as PDF
+    </button>
+  </div>
+</div>
+
+<main class="book">
+
+  <!-- ============================================================ COVER -->
+  <section class="sheet sheet--cover" aria-label="Cover">
+    <img class="cover__img" src="/images/hero-laboratory.jpg" alt="Scientists working in a modern pharmaceutical research laboratory">
+    <div class="cover__wash"></div>
+    <div class="cover__rule"></div>
+    <svg class="cover__molecule" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+      <g stroke="rgba(255,255,255,.26)" stroke-width="1">
+        <path d="M120 180 300 90 470 190 430 380 240 410z"/>
+        <path d="M470 190 640 120 720 300 620 450 430 380"/>
+        <path d="M240 410 300 590 480 640 620 450"/>
+        <path d="M300 90 240 410M720 300 620 450M480 640 620 450"/>
+      </g>
+      <g fill="rgba(125,239,226,.8)">
+        <circle cx="120" cy="180" r="3.6"/><circle cx="300" cy="90" r="3.6"/><circle cx="470" cy="190" r="3.6"/>
+        <circle cx="430" cy="380" r="3.6"/><circle cx="240" cy="410" r="3.6"/><circle cx="640" cy="120" r="3.6"/>
+        <circle cx="720" cy="300" r="3.6"/><circle cx="620" cy="450" r="3.6"/><circle cx="300" cy="590" r="3.6"/>
+        <circle cx="480" cy="640" r="3.6"/>
+      </g>
+    </svg>
+
+    <div class="cover__inner">
+      <header class="cover__top">
+        <div class="brand">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6.5 55 19.5v25L32 57.5 9 44.5v-25z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M24 43V21h9c5 0 8.2 3 8.2 7.6 0 4.7-3.2 7.7-8.2 7.7h-4" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44.6" cy="19.9" r="3.1" fill="#14b8ab"/>
+          </svg>
+          <span>
+            <span class="brand__name">PRESCRIVIO</span>
+            <span class="brand__tag">Solution&rsquo;s Limited</span>
+          </span>
+        </div>
+        <span class="cover__edition">Company profile &middot; 2026</span>
+      </header>
+
+      <div class="cover__mid">
+        <span class="cover__kicker">Scientific research &amp; pharmaceutical services</span>
+        <h1>Advancing science.<br><em>Enabling innovation.</em></h1>
+        <p class="cover__lede">A multidisciplinary scientific research and pharmaceutical services company &mdash; partnering with organisations across preclinical research, analytical testing, biotechnology and product development.</p>
+
+        <div class="cover__stats">
+          <div><b>50<em>+</em></b><span>Scientific professionals</span></div>
+          <div><b>25<em>+</em></b><span>Years of experience</span></div>
+          <div><b>8</b><span>Service areas</span></div>
+          <div><b>10<em>+</em></b><span>Sectors supported</span></div>
+        </div>
+      </div>
+
+      <footer class="cover__foot">
+        <div>
+          <span>Email</span>
+          <a href="mailto:prescriviosolutions@gmail.com">prescriviosolutions@gmail.com</a>
+          <a href="tel:+918264209581">+91 82642 09581</a>
+        </div>
+        <div>
+          <span>Office</span>
+          <b>F-250, Phase 8B, Sector 74<br>Mohali, Punjab, India</b>
+        </div>
+        <div>
+          <span>Availability</span>
+          <b>Open 24 hours<br>Monday to Saturday</b>
+        </div>
+      </footer>
+      <p class="cover__note"><b>Collaboration is how we work.</b> Programmes are planned and delivered jointly with your team.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ ABOUT -->
+  <section class="sheet" aria-label="About us">
+    <div class="pad">
+      <div class="runhead">
+        <span>About us</span>
+        <b>Prescrivio Solution&rsquo;s Limited</b>
+      </div>
+
+      <span class="eyebrow" style="margin-top:7mm">01 &mdash; About us</span>
+      <h2 class="page-title">A scientific partner built around <em>complex questions.</em></h2>
+
+      <nav class="contents" aria-label="Contents">
+        <span>Inside</span>
+        <ol>
+          <li><b>01</b>About us</li>
+          <li><b>02</b>Services</li>
+          <li><b>03</b>Sectors &amp; quality</li>
+          <li><b>04</b>Why choose us</li>
+          <li><b>05</b>Collaboration</li>
+          <li><b>06</b>Engagement</li>
+          <li><b>07</b>Contact</li>
+        </ol>
+      </nav>
+
+      <div class="about-grid">
+        <div class="copy">
+          <p class="lede">We are a multidisciplinary scientific research and pharmaceutical services company, bringing preclinical science, analytical chemistry, microbiology, formulation development, biotechnology and quality expertise into a single organisation.</p>
+          <p>Our team of 50+ scientists, analysts and technical specialists combines scientific knowledge with practical industry experience. For more than 25 years we have supported national and international organisations across the pharmaceutical, biotechnology, healthcare, chemical and life-science sectors.</p>
+          <p>Clients work with one scientific partner across disciplines &mdash; fewer hand-offs, a named scientific contact, and methods chosen for the question rather than the convenience of a fixed service menu. We take on a limited number of programmes so that each receives senior scientific attention.</p>
+        </div>
+
+        <figure class="about-figure">
+          <img src="/images/team-laboratory.jpg" alt="Scientists reviewing analytical data together in the laboratory">
+          <figcaption>
+            <b>One team, complementary disciplines</b>
+            Preclinical, analytical, microbiological, formulation and quality specialists working on the same programme.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat__value">50<em>+</em></div>
+          <span class="stat__label">Scientific and technical professionals</span>
+        </div>
+        <div class="stat">
+          <div class="stat__value">25<em>+</em></div>
+          <span class="stat__label">Years of industry experience</span>
+        </div>
+        <div class="stat">
+          <div class="stat__value">8</div>
+          <span class="stat__label">Integrated service areas</span>
+        </div>
+        <div class="stat">
+          <div class="stat__value">10<em>+</em></div>
+          <span class="stat__label">Industry sectors supported</span>
+        </div>
+      </div>
+
+      <div class="mission-grid">
+        <div class="mission">
+          <h3>Our mission</h3>
+          <p>To provide dependable scientific, research and development solutions that support innovation, product development and scientific advancement &mdash; with the rigour our clients&rsquo; programmes depend on.</p>
+        </div>
+        <div class="mission">
+          <h3>Our vision</h3>
+          <p>To be a trusted scientific and research partner for organisations across the global pharmaceutical, biotechnology, healthcare and life-sciences industries.</p>
+        </div>
+      </div>
+
+      <div class="values-line">
+        <span>Rigour</span><span>Integrity</span><span>Quality</span><span>Innovation</span><span>Partnership</span><span>Confidentiality</span>
+      </div>
+
+      <div class="pagefoot">
+        <span><b>02</b> &mdash; 08</span>
+        <span>Scientific research &amp; pharmaceutical services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= SERVICES -->
+  <section class="sheet" aria-label="Company services">
+    <div class="pad">
+      <div class="runhead">
+        <span>Company services</span>
+        <b>Eight integrated capabilities</b>
+      </div>
+
+      <span class="eyebrow" style="margin-top:7mm">02 &mdash; Company services</span>
+      <h2 class="page-title">Eight integrated capabilities. <em>One scientific partner.</em></h2>
+      <p class="lede" style="max-width:158mm">From the first safety question to analytical release testing and trial-batch development, our services are built to connect &mdash; so evidence produced in one area informs the next decision.</p>
+
+      <div class="services">
+        <article class="svc">
+          <div class="svc__no"><span>01</span><i>Safety</i></div>
+          <h3>Preclinical Research &amp; Toxicology</h3>
+          <p>In-vitro screening, in-vivo study conduct and risk assessment, planned around the decision the data must support.</p>
+          <div class="svc__tags"><b>Includes:</b> in-vitro screening &middot; in-vivo studies &middot; risk assessment</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>02</span><i>Mechanism</i></div>
+          <h3>Pharmacology &amp; Drug Development</h3>
+          <p>PD study design, PK characterisation and PK/PD integration that explain what the molecule does and how the body handles it.</p>
+          <div class="svc__tags"><b>Includes:</b> PD design &middot; PK &middot; PK/PD integration</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>03</span><i>Development</i></div>
+          <h3>Pharmaceutical &amp; Biopharmaceutical Development</h3>
+          <p>Pre-formulation, dosage form design, trial batch manufacture and process understanding &mdash; from concept to trial batch.</p>
+          <div class="svc__tags"><b>Includes:</b> pre-formulation &middot; dosage forms &middot; trial batches</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>04</span><i>Evidence</i></div>
+          <h3>Analytical Chemistry &amp; Testing</h3>
+          <p>Chromatography, spectroscopy, stability programmes and extractables/leachables work that describe the product precisely.</p>
+          <div class="svc__tags"><b>Includes:</b> chromatography &middot; stability &middot; E&amp;L</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>05</span><i>Biology</i></div>
+          <h3>Microbiology &amp; Biotechnology</h3>
+          <p>Culture-based microbiology, molecular biology, probiotic testing and antimicrobial performance, from control to molecular insight.</p>
+          <div class="svc__tags"><b>Includes:</b> culture work &middot; molecular biology &middot; antimicrobial testing</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>06</span><i>Wellness</i></div>
+          <h3>Nutraceuticals &amp; Dietary Supplements</h3>
+          <p>Botanical characterisation, efficacy evaluation, delivery systems and supplement manufacture &mdash; evidence for everyday products.</p>
+          <div class="svc__tags"><b>Includes:</b> botanicals &middot; efficacy &middot; encapsulation</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>07</span><i>Devices</i></div>
+          <h3>Medical Device &amp; Biological Safety</h3>
+          <p>Evaluation planning, material characterisation, toxicological assessment and combination-product support, assessed in context.</p>
+          <div class="svc__tags"><b>Includes:</b> evaluation plans &middot; materials &middot; toxicology</div>
+        </article>
+
+        <article class="svc">
+          <div class="svc__no"><span>08</span><i>Personal care</i></div>
+          <h3>Cosmetics &amp; Personal Care</h3>
+          <p>Formulation development, preservative efficacy, stability assessment and performance evaluation in one programme.</p>
+          <div class="svc__tags"><b>Includes:</b> formulation &middot; challenge testing &middot; stability</div>
+        </article>
+      </div>
+
+      <div class="services-note">
+        <span><b>Rarely one service at a time.</b> We regularly combine capabilities into a single, scoped programme &mdash; planned with your team, not handed off between suppliers.</span>
+        <span>One partner</span>
+      </div>
+
+      <div class="pagefoot">
+        <span><b>03</b> &mdash; 08</span>
+        <span>Services scoped to the scientific question</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== SECTORS + QUALITY -->
+  <section class="sheet" aria-label="Sectors and quality">
+    <div class="pad">
+      <div class="runhead">
+        <span>Sectors &amp; quality</span>
+        <b>Context before method</b>
+      </div>
+
+      <span class="eyebrow" style="margin-top:7mm">03 &mdash; Sectors we support</span>
+      <h2 class="page-title">Sector-specific science, <em>not generic testing.</em></h2>
+      <p class="lede" style="max-width:160mm">Each industry brings its own constraints &mdash; contact route, claim basis, regulatory expectation and timeline. Programmes are shaped around those realities, not a standard test list.</p>
+
+      <div class="sector-grid">
+        <div class="sector">
+          <span class="sector__no">01</span>
+          <div><h3>Pharmaceutical</h3><p>Pre-formulation, formulation, analytical and preclinical support through the development lifecycle.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">02</span>
+          <div><h3>Biotechnology &amp; biopharmaceutical</h3><p>Molecular biology, expression, characterisation and biological evaluation for biologic-led programmes.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">03</span>
+          <div><h3>Medical devices &amp; healthcare</h3><p>Biological safety evaluation, material characterisation and toxicological assessment in context.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">04</span>
+          <div><h3>Nutraceuticals &amp; supplements</h3><p>Botanical characterisation, efficacy evaluation, delivery systems and supplement development.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">05</span>
+          <div><h3>Cosmetics &amp; personal care</h3><p>Formulation, preservative efficacy, stability and measurable product performance.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">06</span>
+          <div><h3>Agrochemical</h3><p>Analytical, formulation and biological evaluation support for crop-protection products.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">07</span>
+          <div><h3>Chemicals &amp; industrial</h3><p>Method development, characterisation and stability work on complex industrial matrices.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">08</span>
+          <div><h3>Food &amp; beverage</h3><p>Microbiological and analytical testing supporting safety, shelf-life and label confidence.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">09</span>
+          <div><h3>Environmental &amp; water</h3><p>Microbiological and chemical assessment for environmental and water-related programmes.</p></div>
+        </div>
+        <div class="sector">
+          <span class="sector__no">10</span>
+          <div><h3>Research institutions</h3><p>Collaborative method development, joint research and analytical support for academic teams.</p></div>
+        </div>
+      </div>
+
+      <div class="quality-panel">
+        <div class="quality-panel__head">
+          <h3>Quality built into the method</h3>
+          <span>How the work is run</span>
+        </div>
+        <div class="quality-grid">
+          <div class="quality">
+            <h4><b>01</b>Scientific integrity</h4>
+            <p>Study designs are reviewed by the responsible scientific lead, and conclusions are supported by the data generated &mdash; no more, no less.</p>
+          </div>
+          <div class="quality">
+            <h4><b>02</b>Data accuracy &amp; traceability</h4>
+            <p>Raw data are retained, calculations are traceable and results are checked before they enter a report.</p>
+          </div>
+          <div class="quality">
+            <h4><b>03</b>Documented process</h4>
+            <p>Protocols, amendments, records and reports form a complete study file for every project.</p>
+          </div>
+          <div class="quality">
+            <h4><b>04</b>Confidentiality</h4>
+            <p>Client identity, compounds and data are treated as confidential, with anonymised summaries used in marketing.</p>
+          </div>
+        </div>
+        <p class="quality-note">Work is carried out under defined laboratory practices, with equipment checks and safety controls appropriate to the study, and with reference to the technical and regulatory requirements that apply to the intended market.</p>
+      </div>
+
+      <div class="pagefoot">
+        <span><b>04</b> &mdash; 08</span>
+        <span>Sector context &amp; scientific quality</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= WHY CHOOSE -->
+  <section class="sheet sheet--dark" aria-label="Why choose us">
+    <div class="pad">
+      <div class="runhead runhead--dark">
+        <span>Why choose us</span>
+        <b>Prescrivio Solution&rsquo;s Limited</b>
+      </div>
+
+      <span class="eyebrow eyebrow--dark" style="margin-top:7mm">04 &mdash; Why choose us</span>
+      <h2 class="page-title">Chosen for scientific depth. <em>Retained for delivery.</em></h2>
+      <p class="lede" style="max-width:150mm;color:rgba(255,255,255,.66)">Clients stay with us because the science is sound, the communication is clear, and the programme is planned around their decision &mdash; not around a fixed service menu.</p>
+
+      <div class="why-grid">
+        <div class="why">
+          <span class="why__no">01</span>
+          <div>
+            <h3>More than 25 years of industry experience</h3>
+            <p>Two and a half decades of practical scientific work across research, testing and development programmes.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">02</span>
+          <div>
+            <h3>A multidisciplinary team of 50+</h3>
+            <p>Scientists, analysts and technical specialists from complementary disciplines, working in one organisation.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">03</span>
+          <div>
+            <h3>Broad capabilities under one roof</h3>
+            <p>Preclinical, pharmacology, analytical, microbiological, formulation and manufacturing support without external hand-offs.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">04</span>
+          <div>
+            <h3>National and international experience</h3>
+            <p>Project delivery across multiple markets, product classes and regulatory environments.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">05</span>
+          <div>
+            <h3>Client-focused project execution</h3>
+            <p>Clear scope, a named scientific contact and structured communication from kick-off to final report.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">06</span>
+          <div>
+            <h3>A commitment to scientific quality</h3>
+            <p>Documented methods, data reviewed before release and results you can trace, defend and build on.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">07</span>
+          <div>
+            <h3>Flexible support for different requirements</h3>
+            <p>Single studies, staged programmes and long-term research partnerships, scoped to the project.</p>
+          </div>
+        </div>
+        <div class="why">
+          <span class="why__no">08</span>
+          <div>
+            <h3>Confidentiality and data integrity</h3>
+            <p>Client identity, compounds and findings are protected &mdash; and reported honestly, including limitations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-panel">
+        <div class="why-stats">
+          <div><b>50<em>+</em></b><span>Scientific &amp; technical professionals</span></div>
+          <div><b>25<em>+</em></b><span>Years of industry experience</span></div>
+          <div><b>8</b><span>Integrated service areas</span></div>
+          <div><b>24<em>/6</em></b><span>Open Monday to Saturday</span></div>
+        </div>
+        <div class="why-quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 11H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v7a6 6 0 0 1-6 6M22 11h-4a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v7a6 6 0 0 1-6 6" transform="translate(0 1)"/></svg>
+          <span>The most valuable contribution is often a better question before the study starts &mdash; and an honest answer when the data are inconvenient.</span>
+        </div>
+        <p class="why-cta"><b>Talk to a scientific lead:</b> <a href="mailto:prescriviosolutions@gmail.com">prescriviosolutions@gmail.com</a></p>
+      </div>
+
+      <div class="pagefoot">
+        <span><b>05</b> &mdash; 08</span>
+        <span>Single studies to long-term partnerships</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== COLLABORATION -->
+  <section class="sheet" aria-label="How we work on a collaboration basis">
+    <div class="pad">
+      <div class="runhead">
+        <span>How we work</span>
+        <b>Collaboration by design</b>
+      </div>
+
+      <span class="eyebrow" style="margin-top:7mm">05 &mdash; Collaboration</span>
+      <h2 class="page-title">We work on a <em>collaboration basis.</em></h2>
+
+      <div class="collab-intro">
+        <div class="copy">
+          <p class="lede">Prescrivio Solution&rsquo;s Limited works with clients as a scientific partner, not a transactional testing supplier. Programmes are planned jointly, progress is shared openly, and the science is shaped around the decision your team needs to make.</p>
+          <p>That means your scientists talk directly to ours, scope and acceptance criteria are agreed before work begins, and findings &mdash; including inconvenient ones &mdash; are discussed rather than simply reported. We take on a limited number of programmes so that each one gets senior scientific attention.</p>
+          <p>The result is a relationship that tends to outlast the first study: shared context, faster decisions and a partner who already understands the product.</p>
+        </div>
+        <figure>
+          <img src="/images/analytical-chemistry.jpg" alt="Analytical chemists working together with prepared samples">
+          <figcaption><b>Joint working, from protocol to report</b>Your team and ours around the same data, at the same table.</figcaption>
+        </figure>
+      </div>
+
+      <div class="collab-models">
+        <div class="model">
+          <h3>Contract research collaboration</h3>
+          <p>A defined scope and milestones, delivered with your team&rsquo;s input at each decision point &mdash; not a sample in and a report out.</p>
+        </div>
+        <div class="model">
+          <h3>Co-development partnership</h3>
+          <p>Shared scientific planning across formulation, analytical and preclinical workstreams, with one integrated programme plan.</p>
+        </div>
+        <div class="model">
+          <h3>Academic &amp; institutional collaboration</h3>
+          <p>Joint research, method development and faculty or student projects where industry capability and academic depth meet.</p>
+        </div>
+        <div class="model">
+          <h3>Long-term scientific partnership</h3>
+          <p>An extension of your team across multiple products and stages, with continuity of people, methods and records.</p>
+        </div>
+      </div>
+
+      <div class="collab-steps">
+        <div class="step">
+          <div class="step__no">01</div>
+          <h4>Understand</h4>
+          <p>The scientific question, product stage and the decision the data must support.</p>
+        </div>
+        <div class="step">
+          <div class="step__no">02</div>
+          <h4>Plan together</h4>
+          <p>Protocol, methods, criteria, timelines and responsibilities agreed with your team.</p>
+        </div>
+        <div class="step">
+          <div class="step__no">03</div>
+          <h4>Work in step</h4>
+          <p>Execution with named contacts and progress shared at agreed milestones.</p>
+        </div>
+        <div class="step">
+          <div class="step__no">04</div>
+          <h4>Review &amp; hand over</h4>
+          <p>Joint review of results, interpretation and a clear next step for the programme.</p>
+        </div>
+      </div>
+
+      <div class="collab-quote">
+        &ldquo;Our best work happens when our scientists and yours are in the same conversation.&rdquo;
+        <span>How we approach every programme</span>
+      </div>
+
+      <p class="collab-legal"><b>A confidentiality agreement can be put in place before any technical detail is shared.</b> Enquiries are reviewed by a scientific lead, not a sales team, and scoped in writing before work begins.</p>
+
+      <div class="pagefoot">
+        <span><b>06</b> &mdash; 08</span>
+        <span>Partnership, not a purchase order</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== ENGAGEMENT -->
+  <section class="sheet" aria-label="How we engage">
+    <div class="pad">
+      <div class="runhead">
+        <span>Engagement</span>
+        <b>From question to evidence</b>
+      </div>
+
+      <span class="eyebrow" style="margin-top:7mm">06 &mdash; Working with us</span>
+      <h2 class="page-title">A clear route from question <em>to evidence.</em></h2>
+      <p class="lede" style="max-width:158mm">Every programme follows the same disciplined route &mdash; adapted to the product, market and scientific question &mdash; so you know what is being done, when, and what you will receive at the end.</p>
+
+      <div class="engage-grid">
+        <div class="engage">
+          <span class="engage__no">01</span>
+          <div>
+            <h3>Understand the requirement</h3>
+            <p>We start with the scientific question, the product stage and the decision the data must support.</p>
+          </div>
+        </div>
+        <div class="engage">
+          <span class="engage__no">02</span>
+          <div>
+            <h3>Scientific consultation</h3>
+            <p>A technical review of feasibility, constraints, prior data and the appropriate scientific route.</p>
+          </div>
+        </div>
+        <div class="engage">
+          <span class="engage__no">03</span>
+          <div>
+            <h3>Study planning &amp; method selection</h3>
+            <p>Protocol, methods, acceptance criteria, timelines and responsibilities agreed before work begins.</p>
+          </div>
+        </div>
+        <div class="engage">
+          <span class="engage__no">04</span>
+          <div>
+            <h3>Research, testing or development</h3>
+            <p>Execution by the relevant scientific team, with progress updates at agreed milestones.</p>
+          </div>
+        </div>
+        <div class="engage">
+          <span class="engage__no">05</span>
+          <div>
+            <h3>Data analysis &amp; quality review</h3>
+            <p>Data are analysed, checked and reviewed internally before any interpretation is issued.</p>
+          </div>
+        </div>
+        <div class="engage">
+          <span class="engage__no">06</span>
+          <div>
+            <h3>Reporting &amp; project delivery</h3>
+            <p>A clear report with methods, results, interpretation and recommendations for the next stage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deliverables">
+        <div>
+          <h3>What you receive</h3>
+          <ul>
+            <li><b>A written scope and study plan</b> &mdash; agreed before work starts.</li>
+            <li><b>A named scientific contact</b> accountable for the programme.</li>
+            <li><b>Milestone updates</b> and early discussion of unexpected findings.</li>
+            <li><b>Raw data and traceable records</b> held in a complete study file.</li>
+            <li><b>A reviewed final report</b> with methods, results and interpretation.</li>
+            <li><b>Recommendations for the next stage</b> &mdash; not just the result.</li>
+          </ul>
+        </div>
+        <div class="governance">
+          <h3>How projects are governed</h3>
+          <p><b>One point of contact.</b> A scientific lead coordinates the disciplines involved and reports to your team.</p>
+          <p><b>Change control.</b> Scope changes, additional timepoints or new questions are agreed in writing before they are executed.</p>
+          <p><b>Realistic commitments.</b> Timelines are set against method readiness and available capacity &mdash; not optimistic averages.</p>
+        </div>
+      </div>
+
+      <table class="format-table">
+        <caption>Ways to engage</caption>
+        <thead>
+          <tr><th scope="col">Format</th><th scope="col">Best suited to</th><th scope="col">What it includes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single study</td>
+            <td>One defined question or a specific test requirement.</td>
+            <td>Fixed scope, agreed protocol and a reviewed final report.</td>
+          </tr>
+          <tr>
+            <td>Staged programme</td>
+            <td>Connected studies across development stages.</td>
+            <td>Sequenced workstreams, joint review points and milestone reporting.</td>
+          </tr>
+          <tr>
+            <td>Long-term partnership</td>
+            <td>Multiple products, ongoing analytical or development support.</td>
+            <td>Dedicated scientific contact, standing capacity and continuity of records.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagefoot">
+        <span><b>07</b> &mdash; 08</span>
+        <span>From question to evidence</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONTACT -->
+  <section class="sheet sheet--dark" aria-label="Contact">
+    <div class="pad">
+      <div class="runhead runhead--dark">
+        <span>Start a conversation</span>
+        <b>Company profile &middot; 2026</b>
+      </div>
+
+      <div class="contact-head">
+        <span class="eyebrow eyebrow--dark">07 &mdash; Contact</span>
+        <h2 class="page-title">Let&rsquo;s discuss <em>your programme.</em></h2>
+        <p class="lede">Tell us where your product is in development and what decision you need to make. We will propose a scientific route, a realistic scope and a next step &mdash; under confidentiality from the first conversation.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          <div>
+            <span>Official email</span>
+            <a href="mailto:prescriviosolutions@gmail.com">prescriviosolutions@gmail.com</a>
+            <small>Project enquiries and technical questions</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 3.5 5.7 2.5 2.5 0 0 1 6 3Z"/></svg>
+          <div>
+            <span>Telephone</span>
+            <a href="tel:+918264209581">+91 82642 09581</a>
+            <small>Open 24 hours, Monday to Saturday</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          <div>
+            <span>WhatsApp</span>
+            <a href="https://wa.me/918264209581">Start a conversation</a>
+            <small>Short queries and initial introductions</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div>
+            <span>Office</span>
+            <p>F-250, Phase 8B, Sector 74<br>Mohali, Punjab, India</p>
+            <small>Appointments in India Standard Time (IST)</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div>
+            <span>Availability</span>
+            <p>Open 24 hours, Monday&ndash;Saturday</p>
+            <small>Sunday closed &middot; Written enquiries answered promptly</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
+          <div>
+            <span>Working with us</span>
+            <p>National &amp; international clients</p>
+            <small>Single studies, staged programmes and long-term collaboration</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          <div>
+            <span>Company</span>
+            <p>Prescrivio Solution&rsquo;s Limited</p>
+            <small>Scientific research &amp; pharmaceutical services &middot; Mohali, India</small>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <div>
+            <span>Confidentiality</span>
+            <p>NDA on request</p>
+            <small>Identity, compounds and data treated as confidential</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-steps">
+        <div>
+          <span>01</span>
+          <b>Send a brief</b>
+          <p>A short note on the product, stage and decision you need to make.</p>
+        </div>
+        <div>
+          <span>02</span>
+          <b>Scoping conversation</b>
+          <p>A technical discussion with the relevant scientific lead &mdash; under confidentiality.</p>
+        </div>
+        <div>
+          <span>03</span>
+          <b>Written proposal</b>
+          <p>Scope, methods, acceptance criteria, timeline and cost, agreed before work begins.</p>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <p><b>Have a brief, protocol or specification?</b> Send it with a short note on your product and timeline. We will come back with a scientific route and a realistic scope &mdash; typically within one business day.</p>
+        <a href="mailto:prescriviosolutions@gmail.com?subject=Programme%20enquiry">Email our team</a>
+      </div>
+
+      <div class="contact-foot">
+        <div class="brand">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6.5 55 19.5v25L32 57.5 9 44.5v-25z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M24 43V21h9c5 0 8.2 3 8.2 7.6 0 4.7-3.2 7.7-8.2 7.7h-4" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44.6" cy="19.9" r="3.1" fill="#14b8ab"/>
+          </svg>
+          <span>
+            <span class="brand__name">PRESCRIVIO</span>
+            <span class="brand__tag">Solution&rsquo;s Limited</span>
+          </span>
+        </div>
+        <p>
+          <b>Scientific research &amp; pharmaceutical services</b><br>
+          Preclinical &middot; Pharmacology &middot; Development &middot; Analytical &middot; Microbiology<br>
+          Nutraceuticals &middot; Medical devices &middot; Cosmetics &middot; <b>08 / 08</b>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

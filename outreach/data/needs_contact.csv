@@ -1,0 +1,6 @@
+company,domain,website,industry,country,source,discovered_at,reason,suggested_action
+Orthomol,orthomol.com,https://orthomol.com,nutraceutical,,seed_domain,2026-11-29,no public business email on site,"Find a named R&D, regulatory or procurement contact and add them to contacts.csv"
+Jamieson,jamieson.com,https://jamieson.com,,,seed_domain,2026-11-29,site unreachable,Retry later; check the website manually
+Vygon,vygon.com,https://vygon.com,medical_device,United States,seed_domain,2026-11-29,no public business email on site,"Find a named R&D, regulatory or procurement contact and add them to contacts.csv"
+Ambu,ambu.com,https://ambu.com,nutraceutical,United States,seed_domain,2026-11-29,no public business email on site,"Find a named R&D, regulatory or procurement contact and add them to contacts.csv"
+Sirio Europe,ayanda.com,https://ayanda.com,contract_research,,seed_domain,2026-11-29,no public business email on site,"Find a named R&D, regulatory or procurement contact and add them to contacts.csv"

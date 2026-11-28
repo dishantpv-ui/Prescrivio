@@ -1,0 +1,89 @@
+name: Outreach agent
+
+# 04:30 UTC = 10:00 IST, Monday to Saturday (Sunday is closed).
+on:
+  schedule:
+    - cron: "30 4 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Plan and render emails without sending or changing data"
+        type: boolean
+        default: false
+      offline:
+        description: "No network at all (validates config, seeds and templates)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: outreach-agent
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: outreach
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Readiness check
+        run: python3 agent.py check
+
+      - name: Self-test
+        run: python3 agent.py selftest
+
+      - name: Verify mailbox access
+        if: ${{ inputs.dry_run != true }}
+        run: python3 agent.py verify
+
+      - name: Run the outreach pipeline
+        env:
+          FROM_EMAIL: ${{ secrets.FROM_EMAIL }}
+          FROM_NAME: ${{ secrets.FROM_NAME }}
+          FROM_PHONE: ${{ secrets.FROM_PHONE }}
+          REPLY_TO: ${{ secrets.REPLY_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          BOOKING_URL: ${{ secrets.BOOKING_URL }}
+          SEARCH_PROVIDER: ${{ secrets.SEARCH_PROVIDER }}
+          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+        run: |
+          set -o pipefail
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.offline }}" = "true" ]; then ARGS="$ARGS --offline"; fi
+          python3 agent.py run $ARGS
+
+      - name: Commit pipeline state and reports
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "outreach-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No data changes this run."
+          else
+            git commit -m "Outreach run $(date -u +%F)"
+            git push
+          fi

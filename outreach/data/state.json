@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "last_run": "2026-11-29T00:29:00+05:30",
+  "last_reply_check": "2026-11-29T00:25:41+05:30",
+  "sent": {
+    "2026-11-29": 7
+  },
+  "processed_ids": [],
+  "suppression": [],
+  "escalations": [],
+  "threads": {
+    "dishantpv@gmail.com": {
+      "message_ids": [
+        "<179589112101.5060.4607865090905682664@gmail.com>",
+        "<179589134083.5095.6930441720430505214@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:12:24+05:30"
+    },
+    "info@losan.de": {
+      "message_ids": [
+        "<179589229541.5243.3240203531962639456@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:18+05:30"
+    },
+    "info@aenova-group.com": {
+      "message_ids": [
+        "<179589230255.5243.4048070333744252011@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:26+05:30"
+    },
+    "products@healthspan.co.uk": {
+      "message_ids": [
+        "<179589231017.5243.11989345875994286059@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:33+05:30"
+    },
+    "advisory@blackmores.com.au": {
+      "message_ids": [
+        "<179589231794.5243.2462276304316359491@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:41+05:30"
+    },
+    "info@weleda.com": {
+      "message_ids": [
+        "<179589232555.5243.9698719997025820572@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:48+05:30"
+    },
+    "customerservices@vitabiotics.com": {
+      "message_ids": [
+        "<179589233247.5243.9809757325190450325@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-11-29T00:28:56+05:30"
+    }
+  },
+  "runs": [
+    {
+      "at": "2026-11-29T00:08:15+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 1,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-11-29T00:08:54+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 1,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 1,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-11-29T00:11:44+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 1,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-11-29T00:12:32+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 1,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 1,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-11-29T00:29:02+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 6,
+        "qualified": 6,
+        "seeded": 0,
+        "contacted": 6,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 6,
+        "needs_contact": 5,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    }
+  ]
+}

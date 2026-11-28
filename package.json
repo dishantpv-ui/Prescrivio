@@ -1,0 +1,13 @@
+{
+  "name": "prescrivio-solutions-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prescrivio Solution’s Ltd. — corporate website for a multidisciplinary scientific research and pharmaceutical services organisation.",
+  "scripts": {
+    "build": "bun run src/build.ts",
+    "dev": "bun run src/dev.ts",
+    "start": "bun run src/dev.ts",
+    "serve": "bun run src/serve.ts"
+  }
+}

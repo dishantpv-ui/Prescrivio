@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd agent for the Prescrivio outreach pipeline.
+  Runs run_daily.sh Monday-Saturday at 10:00 local time.
+  If the Mac is asleep at 10:00, launchd runs the job when it wakes.
+  Install with: bash schedule/install_schedule.sh
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.prescrivio.outreach</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/dishant0056/.config/freebuff-desktop/local-projects/c65c8d96-8531-4829-8410-6827ff2cde87/outreach/run_daily.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/dishant0056/.config/freebuff-desktop/local-projects/c65c8d96-8531-4829-8410-6827ff2cde87/outreach</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>/Users/dishant0056/.config/freebuff-desktop/local-projects/c65c8d96-8531-4829-8410-6827ff2cde87/outreach/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/dishant0056/.config/freebuff-desktop/local-projects/c65c8d96-8531-4829-8410-6827ff2cde87/outreach/logs/launchd.err.log</string>
+</dict>
+</plist>

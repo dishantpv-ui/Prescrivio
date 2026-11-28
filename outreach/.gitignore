@@ -1,0 +1,9 @@
+# Keep secrets and run artefacts out of version control.
+.env
+__pycache__/
+*.pyc
+reports/dry-run/
+reports/dashboard-demo.html
+data/*.tmp
+logs/
+reports/sent/

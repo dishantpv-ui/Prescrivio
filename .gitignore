@@ -1,0 +1,12 @@
+# Build output and dependencies
+node_modules/
+dist/
+
+# Local tool state (not part of the project)
+.dev/
+.freebuff/
+.cloud-attachments/
+
+# OS noise
+.DS_Store
+Thumbs.db

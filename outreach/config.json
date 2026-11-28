@@ -1,0 +1,312 @@
+{
+  "agent": {
+    "name": "Prescrivio outreach agent",
+    "timezone_offset_minutes": 330,
+    "send_window": {
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "start": "09:30",
+      "end": "18:30"
+    }
+  },
+  "sender": {
+    "name": "Prescrivio Solution's",
+    "title": "Business Development",
+    "email": "prescriviosolutions@gmail.com",
+    "phone": "+91 82642 09581",
+    "reply_to": "",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "username": "",
+    "password": "",
+    "imap_host": "imap.gmail.com",
+    "imap_port": 993,
+    "imap_username": "",
+    "imap_password": "",
+    "owner_email": "prescriviosolutions@gmail.com"
+  },
+  "company": {
+    "name": "Prescrivio Solution's Ltd.",
+    "short_name": "Prescrivio",
+    "address": "F-250, Phase 8B, Sector 74, Mohali, Punjab, India",
+    "phone": "+91 82642 09581",
+    "website": "https://www.prescrivio.com",
+    "positioning": "multidisciplinary scientific research, preclinical, pharmaceutical and biotechnology services"
+  },
+  "targeting": {
+    "min_score": 45,
+    "preferred_countries": [
+      "United States",
+      "United Kingdom",
+      "Germany",
+      "France",
+      "Spain",
+      "Italy",
+      "Netherlands",
+      "Switzerland",
+      "Ireland",
+      "Belgium",
+      "Sweden",
+      "Denmark",
+      "Poland",
+      "United Arab Emirates",
+      "Saudi Arabia",
+      "Singapore",
+      "Australia",
+      "Canada",
+      "India"
+    ],
+    "exclude_domains": [],
+    "industry_profiles": {
+      "pharmaceutical": {
+        "label": "pharmaceutical",
+        "keywords": [
+          "pharmaceutical",
+          "pharma",
+          "formulation",
+          "tablet",
+          "capsule",
+          "dosage form",
+          "generic drug",
+          "active pharmaceutical",
+          "excipient",
+          "drug product"
+        ],
+        "service_focus": "analytical method development, stability studies, extractables and leachables, and preclinical safety work",
+        "proof_point": "50+ scientists across preclinical, analytical, formulation and microbiology teams"
+      },
+      "biotechnology": {
+        "label": "biotechnology",
+        "keywords": [
+          "biotech",
+          "biologics",
+          "fermentation",
+          "cell culture",
+          "recombinant",
+          "biopharmaceutical",
+          "monoclonal",
+          "biosimilar",
+          "molecular biology"
+        ],
+        "service_focus": "bioanalytical support, microbiology and molecular biology work, and formulation development",
+        "proof_point": "an integrated team covering preclinical, analytical and microbiological disciplines"
+      },
+      "nutraceutical": {
+        "label": "nutraceutical",
+        "keywords": [
+          "nutraceutical",
+          "supplement",
+          "dietary supplement",
+          "functional food",
+          "botanical extract",
+          "probiotic",
+          "prebiotic",
+          "ayurvedic",
+          "ingredient supplier"
+        ],
+        "service_focus": "ingredient characterisation, efficacy and bioavailability studies, probiotic testing and supplement development",
+        "proof_point": "formulation and biological testing in one organisation, from extract to finished dosage form"
+      },
+      "medical_device": {
+        "label": "medical device",
+        "keywords": [
+          "medical device",
+          "biocompatibility",
+          "implant",
+          "ivd",
+          "in vitro diagnostic",
+          "extractables",
+          "leachables",
+          "combination product",
+          "sterile device"
+        ],
+        "service_focus": "biocompatibility evaluation, biological and toxicological risk assessment, and extractables and leachables studies",
+        "proof_point": "evaluation planning that maps contact category and duration to the evidence actually needed"
+      },
+      "cosmetics": {
+        "label": "cosmetic",
+        "keywords": [
+          "cosmetic",
+          "personal care",
+          "skincare",
+          "skin care",
+          "dermatolog",
+          "hair care",
+          "beauty brand",
+          "cosmeceutical"
+        ],
+        "service_focus": "stability and microbiological testing, formulation development and efficacy evaluation",
+        "proof_point": "analytical and microbiological testing under one roof, with formulation support"
+      },
+      "food_beverage": {
+        "label": "food and beverage",
+        "keywords": [
+          "food",
+          "beverage",
+          "dairy",
+          "bakery",
+          "confectionery",
+          "food ingredient",
+          "shelf life",
+          "nutrition"
+        ],
+        "service_focus": "shelf-life and stability studies, microbiological testing, and analytical testing for composition and contaminants",
+        "proof_point": "microbiology and analytical chemistry teams working together on shelf-life decisions"
+      },
+      "agrochemical": {
+        "label": "agrochemical",
+        "keywords": [
+          "agrochemical",
+          "pesticide",
+          "crop protection",
+          "fertilizer",
+          "herbicide",
+          "insecticide",
+          "agri input",
+          "seed treatment"
+        ],
+        "service_focus": "formulation development, analytical testing and biological evaluation",
+        "proof_point": "formulation and analytical capability applied to complex agricultural matrices"
+      },
+      "specialty_chemical": {
+        "label": "specialty chemical",
+        "keywords": [
+          "specialty chemical",
+          "chemical manufacturer",
+          "industrial chemical",
+          "polymer",
+          "surfactant",
+          "catalyst",
+          "fine chemical"
+        ],
+        "service_focus": "composition and purity testing, method development and stability evaluation",
+        "proof_point": "analytical characterisation for complex industrial matrices"
+      },
+      "contract_research": {
+        "label": "contract research",
+        "keywords": [
+          "contract research",
+          "cro",
+          "cdmo",
+          "contract manufacturing",
+          "outsourcing partner"
+        ],
+        "service_focus": "overflow capacity for preclinical, analytical and formulation programmes",
+        "proof_point": "eight integrated service areas and a 50+ strong scientific team"
+      },
+      "other": {
+        "label": "specialty",
+        "keywords": [],
+        "service_focus": "analytical, formulation and preclinical programmes",
+        "proof_point": "50+ scientists across eight integrated service areas"
+      }
+    }
+  },
+  "discovery": {
+    "provider": "serper",
+    "api_key_env": "SEARCH_API_KEY",
+    "results_per_query": 10,
+    "queries_per_run": 6,
+    "enrich_limit": 20,
+    "request_timeout": 15,
+    "delay_seconds": 1.5,
+    "fetch_pages": [
+      "",
+      "/contact",
+      "/contact-us",
+      "/about"
+    ],
+    "ingest_seeds": true,
+    "seed_domains": [
+      "vitabiotics.com",
+      "healthspan.co.uk",
+      "orthomol.com",
+      "jamieson.com",
+      "blackmores.com.au",
+      "vygon.com",
+      "ambu.com",
+      "weleda.com",
+      "losan.de",
+      "aenova-group.com",
+      "ayanda.com"
+    ],
+    "seed_contacts": [
+      {
+        "company": "Dishant PV",
+        "domain": "gmail.com",
+        "email": "dishantpv@gmail.com",
+        "industry": "pharmaceutical",
+        "country": "India",
+        "contact_name": "Dishant",
+        "contact_title": "",
+        "score": 90
+      }
+    ],
+    "queries": [
+      "pharmaceutical formulation development company contact us",
+      "nutraceutical brand product development stability testing partner",
+      "biotech company analytical method validation outsourcing partner",
+      "medical device manufacturer biocompatibility testing supplier contact",
+      "cosmetic brand stability and microbiological testing laboratory partner",
+      "dietary supplement manufacturer third party testing laboratory contact",
+      "pharma company research and development outsourcing India contact",
+      "CDMO contract manufacturing organisation contact us",
+      "agrochemical formulation testing laboratory partnership contact",
+      "food and beverage company shelf life testing outsourcing partner",
+      "specialty chemical company analytical testing services partner",
+      "herbal extract manufacturer quality control testing partner",
+      "biopharmaceutical company preclinical toxicology study outsourcing",
+      "probiotic supplement brand testing and formulation development partner"
+    ],
+    "blocked_domains": [
+      "linkedin.com",
+      "indeed.com",
+      "glassdoor.com",
+      "naukri.com",
+      "indiamart.com",
+      "tradeindia.com",
+      "alibaba.com",
+      "clutch.co",
+      "goodfirms.co"
+    ]
+  },
+  "sending": {
+    "enabled": true,
+    "daily_limit": 15,
+    "min_score": 45,
+    "delay_seconds": 4,
+    "followups": [
+      {
+        "sequence": "followup_1",
+        "after_days": 4
+      },
+      {
+        "sequence": "followup_2",
+        "after_days": 11
+      }
+    ]
+  },
+  "replies": {
+    "lookback_days": 10,
+    "max_messages": 120
+  },
+  "booking": {
+    "url": "",
+    "duration_minutes": 30,
+    "slot_times": [
+      "11:00",
+      "16:00"
+    ],
+    "attach_ics": true
+  },
+  "reporting": {
+    "email_owner": true,
+    "owner_email": ""
+  }
+}
