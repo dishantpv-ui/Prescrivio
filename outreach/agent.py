@@ -139,6 +139,20 @@ POS_KW = [
 BOOKED_KW = [
     "confirmed", "accepted", "invitation", "calendar", "see you", "booked", "scheduled for",
 ]
+ACK_KW = [
+    "thank you for your email", "thank you for reaching out", "thanks for reaching out",
+    "thank you for your interest", "thank you for contacting", "we have received your",
+    "we've received your", "has been received", "your message has been", "case number",
+    "reference number", "will respond to you", "will get back to you", "respond within",
+    "reply within", "forwarded your", "forward your", "have forwarded",
+    "will contact you directly", "if they see a potential", "we appreciate your interest",
+    "this is an automated", "do not reply to this email", "ticket",
+]
+STRONG_YES_KW = [
+    "let's talk", "lets talk", "would like to", "happy to discuss", "available for a call",
+    "schedule a call", "set up a call", "book a call", "interested in discussing",
+    "keen to", "would love to",
+]
 OOO_KW = [
     "out of office", "out of the office", "auto-reply", "automatic reply", "on leave",
     "annual leave", "vacation", "currently away", "maternity", "paternity", "will be back",
@@ -498,6 +512,64 @@ def http_json(url: str, payload: Optional[Dict[str, Any]] = None,
         return json.loads(resp.read().decode("utf-8", "replace"))
 
 
+def ddg_href(href: str) -> str:
+    """DuckDuckGo wraps results in /l/?uddg=<encoded target>."""
+    href = html.unescape(href).strip()
+    if "uddg=" in href:
+        target = href.split("uddg=", 1)[1].split("&", 1)[0]
+        return urllib.parse.unquote(target)
+    if href.startswith("//"):
+        return "https:" + href
+    return href
+
+
+def ddg_search(query: str, count: int, timeout: int) -> List[Dict[str, str]]:
+    """Keyless web search: DuckDuckGo's HTML endpoint, then its lite endpoint."""
+    payload = urllib.parse.urlencode({"q": query, "kl": "wt-wt"}).encode("utf-8")
+    headers = {
+        "User-Agent": UA,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en",
+    }
+    attempts = [
+        ("https://html.duckduckgo.com/html/",
+         r'(?is)<a[^>]+class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+         r'(?is)<a[^>]+class="[^"]*result__snippet[^"]*"[^>]*>(.*?)</a>'),
+        ("https://lite.duckduckgo.com/lite/",
+         r'(?is)<a[^>]+class="[^"]*result-link[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+         r'(?is)<td[^>]+class="[^"]*result-snippet[^"]*"[^>]*>(.*?)</td>'),
+    ]
+    last_error = ""
+    for url, link_pattern, snippet_pattern in attempts:
+        try:
+            request = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                raw = response.read(1500000).decode("utf-8", "replace")
+        except Exception as exc:
+            last_error = str(exc)
+            continue
+        links = re.findall(link_pattern, raw)
+        if not links:
+            last_error = "no results parsed from %s" % url
+            continue
+        snippets = [page_text(item) for item in re.findall(snippet_pattern, raw)]
+        results: List[Dict[str, str]] = []
+        for index, (href, title_html) in enumerate(links[:count]):
+            target = ddg_href(href)
+            if not target.startswith("http"):
+                continue
+            results.append({
+                "title": page_text(title_html),
+                "url": target,
+                "snippet": snippets[index] if index < len(snippets) else "",
+            })
+        if results:
+            return results
+        last_error = "no parsable result urls from %s" % url
+    raise RuntimeError("duckduckgo search failed: %s" % (last_error or "unknown error"))
+
+
 def page_text(raw_html: str) -> str:
     body = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html)
     body = re.sub(r"(?s)<!--.*?-->", " ", body)
@@ -759,6 +831,15 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
 # Discovery
 # --------------------------------------------------------------------------- #
 
+def search_status(cfg: Dict[str, Any]) -> str:
+    provider = str(cfg["discovery"].get("provider", "")).strip().lower()
+    if provider in ("duckduckgo", "ddg", "free"):
+        return "duckduckgo (keyless)"
+    if cfg.get("_search_key"):
+        return "%s (API key configured)" % provider
+    return "no search API key"
+
+
 def search_web(cfg: Dict[str, Any], query: str) -> List[Dict[str, str]]:
     discovery = cfg["discovery"]
     provider = str(discovery.get("provider", "")).strip().lower()
@@ -766,6 +847,9 @@ def search_web(cfg: Dict[str, Any], query: str) -> List[Dict[str, str]]:
     count = to_int(discovery.get("results_per_query"), 10)
     if provider in ("", "none"):
         raise SetupError("no search provider configured (discovery.provider)")
+    if provider in ("duckduckgo", "ddg", "free"):
+        timeout = max(10, to_int(discovery.get("request_timeout"), 15))
+        return ddg_search(query, count, timeout)
     if not key:
         raise SetupError("search API key missing: set SEARCH_API_KEY (see README)")
     results: List[Dict[str, str]] = []
@@ -790,7 +874,8 @@ def search_web(cfg: Dict[str, Any], query: str) -> List[Dict[str, str]]:
             results.append({"title": item.get("title", ""), "url": item.get("url", ""),
                             "snippet": item.get("content", "")[:300]})
     else:
-        raise SetupError("unknown search provider '%s' (use serper, brave or tavily)" % provider)
+        raise SetupError(
+            "unknown search provider '%s' (use duckduckgo, serper, brave or tavily)" % provider)
     return results
 
 
@@ -810,7 +895,8 @@ def add_need(needs: List[Dict[str, str]], domain: str, company: str, source: str
 
 
 def discover(cfg: Dict[str, Any], contacts: List[Dict[str, str]],
-             needs: List[Dict[str, str]], stats: Dict[str, Any]) -> None:
+             needs: List[Dict[str, str]], stats: Dict[str, Any],
+             state: Optional[Dict[str, Any]] = None) -> None:
     discovery = cfg["discovery"]
     known = {row["domain"].lower() for row in contacts if row.get("domain")}
     known |= {row["domain"].lower() for row in needs if row.get("domain")}
@@ -821,8 +907,14 @@ def discover(cfg: Dict[str, Any], contacts: List[Dict[str, str]],
         stats["warnings"].append("no discovery queries configured")
         return
     per_run = max(1, to_int(discovery.get("queries_per_run"), 6))
-    start = dt.date.today().toordinal() % len(queries)
-    chosen = [queries[(start + offset) % len(queries)] for offset in range(min(per_run, len(queries)))]
+    # Rotate the query window per run (persisted) so repeated runs on the same day
+    # keep covering fresh queries instead of retrying the same six.
+    saved = to_int(state.get("discovery_offset"), 0) if state else 0
+    start = (saved + dt.date.today().toordinal()) % len(queries)
+    step = min(per_run, len(queries))
+    chosen = [queries[(start + offset) % len(queries)] for offset in range(step)]
+    if state is not None:
+        state["discovery_offset"] = (saved + step) % len(queries)
     for query in chosen:
         try:
             results = search_web(cfg, query)
@@ -1327,6 +1419,8 @@ def classify_reply(subject: str, body: str, headers: Dict[str, str], stage: str)
         return "declined"
     if any(keyword in text for keyword in LATER_KW):
         return "later"
+    if any(keyword in text for keyword in ACK_KW) and not any(k in text for k in STRONG_YES_KW):
+        return "auto_acknowledged"
     if stage in ("booking_offered", "interested") and any(k in text for k in BOOKED_KW):
         return "booked"
     if any(keyword in text for keyword in POS_KW):
@@ -1442,6 +1536,15 @@ def process_replies(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[
             if row.get("stage") in ("contacted", "followed_up"):
                 row["next_followup_at"] = (
                     dt.datetime.now(IST).date() + dt.timedelta(days=5)).isoformat()
+            continue
+        if verdict == "auto_acknowledged":
+            # A company acknowledgement ("we received your email, reference #...") is
+            # contact, not interest: keep following up on a slower cadence.
+            stats["auto_replies"] += 1
+            row["stage"] = "auto_acknowledged"
+            row["reply_type"] = "auto_acknowledged"
+            row["next_followup_at"] = (
+                dt.datetime.now(IST).date() + dt.timedelta(days=6)).isoformat()
             continue
         row["reply_at"] = today_iso()
         row["reply_type"] = verdict
@@ -1779,7 +1882,7 @@ def run(args: argparse.Namespace) -> int:
 
     if not offline and not args.no_discover:
         try:
-            discover(cfg, contacts, needs, stats)
+            discover(cfg, contacts, needs, stats, state)
         except SetupError as exc:
             stats["warnings"].append(str(exc))
         except Exception as exc:
@@ -1950,8 +2053,7 @@ def verify(send_test: bool = False) -> int:
             print("  IMAP:    login failed - %s" % exc)
             failures += 1
     print("  booking: %s" % (booking_url(cfg) or "no scheduler link (slots + invite)"))
-    print("  search:  %s" % ("API key configured" if cfg.get("_search_key")
-                              else "no search API key"))
+    print("  search:  %s" % search_status(cfg))
     if send_test:
         if failures:
             print("  send:    skipped - fix the login lines above first")
@@ -2009,8 +2111,9 @@ def check(strict: bool = False) -> int:
     else:
         warnings.append("IMAP credentials absent: replies will not be checked")
         print("  IMAP:      not configured")
-    if cfg.get("_search_key"):
-        print("  search:    %s configured" % cfg["discovery"].get("provider"))
+    provider = str(cfg["discovery"].get("provider", "")).strip().lower()
+    if cfg.get("_search_key") or provider in ("duckduckgo", "ddg", "free"):
+        print("  search:    %s configured" % (provider or "duckduckgo"))
     else:
         warnings.append("no search API key: new companies will not be discovered")
         print("  search:    no API key")
