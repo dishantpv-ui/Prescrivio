@@ -30,6 +30,23 @@ jobs:
   daily:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      FROM_EMAIL: ${{ secrets.FROM_EMAIL }}
+      FROM_NAME: ${{ secrets.FROM_NAME }}
+      FROM_PHONE: ${{ secrets.FROM_PHONE }}
+      REPLY_TO: ${{ secrets.REPLY_TO }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      IMAP_HOST: ${{ secrets.IMAP_HOST }}
+      IMAP_PORT: ${{ secrets.IMAP_PORT }}
+      IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+      IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      BOOKING_URL: ${{ secrets.BOOKING_URL }}
+      SEARCH_PROVIDER: ${{ secrets.SEARCH_PROVIDER }}
+      SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
 
     steps:
       - name: Check out the repository
@@ -51,23 +68,6 @@ jobs:
         run: python3 agent.py verify
 
       - name: Run the outreach pipeline
-        env:
-          FROM_EMAIL: ${{ secrets.FROM_EMAIL }}
-          FROM_NAME: ${{ secrets.FROM_NAME }}
-          FROM_PHONE: ${{ secrets.FROM_PHONE }}
-          REPLY_TO: ${{ secrets.REPLY_TO }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          IMAP_HOST: ${{ secrets.IMAP_HOST }}
-          IMAP_PORT: ${{ secrets.IMAP_PORT }}
-          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
-          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
-          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
-          BOOKING_URL: ${{ secrets.BOOKING_URL }}
-          SEARCH_PROVIDER: ${{ secrets.SEARCH_PROVIDER }}
-          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
         run: |
           set -o pipefail
           ARGS=""
