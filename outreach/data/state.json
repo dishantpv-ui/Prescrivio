@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "last_run": "2026-11-30T23:16:44+05:30",
-  "last_reply_check": "2026-11-30T23:12:41+05:30",
+  "last_run": "2026-12-01T19:29:10+05:30",
+  "last_reply_check": "2026-12-01T19:19:32+05:30",
   "sent": {
     "2026-11-29": 7,
     "2026-11-30": 15
   },
   "processed_ids": [
-    "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>",
-    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>"
+    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>",
+    "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>"
   ],
   "suppression": [],
   "escalations": [],
@@ -344,7 +344,57 @@
         "unclear": 0
       },
       "errors": []
+    },
+    {
+      "at": "2026-12-01T19:17:24+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 51,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 24,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-01T19:29:13+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 43,
+        "enriched": 9,
+        "qualified": 9,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 21,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
     }
   ],
-  "discovery_offset": 12
+  "discovery_offset": 24
 }
