@@ -484,14 +484,32 @@ def is_freemail(domain: str) -> bool:
     return domain.lower() in FREEMAIL
 
 
-def http_get(url: str, timeout: int = 20) -> Tuple[str, str]:
+def http_get(url: str, timeout: int = 20, deadline: Optional[float] = None) -> Tuple[str, str]:
+    """Fetch a page, but never let a server that trickles bytes hold us forever.
+
+    ``timeout`` bounds a single socket read; ``deadline`` (an absolute
+    ``time.time()`` value) bounds the whole download.
+    """
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en",
     })
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read(900000)
+        chunks: List[bytes] = []
+        total = 0
+        started = time.time()
+        while total < 900000:
+            if deadline is not None and time.time() > deadline:
+                break
+            if time.time() - started > timeout * 2:
+                break
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+        raw = b"".join(chunks)
         content_type = resp.headers.get("Content-Type", "")
     return raw.decode("utf-8", "replace"), content_type
 
@@ -725,11 +743,19 @@ def detect_country(text: str, domain: str, preferred: List[str]) -> str:
 
 def score_prospect(cfg: Dict[str, Any], industry: str, country: str,
                    email: str, text: str, description: str) -> int:
-    preferred = [str(item) for item in cfg["targeting"].get("preferred_countries", [])]
+    targeting = cfg["targeting"]
+    preferred = [str(item) for item in targeting.get("preferred_countries", [])]
     lowered = text.lower()
     score = 10
     if industry and industry != "other":
         score += 25
+    # Weight the industries the owner actually wants: small pharma first.
+    weights = targeting.get("industry_weights") or {}
+    score += to_int(weights.get(industry), 0)
+    size_signals = [str(signal).lower() for signal in targeting.get("size_signals") or []
+                    if str(signal).strip()]
+    if any(signal in lowered for signal in size_signals):
+        score += to_int(targeting.get("size_bonus"), 0)
     if email:
         local = email.split("@")[0].lower()
         key = re.split(r"[+._-]", local)[0]
@@ -761,10 +787,14 @@ def research_domain(cfg: Dict[str, Any], domain: str) -> Dict[str, Any]:
     texts: List[str] = []
     raw_blobs: List[str] = []
     successful = 0
+    # One slow site must not eat the enrichment budget for every other one.
+    domain_deadline = time.time() + max(15, timeout * 2)
     for suffix in suffixes:
+        if time.time() > domain_deadline:
+            break
         url = "https://" + domain + str(suffix)
         try:
-            raw, content_type = http_get(url, timeout=timeout)
+            raw, content_type = http_get(url, timeout=timeout, deadline=domain_deadline)
         except Exception:
             continue
         if "html" not in content_type.lower() and "text" not in content_type.lower():
@@ -781,7 +811,7 @@ def research_domain(cfg: Dict[str, Any], domain: str) -> Dict[str, Any]:
             result["site_name"] = meta_content(raw, "og:site_name")
         if successful >= 3:
             break
-        if delay:
+        if delay and time.time() + delay < domain_deadline:
             time.sleep(delay)
     if not successful:
         result["error"] = "site unreachable"
@@ -809,7 +839,11 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
     company = guess_company_name(info.get("title", ""), info.get("site_name", ""),
                                  info.get("domain", ""))
     signals = [signal for signal in INTENT_SIGNALS if signal in text.lower()][:6]
+    size_hits = [signal for signal in (cfg["targeting"].get("size_signals") or [])
+                 if str(signal).lower() in text.lower()][:3]
     notes_parts = []
+    if size_hits:
+        notes_parts.append("size: " + ", ".join(str(s) for s in size_hits))
     if info.get("description"):
         notes_parts.append("about: " + re.sub(r"\s+", " ", info["description"])[:180])
     if signals:
@@ -986,16 +1020,36 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
                    contacts: List[Dict[str, str]], stats: Dict[str, Any]) -> None:
     discovery = cfg["discovery"]
     limit = max(0, to_int(discovery.get("enrich_limit"), 20))
+    budget = max(60, to_int(discovery.get("research_budget_seconds"), 900))
+    started = time.time()
     known_domains = {row["domain"].lower() for row in contacts if row.get("domain")}
+    # Spend the limited per-run research slots on the industries we are actually
+    # targeting, instead of on whatever queries happened to run first.
+    focus_words: List[str] = []
+    for key in cfg["targeting"].get("focus_industries") or []:
+        label = str(key).lower()
+        focus_words.append(label.replace("_", " "))
+        profile = industry_profile(cfg, label)
+        focus_words.extend(str(word).lower() for word in profile.get("keywords") or [])
+    focus_words = [word for word in focus_words if word]
+
+    def focus_rank(item: Dict[str, str]) -> int:
+        text = " ".join([str(item.get("company", "")), str(item.get("source", ""))]).lower()
+        return 0 if any(word in text for word in focus_words) else 1
+
+    ordered = sorted(needs, key=focus_rank)
     processed = 0
     remaining: List[Dict[str, str]] = []
-    for need in needs:
+    for index, need in enumerate(ordered):
         domain = need.get("domain", "").lower()
         if not domain or domain in known_domains:
             continue
-        if processed >= limit:
-            remaining.append(need)
-            continue
+        if processed >= limit or time.time() - started > budget:
+            # Leave the rest in needs_contact.csv for the next run instead of
+            # letting a slow site eat the whole job.
+            remaining.extend(item for item in ordered[index:]
+                             if str(item.get("domain", "")).lower() not in known_domains)
+            break
         processed += 1
         info = research_domain(cfg, domain)
         if info.get("error"):
@@ -1629,7 +1683,10 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         if row["domain"].lower() in contacted_domains:
             continue
         candidates.append(row)
-    candidates.sort(key=lambda r: (-to_int(r.get("score"), 0), r.get("discovered_at", "")))
+    focus = {str(item).strip().lower() for item in cfg["targeting"].get("focus_industries") or []}
+    # Focus industries are mailed first, then by score: pharma work is the priority.
+    candidates.sort(key=lambda r: (0 if str(r.get("industry", "")).lower() in focus else 1,
+                                   -to_int(r.get("score"), 0), r.get("discovered_at", "")))
     delay = float(cfg["sending"].get("delay_seconds", 3) or 0)
     for row in candidates[:remaining]:
         try:
@@ -1750,6 +1807,23 @@ def render_report(cfg: Dict[str, Any], stats: Dict[str, Any], contacts: List[Dic
                   "not_interested", "unsubscribed", "bounced", "closed"):
         lines.append("| %s | %d |" % (stage, counts.get(stage, 0)))
     lines.append("")
+    open_threads = [row for row in contacts
+                    if row.get("stage") in ("contacted", "followed_up", "booking_offered",
+                                            "interested", "auto_acknowledged")]
+    open_threads.sort(key=lambda r: r.get("next_followup_at") or "9999-99-99")
+    if open_threads:
+        lines.append("## Open threads and follow-ups")
+        lines.append("")
+        lines.append("| Company | Email | Stage | Mails | Next follow-up |")
+        lines.append("| --- | --- | --- | --- | --- |")
+        for row in open_threads[:25]:
+            lines.append("| %s | %s | %s | %s | %s |" % (
+                row.get("company") or row.get("domain", ""), row.get("email", ""),
+                row.get("stage", ""), row.get("emails_sent", "0"),
+                row.get("next_followup_at") or "-"))
+        if len(open_threads) > 25:
+            lines.append("| ... %d more in data/contacts.csv | | | | |" % (len(open_threads) - 25))
+        lines.append("")
     if stats["outbox"]:
         lines.append("## Emails prepared (nothing was sent)")
         lines.append("")

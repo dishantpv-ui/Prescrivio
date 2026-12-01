@@ -19,6 +19,12 @@
           "body": "Hi {{first_name}},\n\nSplitting a study across three vendors usually costs more in coordination than it saves in fees. Methods transfer badly, timelines drift, and someone has to chase.\n\nWe hold {{service_focus}} under one roof in Mohali: {{proof_point}}, 25+ years of practice. Methods are documented so they transfer, and the data stand up when a regulator or a partner reads them.\n\nWould it help to compare notes on one programme? {{booking_line}}\n\nBest regards,"
         },
         {
+          "id": "pharma-small-team",
+          "when": {"industries": ["pharmaceutical"]},
+          "subject": "{{company}} - a lab you do not have to hire",
+          "body": "Hi {{first_name}},\n\nA small pharma team usually has one formulation or analytical question holding a programme up, and hiring a full lab to answer it is not realistic.\n\nWe act as that lab for the length of the question: {{service_focus}}. {{proof_point}}, 25+ years. One defined study, documented so your team and any partner can follow it.\n\nWould it help to talk through the one piece you would hand over first? {{booking_line}}\n\nBest regards,"
+        },
+        {
           "id": "cro-overflow",
           "when": {"industries": ["contract_research"]},
           "subject": "{{company}} - overflow capacity, quietly",

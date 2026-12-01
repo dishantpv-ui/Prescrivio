@@ -1,9 +1,17 @@
 name: Outreach agent
 
-# 04:30 UTC = 10:00 IST, Monday to Saturday (Sunday is closed).
+# Three attempts a day, Monday to Saturday (Sunday is closed), all inside the
+# 09:30-18:30 IST send window and all on off-hour minutes because GitHub drops
+# or delays schedule events queued at the top of the hour. The morning run
+# finds and mails new prospects; the later runs pick up replies and follow-ups
+# that arrived during the day. The daily cap in data/state.json stops the
+# repeat runs from mailing anyone twice.
+#   04:23 UTC = 09:53 IST, 07:37 UTC = 13:07 IST, 11:13 UTC = 16:43 IST
 on:
   schedule:
-    - cron: "30 4 * * 1-6"
+    - cron: "23 4 * * 1-6"
+    - cron: "37 7 * * 1-6"
+    - cron: "13 11 * * 1-6"
   workflow_dispatch:
     inputs:
       dry_run:
