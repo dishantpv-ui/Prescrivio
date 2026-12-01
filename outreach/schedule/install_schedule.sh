@@ -17,5 +17,5 @@ launchctl enable "gui/$UID/$LABEL" 2>/dev/null || true
 
 echo "installed: $TARGET"
 launchctl list | grep -i prescrivio || echo "job registered (not listed yet)"
-echo "next runs: Monday-Saturday 10:00 local time; a missed run starts on wake."
+echo "next runs: daily at 10:20 and 17:40 local time; a missed run starts on wake."
 echo "logs: $HERE/../logs/daily.log"

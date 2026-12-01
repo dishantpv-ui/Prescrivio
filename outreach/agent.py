@@ -1111,7 +1111,7 @@ KNOWN_PLACEHOLDERS = {
     "contact_name", "contact_title", "sender_name", "sender_title", "sender_company",
     "sender_email", "sender_phone", "sender_address", "booking_url", "booking_line",
     "slot_1", "slot_2", "slot_3", "today", "date", "service_focus", "proof_point",
-    "unsubscribe_email", "research_note",
+    "unsubscribe_email", "research_note", "site_summary", "need_line",
 }
 
 
@@ -1167,6 +1167,46 @@ def slot_label(slot: dt.datetime) -> str:
     return slot.strftime("%a %d %b, %H:%M IST")
 
 
+NEED_PHRASES = [
+    (("tech transfer", "technology transfer"), "a tech transfer"),
+    (("stability", "shelf life"), "stability and shelf-life work"),
+    (("method development", "method valid"), "analytical method development"),
+    (("bioavailab", "bioequivalen"), "bioavailability work"),
+    (("clinical trial", "clinical supply"), "clinical supply work"),
+    (("regulatory submission", "regulatory"), "regulatory-ready documentation"),
+    (("contract manufactur", "cdmo"), "CDMO capacity"),
+    (("formulation", "preformulation"), "formulation development"),
+]
+
+
+def site_summary_from(notes: str) -> str:
+    """The one-line 'what this company does' we learned from their own site."""
+    match = re.search(r"about:\s*(.+?)(?:\s*\|\s*(?:signals|size):|$)", notes or "", re.S)
+    if not match:
+        return ""
+    text = re.sub(r"\s+", " ", match.group(1)).strip(" .-|;,")
+    if len(text) < 30:
+        return ""
+    if len(text) > 130:
+        cut = text[:130].rsplit(" ", 1)[0]
+        text = cut.rstrip(" .,;-")
+    text = re.sub(r"\b(we|our|us)\b", lambda m: m.group(1), text, flags=re.I)
+    return text
+
+
+def need_line_from(notes: str) -> str:
+    """Turn the site signals into the need we can name out loud in the email."""
+    signals = ""
+    match = re.search(r"signals:\s*([^|]+)", notes or "")
+    if match:
+        signals = match.group(1).lower()
+    haystack = signals or (notes or "").lower()
+    for keywords, phrase in NEED_PHRASES:
+        if any(word in haystack for word in keywords):
+            return phrase
+    return "formulation, analytical or stability work"
+
+
 def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
     company_cfg = cfg["company"]
     sender = cfg["sender"]
@@ -1211,6 +1251,8 @@ def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
         "proof_point": profile.get("proof_point") or "50+ scientists across eight service areas",
         "unsubscribe_email": str(sender.get("email", "")),
         "research_note": row.get("notes", ""),
+        "site_summary": site_summary_from(row.get("notes", "")),
+        "need_line": need_line_from(row.get("notes", "")),
     }
 
 
@@ -1969,7 +2011,7 @@ def run(args: argparse.Namespace) -> int:
             stats["errors"].append("research stop: %s" % exc)
             log("research stopped: %s" % exc, "error")
 
-    if can_send and not within_send_window(cfg):
+    if can_send and not (getattr(args, "ignore_window", False) or within_send_window(cfg)):
         stats["warnings"].append("outside the send window; emails deferred")
         can_send = False
     if can_send:
@@ -2252,6 +2294,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     run_parser.add_argument("--offline", action="store_true", help="no network calls at all")
     run_parser.add_argument("--no-discover", action="store_true", help="skip new prospect search")
     run_parser.add_argument("--limit", type=int, default=None, help="override the daily send limit")
+    run_parser.add_argument("--ignore-window", action="store_true",
+                            help="send even outside the configured send window")
     check_parser = sub.add_parser("check", help="validate configuration and access")
     check_parser.add_argument("--strict", action="store_true", help="exit 1 when not ready to send")
     verify_parser = sub.add_parser("verify", help="test the SMTP and IMAP logins without sending")

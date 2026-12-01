@@ -8,63 +8,101 @@
       "variants": [
         {
           "id": "pharma-overflow",
-          "when": {"industries": ["pharmaceutical"]},
+          "when": {
+            "industries": [
+              "pharmaceutical"
+            ]
+          },
           "subject": "{{company}} - overflow analytical capacity",
-          "body": "Hi {{first_name}},\n\nMost pharma teams we speak to are not short of work, they are short of bench time. Method development, validation and stability runs queue behind release testing, and the programme slips a month at a time.\n\nWe run those studies as an extension of your lab: {{service_focus}}. {{proof_point}}, 25+ years.\n\nIf a queue is forming, is it worth 20 minutes to see whether we can take one study off it? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nMost pharma teams we speak to are not short of work, they are short of bench time. Method development, validation and stability runs queue behind release testing, and the programme slips a month at a time.\n\nWe run those studies as an extension of your lab: {{service_focus}}. {{proof_point}}, 25+ years.\n\nIf a queue is forming, is it worth 20 minutes to see whether we can take one study off it? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "pharma-one-roof",
-          "when": {"industries": ["pharmaceutical"]},
+          "when": {
+            "industries": [
+              "pharmaceutical"
+            ]
+          },
           "subject": "{{company}} - one lab for the whole study",
-          "body": "Hi {{first_name}},\n\nSplitting a study across three vendors usually costs more in coordination than it saves in fees. Methods transfer badly, timelines drift, and someone has to chase.\n\nWe hold {{service_focus}} under one roof in Mohali: {{proof_point}}, 25+ years of practice. Methods are documented so they transfer, and the data stand up when a regulator or a partner reads them.\n\nWould it help to compare notes on one programme? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nSplitting a study across three vendors usually costs more in coordination than it saves in fees. Methods transfer badly, timelines drift, and someone has to chase.\n\nWe hold {{service_focus}} under one roof in Mohali: {{proof_point}}, 25+ years of practice. Methods are documented so they transfer, and the data stand up when a regulator or a partner reads them.\n\nWould it help to compare notes on one programme? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "pharma-small-team",
-          "when": {"industries": ["pharmaceutical"]},
+          "when": {
+            "industries": [
+              "pharmaceutical"
+            ]
+          },
           "subject": "{{company}} - a lab you do not have to hire",
-          "body": "Hi {{first_name}},\n\nA small pharma team usually has one formulation or analytical question holding a programme up, and hiring a full lab to answer it is not realistic.\n\nWe act as that lab for the length of the question: {{service_focus}}. {{proof_point}}, 25+ years. One defined study, documented so your team and any partner can follow it.\n\nWould it help to talk through the one piece you would hand over first? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nA small pharma team usually has one formulation or analytical question holding a programme up, and hiring a full lab to answer it is not realistic.\n\nWe act as that lab for the length of the question: {{service_focus}}. {{proof_point}}, 25+ years. One defined study, documented so your team and any partner can follow it.\n\nWould it help to talk through the one piece you would hand over first? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "cro-overflow",
-          "when": {"industries": ["contract_research"]},
+          "when": {
+            "industries": [
+              "contract_research"
+            ]
+          },
           "subject": "{{company}} - overflow capacity, quietly",
-          "body": "Hi {{first_name}},\n\nWhen a CRO takes on more than the bench can carry, the choice is turning work away or finding a partner who can absorb it without it showing.\n\nWe take that overflow: {{service_focus}}. {{proof_point}}, 25+ years. We work under your client relationship, not around it.\n\nWould it be useful to know what we can take at short notice? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nWhen a CRO takes on more than the bench can carry, the choice is turning work away or finding a partner who can absorb it without it showing.\n\nWe take that overflow: {{service_focus}}. {{proof_point}}, 25+ years. We work under your client relationship, not around it.\n\nWould it be useful to know what we can take at short notice? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "biotech-bench",
-          "when": {"industries": ["biotechnology"]},
+          "when": {
+            "industries": [
+              "biotechnology"
+            ]
+          },
           "subject": "{{company}} - extra bench capacity for your pipeline",
-          "body": "Hi {{first_name}},\n\nWhen a programme moves faster than the internal lab can absorb, the options are hire (slow), delay (expensive), or outsource one defined piece (fast).\n\nWe are the third option. {{service_focus}}, with {{proof_point}} and 25+ years behind the team, scoped around the decision your data need to support.\n\nIs capacity a live question for you this quarter? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nWhen a programme moves faster than the internal lab can absorb, the options are hire (slow), delay (expensive), or outsource one defined piece (fast).\n\nWe are the third option. {{service_focus}}, with {{proof_point}} and 25+ years behind the team, scoped around the decision your data need to support.\n\nIs capacity a live question for you this quarter? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "nutra-claims",
-          "when": {"industries": ["nutraceutical", "food_beverage"]},
+          "when": {
+            "industries": [
+              "nutraceutical",
+              "food_beverage"
+            ]
+          },
           "subject": "{{company}} - data behind your label claims",
-          "body": "Hi {{first_name}},\n\nA claim on a {{industry}} label is only worth what the data behind it can defend, and most launch delays we see come from stability or efficacy data that arrived late or never covered the claim in the first place.\n\nThat work is what we do: {{service_focus}}, with {{proof_point}} and 25+ years in the field.\n\nIf a launch or a label change is on your roadmap, is a short call useful? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nA claim on a {{industry}} label is only worth what the data behind it can defend, and most launch delays we see come from stability or efficacy data that arrived late or never covered the claim in the first place.\n\nThat work is what we do: {{service_focus}}, with {{proof_point}} and 25+ years in the field.\n\nIf a launch or a label change is on your roadmap, is a short call useful? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "device-change",
-          "when": {"industries": ["medical_device"]},
+          "when": {
+            "industries": [
+              "medical_device"
+            ]
+          },
           "subject": "{{company}} - extractables after a material change",
-          "body": "Hi {{first_name}},\n\nMaterial and supplier changes are where device programmes tend to stick: the technical file needs evidence the current data do not cover, and the test list gets written by habit rather than by contact type and duration.\n\nWe plan and run that work: {{service_focus}}. {{proof_point}}, 25+ years behind the team.\n\nWorth a short technical call before the next change? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nMaterial and supplier changes are where device programmes tend to stick: the technical file needs evidence the current data do not cover, and the test list gets written by habit rather than by contact type and duration.\n\nWe plan and run that work: {{service_focus}}. {{proof_point}}, 25+ years behind the team.\n\nWorth a short technical call before the next change? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "cosmetics-two-questions",
-          "when": {"industries": ["cosmetics"]},
+          "when": {
+            "industries": [
+              "cosmetics"
+            ]
+          },
           "subject": "{{company}} - preservation and shelf life",
-          "body": "Hi {{first_name}},\n\nTwo questions decide most cosmetic launches: does the preservation system hold under challenge, and will the formula still meet spec at the end of its shelf life.\n\nWe test both, {{service_focus}}, alongside formulation work when a texture or an active needs reworking. {{proof_point}}, 25+ years.\n\nIs either of those open for you right now? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nTwo questions decide most cosmetic launches: does the preservation system hold under challenge, and will the formula still meet spec at the end of its shelf life.\n\nWe test both, {{service_focus}}, alongside formulation work when a texture or an active needs reworking. {{proof_point}}, 25+ years.\n\nIs either of those open for you right now? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "chem-agri-stall",
-          "when": {"industries": ["agrochemical", "specialty_chemical"]},
+          "when": {
+            "industries": [
+              "agrochemical",
+              "specialty_chemical"
+            ]
+          },
           "subject": "{{company}} - formulation and stability capacity",
-          "body": "Hi {{first_name}},\n\nAgrochemical and specialty chemical programmes tend to stall on the same three things: a formulation that will not hold, a stability profile that shifts with packaging, and a method that will not transfer to another lab.\n\nWe work on all three: {{service_focus}}, with {{proof_point}} and 25+ years of practice.\n\nIs any of that on your list this year? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nAgrochemical and specialty chemical programmes tend to stall on the same three things: a formulation that will not hold, a stability profile that shifts with packaging, and a method that will not transfer to another lab.\n\nWe work on all three: {{service_focus}}, with {{proof_point}} and 25+ years of practice.\n\nIs any of that on your list this year? {{booking_line}}\n\nBest regards,"
         },
         {
           "id": "generic-one-study",
           "when": {},
           "subject": "{{company}} - one study, done properly",
-          "body": "Hi {{first_name}},\n\nMost companies do not set out to build a full laboratory. They need one study done properly, on time, by people who have run it before.\n\nThat is what we do: {{service_focus}}, with {{proof_point}} and 25+ years of practice. Work is scoped around the decision your data need to support, not a fixed test menu.\n\nWorth 20 minutes to see whether we fit? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\n{{#if site_summary}}I looked at {{domain}} before writing rather than guessing: {{site_summary}}.\n\nIf {{need_line}} is on your list this quarter, that is exactly the piece we take off a small team's hands.{{/if}}\n\nMost companies do not set out to build a full laboratory. They need one study done properly, on time, by people who have run it before.\n\nThat is what we do: {{service_focus}}, with {{proof_point}} and 25+ years of practice. Work is scoped around the decision your data need to support, not a fixed test menu.\n\nWorth 20 minutes to see whether we fit? {{booking_line}}\n\nBest regards,"
         }
       ]
     },
