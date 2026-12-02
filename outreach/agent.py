@@ -1194,7 +1194,7 @@ def slot_label(slot: dt.datetime) -> str:
 
 
 NEED_PHRASES = [
-    (("tech transfer", "technology transfer"), "a tech transfer"),
+    (("tech transfer", "technology transfer"), "tech transfer work"),
     (("stability", "shelf life"), "stability and shelf-life work"),
     (("method development", "method valid"), "analytical method development"),
     (("bioavailab", "bioequivalen"), "bioavailability work"),
@@ -1240,10 +1240,12 @@ def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
     slots = proposed_slots(cfg, 3)
     labels = [slot_label(slot) for slot in slots] + ["", "", ""]
     url = booking_url(cfg)
-    if url:
-        booking_line = "You can pick a time that suits you here: %s" % url
-    else:
-        booking_line = "Reply with a time that suits you and I'll send the invite."
+    # Cold-email practice: the first email carries no link, only a question. A
+    # reply is a stronger signal than a click, and link-free copy keeps the
+    # intro out of promotions. The scheduler link goes in the booking email.
+    booking_line = "Reply with a time that suits you and I'll send the invite."
+    proof_point = str(profile.get("proof_point")
+                      or "50+ scientists across eight service areas").strip()
     first_name = "there"
     name = (row.get("contact_name") or "").strip()
     if name:
@@ -1274,7 +1276,8 @@ def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
         "today": today.strftime("%d %B %Y"),
         "date": today.strftime("%Y-%m-%d"),
         "service_focus": profile.get("service_focus") or "analytical, formulation and preclinical programmes",
-        "proof_point": profile.get("proof_point") or "50+ scientists across eight service areas",
+        "proof_point": proof_point,
+        "proof_point_title": proof_point[:1].upper() + proof_point[1:],
         "unsubscribe_email": str(sender.get("email", "")),
         "research_note": row.get("notes", ""),
         "site_summary": site_summary_from(row.get("notes", "")),
@@ -1325,7 +1328,8 @@ def html_body(text: str) -> str:
 
 
 def build_message(cfg: Dict[str, Any], row: Dict[str, str], subject: str, body: str,
-                  ics: Optional[str] = None) -> EmailMessage:
+                  ics: Optional[str] = None,
+                  thread_ids: Optional[List[str]] = None) -> EmailMessage:
     settings = smtp_settings(cfg) or {
         "from_email": str(cfg["sender"].get("email", "")),
         "from_name": str(cfg["sender"].get("name") or cfg["company"].get("name", "")),
@@ -1343,6 +1347,11 @@ def build_message(cfg: Dict[str, Any], row: Dict[str, str], subject: str, body: 
     message["Message-ID"] = make_msgid(domain=sender_domain)
     message["List-Unsubscribe"] = "<mailto:%s?subject=unsubscribe>" % settings["from_email"]
     message["X-Outreach-Agent"] = "prescrivio-outreach/1"
+    if thread_ids:
+        # Follow-ups belong in the same thread as the intro: it reads as a
+        # continuation in the recipient's inbox instead of a second cold email.
+        message["In-Reply-To"] = thread_ids[-1]
+        message["References"] = " ".join(thread_ids[-5:])
     message.set_content(body)
     message.add_alternative(html_body(body), subtype="html")
     if ics:
@@ -1460,7 +1469,11 @@ def send_sequence(cfg: Dict[str, Any], templates: Dict[str, Any], row: Dict[str,
         slots = proposed_slots(cfg, 1)
         if slots and cfg.get("booking", {}).get("attach_ics", True) and not booking_url(cfg):
             ics = build_ics(cfg, row, slots[0])
-    message = build_message(cfg, row, subject, body, ics)
+    thread_ids: List[str] = []
+    if sequence != "initial":
+        stored = state.get("threads", {}).get(row["email"].lower()) or {}
+        thread_ids = [str(item) for item in stored.get("message_ids") or [] if str(item).strip()]
+    message = build_message(cfg, row, subject, body, ics, thread_ids)
     if dry:
         path = write_outbox(message, row)
         stats["outbox"].append({"company": row.get("company", ""), "email": row.get("email", ""),
@@ -2339,7 +2352,8 @@ def selftest() -> int:
     row = {"email": "a@acme.com", "company": "Acme", "domain": "acme.com", "industry": "pharmaceutical",
            "contact_name": "", "country": "India", "notes": "", "stage": "new"}
     subject, body, variant = compose(cfg, templates, row, "initial")
-    assert "Acme" in subject and "{{" not in body and "{{" not in subject, "compose"
+    assert subject.endswith("?") and "acme" not in subject.lower(), "compose subject"
+    assert "{{" not in body and "{{" not in subject, "compose placeholders"
     print("self-test passed: csv, render, discovery helpers, reply classifier, ICS, compose (%s)" % variant)
     return 0
 

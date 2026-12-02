@@ -16,6 +16,7 @@ passed.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -137,8 +138,8 @@ def run_demo_flow() -> int:
     check("medical device variant", find(rows, GAMMA)["last_template"] == "device-change",
           find(rows, GAMMA)["last_template"])
     check("unsubscribe header", "List-Unsubscribe" in sent_to(ALPHA)[0]["raw"])
-    check("follow-up scheduled in 4 days",
-          find(rows, ALPHA)["next_followup_at"] == (today + dt.timedelta(days=4)).isoformat(),
+    check("follow-up scheduled in 3 days",
+          find(rows, ALPHA)["next_followup_at"] == (today + dt.timedelta(days=3)).isoformat(),
           find(rows, ALPHA)["next_followup_at"])
 
     print("2. interested reply -> booking email")
@@ -237,9 +238,12 @@ def run_demo_flow() -> int:
     if sent_to(ZETA):
         check("follow-up stays in the thread", sent_to(ZETA)[-1]["subject"].startswith("Re: "),
               sent_to(ZETA)[-1]["subject"])
+        check("follow-up is attached to the intro thread",
+              "In-Reply-To" in sent_to(ZETA)[-1]["raw"],
+              sent_to(ZETA)[-1]["raw"][:400])
     check("emails_sent incremented", zeta["emails_sent"] == "2", zeta["emails_sent"])
-    check("second follow-up in 11 days",
-          zeta["next_followup_at"] == (today + dt.timedelta(days=11)).isoformat(),
+    check("second follow-up in 5 days",
+          zeta["next_followup_at"] == (today + dt.timedelta(days=5)).isoformat(),
           zeta["next_followup_at"])
 
     print("9. rerun is idempotent")
@@ -375,6 +379,71 @@ def run_demo_flow() -> int:
     check("self-description counts as a size signal",
           agent.self_described_hits("We are a small team building niche injectables.",
                                     ["small team"]) == ["small team"])
+
+    print("17. cold-email copy rules")
+
+    copy_row = {"email": "copy@example.com", "company": "Example Pharma",
+                "domain": "example-pharma.example", "industry": "pharmaceutical",
+                "contact_name": "Dana", "country": "Germany",
+                "last_subject": "is your analytical queue backing up?",
+                "stage": "new",
+                "notes": "size: small team | about: A small team developing niche injectables. | "
+                         "signals: tech transfer, stability"}
+    copy_ctx = agent.build_context(config, copy_row)
+
+    def prose_and_sentences(text):
+        prose = re.sub(r"\s+", " ", text.split("Best regards")[0]).strip()
+        prose = re.sub(r"^Hi [^,]+,?\s*", "", prose).strip()
+        parts = [part for part in re.split(r"(?<=[.!?])\s+", prose) if re.search(r"[A-Za-z]", part)]
+        return prose, parts
+
+    spam_words = ("free", "guarantee", "risk-free", "act now", "limited time", "100%",
+                  "$$", "click here", "urgent", "no cost", "winner", "cheap")
+    for variant in agent.load_templates()["sequences"]["initial"]["variants"]:
+        subject = agent.render(variant["subject"], copy_ctx)
+        body = agent.render(variant["body"], copy_ctx)
+        prose, parts = prose_and_sentences(body)
+        average = sum(len(part.split()) for part in parts) / max(1, len(parts))
+        check("%s: subject is a short question" % variant["id"],
+              subject.endswith("?") and len(subject.split()) <= 7, subject)
+        check("%s: subject avoids the company name" % variant["id"],
+              "example pharma" not in subject.lower(), subject)
+        check("%s: opens with a question" % variant["id"],
+              bool(parts) and parts[0].endswith("?"), parts[:1])
+        check("%s: six sentences or fewer" % variant["id"], len(parts) <= 6, len(parts))
+        check("%s: short sentences" % variant["id"],
+              max(len(part.split()) for part in parts) <= 26, max(len(part.split()) for part in parts))
+        check("%s: ends on the call to action" % variant["id"],
+              len(parts) >= 2 and parts[-2].endswith("?"), parts[-2:])
+        check("%s: no link in the first email" % variant["id"],
+              "http" not in prose.lower() and "@" not in prose, prose[:200])
+        check("%s: no spam wording" % variant["id"],
+              not any(word in prose.lower() for word in spam_words), prose[:200])
+        check("%s: no unresolved placeholders" % variant["id"], "{{" not in body + subject)
+
+    linked_subject, linked_body, _ = agent.compose(linked_cfg, agent.load_templates(),
+                                                   copy_row, "initial")
+    check("intro stays link-free when a scheduler is configured",
+          "http" not in linked_body.split("Best regards")[0].lower(), linked_body[:300])
+
+    followups = agent.load_config()["sending"]["followups"]
+    check("three-email sequence", len(followups) == 2, len(followups))
+    check("follow-ups spaced two to five days",
+          all(2 <= int(step.get("after_days", 0)) <= 5 for step in followups),
+          [step.get("after_days") for step in followups])
+    for sequence in ("followup_1", "followup_2"):
+        subject, body, _ = agent.compose(config, agent.load_templates(), copy_row, sequence)
+        prose, parts = prose_and_sentences(body)
+        check("%s: short bump" % sequence, len(parts) <= 4, len(parts))
+        check("%s: stays in the thread" % sequence, subject.startswith("Re: "), subject)
+        check("%s: no link" % sequence, "http" not in prose.lower(), prose[:200])
+
+    booking_subject, booking_body, _ = agent.compose(linked_cfg, agent.load_templates(),
+                                                     copy_row, "booking")
+    check("booking email offers windows and a link",
+          "Two 30-minute windows" in booking_body and "cal.com/prescrivio/intro" in booking_body)
+    check("booking email asks for a reply",
+          "Reply with whichever suits" in booking_body and "Reply with" in booking_body)
 
     print("")
     if failures:

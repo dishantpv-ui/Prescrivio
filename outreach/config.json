@@ -129,8 +129,8 @@
           "excipient",
           "drug product"
         ],
-        "service_focus": "analytical method development, stability studies, extractables and leachables, and preclinical safety work",
-        "proof_point": "50+ scientists across preclinical, analytical, formulation and microbiology teams"
+        "service_focus": "analytical method development, stability and extractables work",
+        "proof_point": "50+ scientists across preclinical, analytical and formulation teams"
       },
       "biotechnology": {
         "label": "biotechnology",
@@ -145,8 +145,8 @@
           "biosimilar",
           "molecular biology"
         ],
-        "service_focus": "bioanalytical support, microbiology and molecular biology work, and formulation development",
-        "proof_point": "an integrated team covering preclinical, analytical and microbiological disciplines"
+        "service_focus": "bioanalytical, microbiology and formulation work",
+        "proof_point": "an integrated team across preclinical, analytical and microbiology disciplines"
       },
       "nutraceutical": {
         "label": "nutraceutical",
@@ -161,8 +161,8 @@
           "ayurvedic",
           "ingredient supplier"
         ],
-        "service_focus": "ingredient characterisation, efficacy and bioavailability studies, probiotic testing and supplement development",
-        "proof_point": "formulation and biological testing in one organisation, from extract to finished dosage form"
+        "service_focus": "ingredient testing, efficacy and bioavailability studies",
+        "proof_point": "formulation and biological testing in one team"
       },
       "medical_device": {
         "label": "medical device",
@@ -177,8 +177,8 @@
           "combination product",
           "sterile device"
         ],
-        "service_focus": "biocompatibility evaluation, biological and toxicological risk assessment, and extractables and leachables studies",
-        "proof_point": "evaluation planning that maps contact category and duration to the evidence actually needed"
+        "service_focus": "biocompatibility, toxicological risk and extractables work",
+        "proof_point": "evaluation planning that maps contact type and duration to the evidence needed"
       },
       "cosmetics": {
         "label": "cosmetic",
@@ -192,8 +192,8 @@
           "beauty brand",
           "cosmeceutical"
         ],
-        "service_focus": "stability and microbiological testing, formulation development and efficacy evaluation",
-        "proof_point": "analytical and microbiological testing under one roof, with formulation support"
+        "service_focus": "stability, microbiology and formulation work",
+        "proof_point": "analytical and microbiological testing under one roof"
       },
       "food_beverage": {
         "label": "food and beverage",
@@ -222,8 +222,8 @@
           "agri input",
           "seed treatment"
         ],
-        "service_focus": "formulation development, analytical testing and biological evaluation",
-        "proof_point": "formulation and analytical capability applied to complex agricultural matrices"
+        "service_focus": "formulation, analytical and biological evaluation",
+        "proof_point": "formulation and analytical capability for complex matrices"
       },
       "specialty_chemical": {
         "label": "specialty chemical",
@@ -248,13 +248,13 @@
           "contract manufacturing",
           "outsourcing partner"
         ],
-        "service_focus": "overflow capacity for preclinical, analytical and formulation programmes",
-        "proof_point": "eight integrated service areas and a 50+ strong scientific team"
+        "service_focus": "overflow capacity for preclinical, analytical and formulation work",
+        "proof_point": "eight integrated service areas and a 50+ strong team"
       },
       "other": {
         "label": "specialty",
         "keywords": [],
-        "service_focus": "analytical, formulation and preclinical programmes",
+        "service_focus": "analytical, formulation and preclinical work",
         "proof_point": "50+ scientists across eight integrated service areas"
       }
     }
@@ -417,11 +417,11 @@
     "followups": [
       {
         "sequence": "followup_1",
-        "after_days": 4
+        "after_days": 3
       },
       {
         "sequence": "followup_2",
-        "after_days": 11
+        "after_days": 5
       }
     ]
   },
