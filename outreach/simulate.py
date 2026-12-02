@@ -100,6 +100,10 @@ def run_demo_flow() -> int:
     agent.send_owner_digest = lambda *args, **kwargs: None
 
     config = json.loads(agent.CONFIG_PATH.read_text())
+    # The demo seeds cover every industry to exercise the template variants, so the
+    # small-pharma qualification gate is switched off here and tested separately.
+    config["targeting"]["require_focus_industry"] = False
+    config["targeting"]["require_size_signal"] = False
     config["discovery"]["seed_contacts"] = SEEDS
     config["discovery"]["seed_domains"] = []
     agent.CONFIG_PATH.write_text(json.dumps(config, indent=2))
@@ -332,6 +336,45 @@ def run_demo_flow() -> int:
     check("demo banner present", "Sample data for design review" in demo)
     check("demo shows a booked call", "NovaCure Pharmaceuticals" in demo)
     check("demo has no placeholders", "{{" not in demo and "None" not in demo)
+
+    print("16. small-pharma targeting gate")
+
+    def prospect(domain, industry, notes, score="80"):
+        return {"id": "PSC-" + domain, "company": domain.split(".")[0].title(),
+                "domain": domain, "website": "https://" + domain, "industry": industry,
+                "country": "India", "contact_name": "", "contact_title": "",
+                "email": "info@" + domain, "email_status": "public", "source": "simulate",
+                "discovered_at": today.isoformat(), "score": score, "stage": "new",
+                "last_contact_at": "", "next_followup_at": "", "emails_sent": "0",
+                "last_template": "", "last_subject": "", "reply_at": "",
+                "reply_type": "", "booked_at": "", "notes": notes}
+
+    gate_cfg = json.loads(json.dumps(config))
+    gate_cfg["targeting"]["require_focus_industry"] = True
+    gate_cfg["targeting"]["require_size_signal"] = True
+    gate_rows = [
+        prospect("small-pharma.example", "pharmaceutical",
+                 "size: startup | about: A virtual pharmaceutical company developing niche "
+                 "injectables. | signals: partnership, formulation"),
+        prospect("leadgen.example", "other",
+                 "size: startup | about: Find verified business emails at scale. | signals: partnership"),
+        prospect("big-pharma.example", "pharmaceutical",
+                 "about: A global pharmaceutical company with 40,000 employees."),
+    ]
+    gate_before = len(sent)
+    agent.plan_outreach(gate_cfg, agent.load_templates(), agent.state_default(), gate_rows,
+                        agent.new_stats(), False, 10)
+    gate_sent = [item["to"] for item in sent[gate_before:]]
+    check("only the small pharma unit is mailed",
+          gate_sent == ["info@small-pharma.example"], gate_sent)
+    check("off-target prospect left untouched", gate_rows[1]["stage"] == "new", gate_rows[1]["stage"])
+    check("no-size prospect left untouched", gate_rows[2]["stage"] == "new", gate_rows[2]["stage"])
+    check("third-person 'startups' is not a size signal",
+          agent.self_described_hits("We provide testing services for startups and emerging biotechs.",
+                                    ["startup", "emerging", "small team"]) == [])
+    check("self-description counts as a size signal",
+          agent.self_described_hits("We are a small team building niche injectables.",
+                                    ["small team"]) == ["small team"])
 
     print("")
     if failures:

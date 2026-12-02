@@ -752,9 +752,9 @@ def score_prospect(cfg: Dict[str, Any], industry: str, country: str,
     # Weight the industries the owner actually wants: small pharma first.
     weights = targeting.get("industry_weights") or {}
     score += to_int(weights.get(industry), 0)
-    size_signals = [str(signal).lower() for signal in targeting.get("size_signals") or []
+    size_signals = [str(signal) for signal in targeting.get("size_signals") or []
                     if str(signal).strip()]
-    if any(signal in lowered for signal in size_signals):
+    if self_described_hits(text, size_signals):
         score += to_int(targeting.get("size_bonus"), 0)
     if email:
         local = email.split("@")[0].lower()
@@ -826,6 +826,27 @@ def research_domain(cfg: Dict[str, Any], domain: str) -> Dict[str, Any]:
     return result
 
 
+def self_described_hits(text: str, signals: List[str]) -> List[str]:
+    """Size words only count when the company uses them about itself.
+
+    A giant CRO writes "services for startups" and a lead-gen vendor writes
+    "small business leads"; neither is a small unit. Requiring the word to sit
+    inside a first-person phrase ("we are a small team", "our boutique lab")
+    keeps those out of the qualified queue.
+    """
+    flat = " ".join(text.lower().split())
+    hits: List[str] = []
+    for signal in signals:
+        needle = str(signal).lower().strip()
+        if not needle:
+            continue
+        pattern = (r"\b(?:we(?:'re| are)|our)\s+(?:an?\s+)?(?:[\w-]+\s+){0,3}"
+                   + re.escape(needle) + r"\b")
+        if re.search(pattern, flat):
+            hits.append(str(signal))
+    return hits
+
+
 def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dict[str, Any]:
     profiles = cfg["targeting"].get("industry_profiles", {})
     text = info.get("text", "")
@@ -839,8 +860,7 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
     company = guess_company_name(info.get("title", ""), info.get("site_name", ""),
                                  info.get("domain", ""))
     signals = [signal for signal in INTENT_SIGNALS if signal in text.lower()][:6]
-    size_hits = [signal for signal in (cfg["targeting"].get("size_signals") or [])
-                 if str(signal).lower() in text.lower()][:3]
+    size_hits = self_described_hits(text, [str(s) for s in cfg["targeting"].get("size_signals") or []])[:3]
     notes_parts = []
     if size_hits:
         notes_parts.append("size: " + ", ".join(str(s) for s in size_hits))
@@ -1714,6 +1734,17 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         return
     contacted_domains = {row["domain"].lower() for row in contacts
                          if row.get("domain") and row.get("stage") not in ("new", "")}
+    targeting = cfg["targeting"]
+    focus = {str(item).strip().lower() for item in targeting.get("focus_industries") or []}
+    # The owner's ask is narrow: small pharmaceutical units that want a partner.
+    # Mailing a lead-gen vendor or a global generics giant wastes the daily cap,
+    # so both conditions are enforced before a prospect can be contacted.
+    require_focus = bool(targeting.get("require_focus_industry"))
+    require_size = bool(targeting.get("require_size_signal"))
+    partner_words = [str(word).lower() for word in targeting.get("partner_signals") or []
+                     if str(word).strip()]
+    skipped_focus = 0
+    skipped_size = 0
     candidates = []
     for row in contacts:
         if row.get("stage") not in ("new", ""):
@@ -1724,11 +1755,27 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
             continue
         if row["domain"].lower() in contacted_domains:
             continue
+        if require_focus and focus and str(row.get("industry", "")).lower() not in focus:
+            skipped_focus += 1
+            continue
+        if require_size and "size:" not in str(row.get("notes", "")).lower():
+            skipped_size += 1
+            continue
         candidates.append(row)
-    focus = {str(item).strip().lower() for item in cfg["targeting"].get("focus_industries") or []}
-    # Focus industries are mailed first, then by score: pharma work is the priority.
-    candidates.sort(key=lambda r: (0 if str(r.get("industry", "")).lower() in focus else 1,
-                                   -to_int(r.get("score"), 0), r.get("discovered_at", "")))
+    if skipped_focus:
+        stats["warnings"].append("%d prospect(s) held back: outside the focus industries" % skipped_focus)
+    if skipped_size:
+        stats["warnings"].append("%d prospect(s) held back: their site shows no small-team signal" % skipped_size)
+
+    def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, str]:
+        notes = str(row.get("notes", "")).lower()
+        partner = 0 if any(word in notes for word in partner_words) else 1
+        industry = str(row.get("industry", "")).lower()
+        return (partner, 0 if industry in focus else 1,
+                -to_int(row.get("score"), 0), row.get("discovered_at", ""))
+
+    # Partnership-minded small pharma first, then by score.
+    candidates.sort(key=candidate_rank)
     delay = float(cfg["sending"].get("delay_seconds", 3) or 0)
     for row in candidates[:remaining]:
         try:
