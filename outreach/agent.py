@@ -826,6 +826,12 @@ def research_domain(cfg: Dict[str, Any], domain: str) -> Dict[str, Any]:
     return result
 
 
+def bare_domain(value: str) -> str:
+    """Lower-case host without a leading www., used for exclusion checks."""
+    domain = str(value or "").strip().lower()
+    return domain[4:] if domain.startswith("www.") else domain
+
+
 def self_described_hits(text: str, signals: List[str]) -> List[str]:
     """Size words only count when the company uses them about itself.
 
@@ -1741,6 +1747,8 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
     # so both conditions are enforced before a prospect can be contacted.
     require_focus = bool(targeting.get("require_focus_industry"))
     require_size = bool(targeting.get("require_size_signal"))
+    excluded = {bare_domain(domain) for domain in targeting.get("exclude_domains") or []
+                if str(domain).strip()}
     partner_words = [str(word).lower() for word in targeting.get("partner_signals") or []
                      if str(word).strip()]
     skipped_focus = 0
@@ -1754,6 +1762,10 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         if to_int(row.get("score"), 0) < min_score:
             continue
         if row["domain"].lower() in contacted_domains:
+            continue
+        if bare_domain(row["domain"]) in excluded:
+            # The owner asked us never to approach these companies, whatever
+            # the score says.
             continue
         if require_focus and focus and str(row.get("industry", "")).lower() not in focus:
             skipped_focus += 1

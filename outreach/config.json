@@ -109,7 +109,11 @@
       "looking for a partner"
     ],
     "size_bonus": 8,
-    "exclude_domains": [],
+    "exclude_domains": [
+      "venusremedies.com",
+      "venusremedies.in",
+      "venusremedies.co.in"
+    ],
     "industry_profiles": {
       "pharmaceutical": {
         "label": "pharmaceutical",
