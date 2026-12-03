@@ -109,10 +109,35 @@
       "looking for a partner"
     ],
     "size_bonus": 8,
+    "fallback_signals": [
+      "formulat",
+      "manufactur",
+      "product development",
+      "dosage form",
+      "tablet",
+      "capsule",
+      "injectable"
+    ],
+    "service_provider_signals": [
+      "consultanc",
+      "consulting",
+      "consultant",
+      "advisory",
+      "staff augmentation",
+      "contract research",
+      "testing services",
+      "regulatory affairs",
+      "regulatory submission",
+      "sourcing platform",
+      "export platform",
+      "marketplace",
+      "gxp"
+    ],
     "exclude_domains": [
       "venusremedies.com",
       "venusremedies.in",
-      "venusremedies.co.in"
+      "venusremedies.co.in",
+      "westpharma.com"
     ],
     "industry_profiles": {
       "pharmaceutical": {
@@ -264,7 +289,7 @@
     "api_key_env": "SEARCH_API_KEY",
     "results_per_query": 10,
     "queries_per_run": 6,
-    "enrich_limit": 40,
+    "enrich_limit": 90,
     "research_budget_seconds": 900,
     "request_timeout": 12,
     "delay_seconds": 1.5,
@@ -413,6 +438,7 @@
     "enabled": true,
     "daily_limit": 15,
     "min_score": 45,
+    "size_fallback_limit": 5,
     "delay_seconds": 4,
     "followups": [
       {

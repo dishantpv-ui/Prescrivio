@@ -118,6 +118,16 @@ INTENT_SIGNALS = [
     "quality control", "shelf life", "bioavailab", "biocompatib",
 ]
 
+# Wording that only appears on the site of a company far too large to need a
+# small development partner. A high score must never outvote this.
+LARGE_SIGNAL_PATTERNS = [
+    r"\bglobal(?:ly)? leader\b", r"\bworld leader\b", r"\bleading (?:global|worldwide)\b",
+    r"\boffices worldwide\b", r"\bworldwide offices\b", r"\bfortune 500\b",
+    r"\b(?:nasdaq|nyse)\b", r"\bbillion\b", r"\bpublicly traded\b",
+    r"\b(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{3,})\+?\s+(?:employees|people|staff)\b",
+    r"\bover\s+[0-9]{2,}\s+(?:sites|facilities|countries)\b",
+]
+
 UNSUB_KW = [
     "unsubscribe", "remove me", "remove my", "opt out", "opt-out", "stop emailing",
     "do not contact", "don't contact me", "dont contact me", "take me off", "stop contacting",
@@ -867,7 +877,12 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
                                  info.get("domain", ""))
     signals = [signal for signal in INTENT_SIGNALS if signal in text.lower()][:6]
     size_hits = self_described_hits(text, [str(s) for s in cfg["targeting"].get("size_signals") or []])[:3]
+    flat = " ".join(text.lower().split())
+    big_hits = [match.group(0) for pattern in LARGE_SIGNAL_PATTERNS
+                for match in re.finditer(pattern, flat)][:2]
     notes_parts = []
+    if big_hits:
+        notes_parts.append("big: " + ", ".join(big_hits))
     if size_hits:
         notes_parts.append("size: " + ", ".join(str(s) for s in size_hits))
     if info.get("description"):
@@ -1065,6 +1080,9 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
 
     ordered = sorted(needs, key=focus_rank)
     processed = 0
+    found = 0
+    unreachable = 0
+    no_email = 0
     remaining: List[Dict[str, str]] = []
     for index, need in enumerate(ordered):
         domain = need.get("domain", "").lower()
@@ -1083,6 +1101,7 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
             need["suggested_action"] = "Retry later; check the website manually"
             remaining.append(need)
             stats["needs_contact"] += 1
+            unreachable += 1
             continue
         profile = build_profile(cfg, info, need.get("source", "discovery"))
         if not profile.get("email"):
@@ -1095,6 +1114,7 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
             })
             remaining.append(need)
             stats["needs_contact"] += 1
+            no_email += 1
             continue
         min_score = to_int(cfg["targeting"].get("min_score"), 45)
         added = {
@@ -1119,11 +1139,16 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
         contacts.append(added)
         known_domains.add(domain)
         stats["enriched"] += 1
+        found += 1
         if profile["score"] >= min_score:
             stats["qualified"] += 1
         log("researched %s -> %s (%s, score %s)" % (
             domain, profile["email"], profile["industry"], profile["score"]))
     needs[:] = remaining
+    if processed:
+        # Without this line a run that finds nothing looks like it did nothing.
+        log("research summary: %d site(s) checked, %d with an inbox, %d unreachable, "
+            "%d without a public email" % (processed, found, unreachable, no_email))
 
 
 # --------------------------------------------------------------------------- #
@@ -1765,8 +1790,9 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
     partner_words = [str(word).lower() for word in targeting.get("partner_signals") or []
                      if str(word).strip()]
     skipped_focus = 0
-    skipped_size = 0
+    skipped_big = 0
     candidates = []
+    near_miss: List[Dict[str, str]] = []
     for row in contacts:
         if row.get("stage") not in ("new", ""):
             continue
@@ -1780,17 +1806,22 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
             # The owner asked us never to approach these companies, whatever
             # the score says.
             continue
+        notes_text = str(row.get("notes", "")).lower()
+        if "big:" in notes_text:
+            # A household-name manufacturer or a global CRO does not need us.
+            skipped_big += 1
+            continue
         if require_focus and focus and str(row.get("industry", "")).lower() not in focus:
             skipped_focus += 1
             continue
-        if require_size and "size:" not in str(row.get("notes", "")).lower():
-            skipped_size += 1
+        if require_size and "size:" not in notes_text:
+            near_miss.append(row)
             continue
         candidates.append(row)
     if skipped_focus:
         stats["warnings"].append("%d prospect(s) held back: outside the focus industries" % skipped_focus)
-    if skipped_size:
-        stats["warnings"].append("%d prospect(s) held back: their site shows no small-team signal" % skipped_size)
+    if skipped_big:
+        stats["warnings"].append("%d prospect(s) held back: large company, wrong fit" % skipped_big)
 
     def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, str]:
         notes = str(row.get("notes", "")).lower()
@@ -1801,6 +1832,31 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
 
     # Partnership-minded small pharma first, then by score.
     candidates.sort(key=candidate_rank)
+    # The size line is a quality filter, not a reason to mail nobody: most small
+    # makers never write "we are a small team". When too few sites qualify,
+    # top up with the best-scoring formulation or manufacturing prospects.
+    fallback_limit = to_int(cfg["sending"].get("size_fallback_limit"), 0) if require_size else 0
+    if fallback_limit > 0 and near_miss and len(candidates) < remaining:
+        maker_words = [str(word).lower() for word in targeting.get("fallback_signals") or []
+                       if str(word).strip()]
+        provider_words = [str(word).lower()
+                          for word in targeting.get("service_provider_signals") or []
+                          if str(word).strip()]
+        eligible = [row for row in near_miss
+                    if any(word in str(row.get("notes", "")).lower() for word in maker_words)
+                    and not any(word in str(row.get("notes", "")).lower()
+                                for word in provider_words)]
+        eligible.sort(key=candidate_rank)
+        extra = [row for row in eligible if row not in candidates][:fallback_limit]
+        if extra:
+            stats["warnings"].append(
+                "%d prospect(s) mailed without a size line: best-scoring formulation or "
+                "manufacturing sites" % len(extra))
+            candidates.extend(extra)
+    held = [row for row in near_miss if row not in candidates]
+    if held:
+        stats["warnings"].append("%d prospect(s) held back: no formulation or manufacturing "
+                                 "work on their site" % len(held))
     delay = float(cfg["sending"].get("delay_seconds", 3) or 0)
     for row in candidates[:remaining]:
         try:
