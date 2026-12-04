@@ -67,7 +67,7 @@ CONTACT_FIELDS = [
 
 NEED_FIELDS = [
     "company", "domain", "website", "industry", "country",
-    "source", "discovered_at", "reason", "suggested_action",
+    "source", "discovered_at", "reason", "suggested_action", "checked_at",
 ]
 
 STAGES_OPEN = ("new", "contacted", "followed_up", "interested", "booking_offered")
@@ -663,7 +663,15 @@ def extract_emails(raw_html: str, text: str) -> List[str]:
 
 def same_site(email: str, domain: str) -> bool:
     email_domain = email.split("@")[-1]
-    return email_domain == domain or email_domain.endswith("." + domain) or domain.endswith("." + email_domain)
+    if email_domain == domain or email_domain.endswith("." + domain) or domain.endswith("." + email_domain):
+        return True
+    # Small labs run rdlaboratories.us and take mail at rdlaboratories.com: the
+    # same business on two TLDs is still their inbox, not a third party's.
+    if is_freemail(email_domain):
+        return False
+    site_label = bare_domain(domain).split(".")[0]
+    mail_label = bare_domain(email_domain).split(".")[0]
+    return bool(site_label) and len(site_label) >= 4 and site_label == mail_label
 
 
 def pick_email(emails: List[str], domain: str) -> str:
@@ -819,7 +827,11 @@ def research_domain(cfg: Dict[str, Any], domain: str) -> Dict[str, Any]:
             result["description"] = meta_content(raw, "og:description") or meta_content(raw, "description")
         if not result["site_name"]:
             result["site_name"] = meta_content(raw, "og:site_name")
-        if successful >= 3:
+        # Labs often hide the inbox on a later page (/about, /team, /imprint),
+        # so keep going until one turns up, but never spend the whole run here.
+        if successful >= 3 and extract_emails(raw, texts[-1]):
+            break
+        if successful >= 5:
             break
         if delay and time.time() + delay < domain_deadline:
             time.sleep(delay)
@@ -1074,11 +1086,36 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
         focus_words.extend(str(word).lower() for word in profile.get("keywords") or [])
     focus_words = [word for word in focus_words if word]
 
-    def focus_rank(item: Dict[str, str]) -> int:
-        text = " ".join([str(item.get("company", "")), str(item.get("source", ""))]).lower()
-        return 0 if any(word in text for word in focus_words) else 1
+    # A row that was already crawled and had no inbox is not worth a second
+    # fetch today: retrying the same dead ends every run is what kept the fresh
+    # lab candidates from ever being researched.
+    retry_days = max(1, to_int(discovery.get("needs_retry_days"), 14))
+    skip_domains = {bare_domain(d) for d in cfg["targeting"].get("exclude_domains") or []
+                    if str(d).strip()}
+    skip_domains |= {str(d).lower().strip() for d in discovery.get("blocked_domains") or []}
+    now = dt.datetime.now(IST)
 
-    ordered = sorted(needs, key=focus_rank)
+    def recently_checked(item: Dict[str, str]) -> bool:
+        stamp = str(item.get("checked_at", "")).strip()
+        if not stamp:
+            return False
+        try:
+            seen = dt.datetime.fromisoformat(stamp)
+        except ValueError:
+            return False
+        if seen.tzinfo is None:
+            seen = seen.replace(tzinfo=IST)
+        return now - seen < dt.timedelta(days=retry_days)
+
+    def focus_rank(item: Dict[str, str]) -> Tuple[int, int]:
+        text = " ".join([str(item.get("company", "")), str(item.get("source", ""))]).lower()
+        fresh = 1 if str(item.get("checked_at", "")).strip() else 0
+        return (fresh, 0 if any(word in text for word in focus_words) else 1)
+
+    # Newest first inside each bucket: the labs found in this pass matter more
+    # than a queue entry from two weeks ago.
+    ordered = sorted(needs, key=lambda item: str(item.get("discovered_at", "")), reverse=True)
+    ordered.sort(key=focus_rank)
     processed = 0
     found = 0
     unreachable = 0
@@ -1088,6 +1125,13 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
         domain = need.get("domain", "").lower()
         if not domain or domain in known_domains:
             continue
+        if bare_domain(domain) in skip_domains:
+            # Already ruled out for outreach (giants, the owner's exclusions);
+            # crawling them again only spends the research budget.
+            continue
+        if recently_checked(need):
+            remaining.append(need)
+            continue
         if processed >= limit or time.time() - started > budget:
             # Leave the rest in needs_contact.csv for the next run instead of
             # letting a slow site eat the whole job.
@@ -1095,6 +1139,7 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
                              if str(item.get("domain", "")).lower() not in known_domains)
             break
         processed += 1
+        need["checked_at"] = now_iso()
         info = research_domain(cfg, domain)
         if info.get("error"):
             need["reason"] = info["error"]
@@ -1789,6 +1834,23 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
                 if str(domain).strip()}
     partner_words = [str(word).lower() for word in targeting.get("partner_signals") or []
                      if str(word).strip()]
+    # Small testing labs and CROs are a segment of their own: they already run
+    # studies for other companies, so they have both the client record and the
+    # reason to hand us the work they have to decline. They reach the queue on
+    # that evidence rather than on a self-described size line.
+    lab_config = targeting.get("lab_partner") or {}
+    lab_industries = {str(key).lower() for key in lab_config.get("industries") or []
+                      if str(key).strip()}
+    # A lab reads as "medical_device" or "pharmaceutical" about as often as
+    # "testing laboratory", so the segment is recognised from what the site
+    # says it does, not only from its industry label.
+    lab_signals = [str(sig).lower() for sig in lab_config.get("signals") or []
+                   if str(sig).strip()]
+    lab_required = [str(sig).lower() for sig in lab_config.get("require_signals") or []
+                    if str(sig).strip()]
+    lab_blocked = [str(sig).lower() for sig in lab_config.get("exclude_signals") or []
+                   if str(sig).strip()]
+    lab_flags: Dict[str, bool] = {}
     skipped_focus = 0
     skipped_big = 0
     candidates = []
@@ -1811,10 +1873,25 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
             # A household-name manufacturer or a global CRO does not need us.
             skipped_big += 1
             continue
-        if require_focus and focus and str(row.get("industry", "")).lower() not in focus:
+        industry_key = str(row.get("industry", "")).lower()
+        row_key = str(row.get("id") or row.get("email") or row.get("domain")).lower()
+        partner_lab = False
+        looks_like_lab = (industry_key in lab_industries
+                          or any(sig in notes_text for sig in lab_signals))
+        if looks_like_lab:
+            partner_lab = ((not lab_required
+                            or any(sig in notes_text for sig in lab_required))
+                           and not any(sig in notes_text for sig in lab_blocked))
+        if partner_lab and industry_key not in lab_industries:
+            # Same evidence, same segment: the lab copy and the lab profile fit
+            # a testing lab however its site happened to be filed.
+            row["industry"] = "testing_lab"
+            industry_key = "testing_lab"
+        lab_flags[row_key] = partner_lab
+        if require_focus and focus and industry_key not in focus and not partner_lab:
             skipped_focus += 1
             continue
-        if require_size and "size:" not in notes_text:
+        if require_size and "size:" not in notes_text and not partner_lab:
             near_miss.append(row)
             continue
         candidates.append(row)
@@ -1832,6 +1909,18 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
 
     # Partnership-minded small pharma first, then by score.
     candidates.sort(key=candidate_rank)
+    lab_cap = to_int(cfg["sending"].get("lab_segment_limit"), 0)
+    if lab_cap > 0 and lab_flags:
+        def is_lab(row: Dict[str, str]) -> bool:
+            key = str(row.get("id") or row.get("email") or row.get("domain")).lower()
+            return bool(lab_flags.get(key))
+
+        labs = [row for row in candidates if is_lab(row)][:lab_cap]
+        makers = [row for row in candidates if not is_lab(row)]
+        if labs:
+            # The labs are what this pass is for, so they go out first and the
+            # remaining slots keep the small-maker queue moving.
+            candidates = labs + makers
     # The size line is a quality filter, not a reason to mail nobody: most small
     # makers never write "we are a small team". When too few sites qualify,
     # top up with the best-scoring formulation or manufacturing prospects.

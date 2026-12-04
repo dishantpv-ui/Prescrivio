@@ -77,13 +77,15 @@
       "India"
     ],
     "focus_industries": [
-      "pharmaceutical"
+      "pharmaceutical",
+      "testing_lab"
     ],
     "industry_weights": {
       "pharmaceutical": 15,
       "contract_research": 6,
       "biotechnology": 6,
-      "nutraceutical": 4
+      "nutraceutical": 4,
+      "testing_lab": 12
     },
     "size_signals": [
       "startup",
@@ -137,7 +139,26 @@
       "venusremedies.com",
       "venusremedies.in",
       "venusremedies.co.in",
-      "westpharma.com"
+      "westpharma.com",
+      "eurofins.com",
+      "labcorp.com",
+      "iconplc.com",
+      "iqvia.com",
+      "syneoshealth.com",
+      "parexel.com",
+      "criver.com",
+      "charlesriver.com",
+      "sgs.com",
+      "intertek.com",
+      "tuvsud.com",
+      "wuxiapptec.com",
+      "catalent.com",
+      "lonza.com",
+      "thermofisher.com",
+      "medpace.com",
+      "altasciences.com",
+      "frontagelab.com",
+      "celerion.com"
     ],
     "industry_profiles": {
       "pharmaceutical": {
@@ -281,7 +302,96 @@
         "keywords": [],
         "service_focus": "analytical, formulation and preclinical work",
         "proof_point": "50+ scientists across eight integrated service areas"
+      },
+      "testing_lab": {
+        "label": "testing laboratory",
+        "keywords": [
+          "testing laboratory",
+          "contract laboratory",
+          "analytical testing",
+          "bioanalytical",
+          "bioanalysis",
+          "glp",
+          "gmp testing",
+          "iso 17025",
+          "nabl",
+          "third party testing",
+          "third-party testing",
+          "contract research organization",
+          "contract research",
+          "cro",
+          "cdmo",
+          "method validation",
+          "stability testing",
+          "microbiology testing",
+          "extractables and leachables",
+          "sample analysis",
+          "assay development",
+          "testing services"
+        ],
+        "service_focus": "overflow capacity for analytical, stability and microbiology testing",
+        "proof_point": "50+ scientists across analytical, microbiology and formulation teams"
       }
+    },
+    "lab_partner": {
+      "industries": [
+        "testing_lab",
+        "contract_research"
+      ],
+      "require_signals": [
+        "client",
+        "sponsor",
+        "trusted",
+        "partner",
+        "collaborat",
+        "outsourc",
+        "serve",
+        "contract",
+        "case stud",
+        "project",
+        "stud",
+        "service",
+        "program",
+        "testing",
+        "pricing",
+        "quote",
+        "request"
+      ],
+      "exclude_signals": [
+        "consultanc",
+        "consulting",
+        "consultant",
+        "advisory",
+        "staff augmentation",
+        "recruit",
+        "marketplace",
+        "sourcing platform",
+        "training provider",
+        "training course",
+        "job board",
+        "distributor",
+        "equipment supplier",
+        "instrument sales"
+      ],
+      "signals": [
+        "testing laboratory",
+        "testing lab",
+        "contract laboratory",
+        "analytical laboratory",
+        "bioanalytical",
+        "analytical testing",
+        "contract testing",
+        "stability testing",
+        "method validation",
+        "microbiology testing",
+        "extractables",
+        "contract research",
+        "analytical services",
+        "testing services",
+        "glp",
+        "iso 17025",
+        "nabl"
+      ]
     }
   },
   "discovery": {
@@ -334,6 +444,14 @@
       }
     ],
     "queries": [
+      "contract testing laboratory pharmaceutical partnership contact us",
+      "small CRO bioanalytical testing laboratory contact us",
+      "independent analytical testing laboratory pharmaceutical clients contact us",
+      "third party pharmaceutical testing laboratory contact us",
+      "contract research organization small team partnership contact us",
+      "stability testing laboratory outsourcing partner contact us",
+      "microbiology testing laboratory pharma contact us",
+      "method validation laboratory pharmaceutical contact us",
       "small pharmaceutical company looking for research partner contact us",
       "pharmaceutical startup seeking formulation development partner contact us",
       "small pharma company outsourcing analytical development partner contact us",
@@ -432,7 +550,8 @@
       "webmd.com",
       "ema.europa.eu",
       "ich.org"
-    ]
+    ],
+    "needs_retry_days": 14
   },
   "sending": {
     "enabled": true,
@@ -449,7 +568,8 @@
         "sequence": "followup_2",
         "after_days": 5
       }
-    ]
+    ],
+    "lab_segment_limit": 7
   },
   "replies": {
     "lookback_days": 10,

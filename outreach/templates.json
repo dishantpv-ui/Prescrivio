@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "signature": {
     "text": "{{sender_name}}\n{{sender_title}} | {{sender_company}}\n{{sender_email}} | {{sender_phone}}\n{{sender_address}}\n\nNot relevant? Reply \"unsubscribe\" and I will not contact you again."
   },
@@ -103,6 +103,28 @@
           "when": {},
           "subject": "one study or a whole lab?",
           "body": "Hi {{first_name}},\n\nDo you need one study run properly rather than a whole laboratory?\n\nYour site mentions {{need_line}}, which is close to what we do all day.\n\nThat work is {{service_focus}}, scoped around your decision.\n\n{{proof_point_title}}, 25+ years of practice.\n\nWorth 20 minutes to see whether we fit? {{booking_line}}\n\nBest regards,"
+        },
+        {
+          "id": "lab-overflow-partner",
+          "when": {
+            "industries": [
+              "testing_lab",
+              "contract_research"
+            ]
+          },
+          "subject": "overflow studies under your name?",
+          "body": "Hi {{first_name}},\n\nWhen the bench is full, do you turn the study away or send it out?\n\nYour site mentions {{need_line}}, and a lab already carrying client work is the easiest place to add a second bench.\n\nWe take that overflow under your method and your project number: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, written to the format your client expects.\n\nWould it help to scope one study you would otherwise decline? {{booking_line}}\n\nBest regards,"
+        },
+        {
+          "id": "lab-second-bench",
+          "when": {
+            "industries": [
+              "testing_lab",
+              "contract_research"
+            ]
+          },
+          "subject": "one more bench for your lab?",
+          "body": "Hi {{first_name}},\n\nDoes a study wait because the bench is already committed to another client?\n\nYour site mentions {{need_line}}, which is where a second bench helps most.\n\nWe work as your lab's overflow partner, so your client sees your report, not a new vendor.\n\n{{proof_point_title}}, 25+ years, and one defined study is enough to start.\n\nWould a standing monthly slot be more use than one-off work? {{booking_line}}\n\nBest regards,"
         }
       ]
     },
@@ -113,6 +135,17 @@
           "when": {},
           "subject": "Quick follow-up - {{company}}",
           "body": "Hi {{first_name}},\n\nOne more thought, then I will leave it with you.\n\nWe can start with one defined piece, so you see how we run a study before anything larger is discussed.\n\nWould that be easier than a call? Just reply with the question you are trying to answer.\n\nBest regards,"
+        },
+        {
+          "id": "lab-followup-capacity",
+          "when": {
+            "industries": [
+              "testing_lab",
+              "contract_research"
+            ]
+          },
+          "subject": "Re: {{company}}",
+          "body": "Hi {{first_name}},\n\nOne practical thought: the studies that hurt are the ones you decline.\n\nIf a release batch or method transfer is due before the bench clears, we can hold a slot and start on your paperwork.\n\nReply with the study type and I will say within a day whether we can take it.\n\nBest regards,"
         }
       ]
     },
