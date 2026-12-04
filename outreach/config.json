@@ -158,7 +158,10 @@
       "medpace.com",
       "altasciences.com",
       "frontagelab.com",
-      "celerion.com"
+      "celerion.com",
+      "pipelinepharma.com",
+      "pharmacompass.com",
+      "contractlaboratory.com"
     ],
     "industry_profiles": {
       "pharmaceutical": {
@@ -371,7 +374,16 @@
         "job board",
         "distributor",
         "equipment supplier",
-        "instrument sales"
+        "instrument sales",
+        "pipeline intelligence",
+        "dossier marketplace",
+        "directory of",
+        "comparison platform",
+        "information platform",
+        "data platform",
+        "insights platform",
+        "licensing platform",
+        "listing service"
       ],
       "signals": [
         "testing laboratory",
