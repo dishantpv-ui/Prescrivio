@@ -1207,6 +1207,7 @@ KNOWN_PLACEHOLDERS = {
     "contact_name", "contact_title", "sender_name", "sender_title", "sender_company",
     "sender_email", "sender_phone", "sender_address", "booking_url", "booking_line",
     "slot_1", "slot_2", "slot_3", "today", "date", "service_focus", "proof_point",
+    "proof_point_title",
     "unsubscribe_email", "research_note", "site_summary", "need_line",
 }
 
