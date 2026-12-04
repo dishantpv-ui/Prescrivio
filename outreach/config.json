@@ -161,7 +161,65 @@
       "celerion.com",
       "pipelinepharma.com",
       "pharmacompass.com",
-      "contractlaboratory.com"
+      "contractlaboratory.com",
+      "nelsonlabs.com",
+      "smithers.com",
+      "toxikon.com",
+      "pacificbiolabs.com"
+    ],
+    "demand_niches": [
+      {
+        "name": "extractables and leachables",
+        "phrase": "extractables and leachables work",
+        "weight": 10,
+        "signals": ["extractable", "leachable", "e&l"]
+      },
+      {
+        "name": "nitrosamine and impurity profiling",
+        "phrase": "nitrosamine and impurity profiling",
+        "weight": 10,
+        "signals": [
+          "nitrosamine",
+          "impurity profiling",
+          "impurity method",
+          "genotoxic impurity",
+          "mutagenic impurity"
+        ]
+      },
+      {
+        "name": "elemental impurities",
+        "phrase": "ICH Q3D elemental impurity work",
+        "weight": 8,
+        "signals": ["elemental impurity", "ich q3d", "trace metal", "heavy metal testing"]
+      },
+      {
+        "name": "container closure integrity",
+        "phrase": "container closure integrity testing",
+        "weight": 8,
+        "signals": [
+          "container closure",
+          "closure integrity",
+          "dye ingress",
+          "vacuum decay"
+        ]
+      },
+      {
+        "name": "biocompatibility and materials",
+        "phrase": "biocompatibility and material characterisation",
+        "weight": 8,
+        "signals": [
+          "biocompatib",
+          "iso 10993",
+          "material characteri",
+          "materials characteri"
+        ]
+      },
+      {
+        "name": "PFAS",
+        "phrase": "PFAS screening work",
+        "weight": 8,
+        "signals": ["pfas", "perfluoro", "polyfluoro"]
+      }
     ],
     "industry_profiles": {
       "pharmaceutical": {
@@ -501,7 +559,15 @@
       "biotech startup formulation development contact us",
       "pharmaceutical company in-licensing partner contact us",
       "pharmaceutical company clinical trial supply contact us",
-      "pharmaceutical company microbiology testing partner contact us"
+      "pharmaceutical company microbiology testing partner contact us",
+      "extractables and leachables testing laboratory contact us",
+      "nitrosamine impurity testing laboratory contact us",
+      "elemental impurities ICH Q3D testing laboratory contact us",
+      "container closure integrity testing laboratory contact us",
+      "ISO 10993 biocompatibility testing laboratory contact us",
+      "PFAS testing laboratory pharmaceutical contact us",
+      "single-use system extractables testing laboratory contact us",
+      "nitrosamine method development laboratory contact us"
     ],
     "blocked_domains": [
       "linkedin.com",

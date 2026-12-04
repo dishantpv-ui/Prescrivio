@@ -875,6 +875,34 @@ def self_described_hits(text: str, signals: List[str]) -> List[str]:
     return hits
 
 
+def detect_demand_niche(targeting: Dict[str, Any], text: str) -> Tuple[str, str, int]:
+    """Name the thin-supply testing niche a company's own site points at.
+
+    Some testing work is short of capacity and rising on regulation:
+    extractables and leachables, nitrosamine methods, ICH Q3D elemental
+    impurities, container closure integrity, biocompatibility and PFAS. A
+    prospect whose site names that work is a better use of a daily slot than
+    another generalist, so the niche is read once here and both the score and
+    the email's need line follow it.
+    """
+    flat = " ".join(str(text or "").lower().split())
+    if not flat:
+        return "", "", 0
+    best: Tuple[str, str, int] = ("", "", 0)
+    for niche in targeting.get("demand_niches") or []:
+        if not isinstance(niche, dict):
+            continue
+        signals = [str(signal).lower().strip() for signal in niche.get("signals") or []
+                   if str(signal).strip()]
+        if not signals or not any(signal in flat for signal in signals):
+            continue
+        weight = to_int(niche.get("weight"), 0)
+        if weight > best[2]:
+            name = str(niche.get("name") or "").strip()
+            best = (name, str(niche.get("phrase") or name).strip(), weight)
+    return best
+
+
 def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dict[str, Any]:
     profiles = cfg["targeting"].get("industry_profiles", {})
     text = info.get("text", "")
@@ -885,6 +913,13 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
     country = detect_country(text, info.get("domain", ""),
                              [str(c) for c in cfg["targeting"].get("preferred_countries", [])])
     score = score_prospect(cfg, industry, country, email, text, info.get("description", ""))
+    niche_name, niche_phrase, niche_weight = detect_demand_niche(cfg["targeting"], " ".join([
+        info.get("title", ""), info.get("description", ""), text,
+    ]))
+    if niche_weight:
+        # Demand-led work with thin supply is worth more than another
+        # generalist site, so the niche lifts the row into the daily cap.
+        score = min(100, score + niche_weight)
     company = guess_company_name(info.get("title", ""), info.get("site_name", ""),
                                  info.get("domain", ""))
     signals = [signal for signal in INTENT_SIGNALS if signal in text.lower()][:6]
@@ -897,6 +932,8 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
         notes_parts.append("big: " + ", ".join(big_hits))
     if size_hits:
         notes_parts.append("size: " + ", ".join(str(s) for s in size_hits))
+    if niche_phrase:
+        notes_parts.append("niche: " + niche_phrase)
     if info.get("description"):
         notes_parts.append("about: " + re.sub(r"\s+", " ", info["description"])[:180])
     if signals:
@@ -1293,6 +1330,13 @@ def site_summary_from(notes: str) -> str:
 
 def need_line_from(notes: str) -> str:
     """Turn the site signals into the need we can name out loud in the email."""
+    niche = re.search(r"niche:\s*([^|]+)", notes or "")
+    if niche:
+        # A named shortage reads better than the generic phrase: it shows we
+        # read what they do rather than guessing from the industry label.
+        phrase = niche.group(1).strip().strip(" .,;")
+        if phrase:
+            return phrase
     signals = ""
     match = re.search(r"signals:\s*([^|]+)", notes or "")
     if match:
@@ -1901,11 +1945,17 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
     if skipped_big:
         stats["warnings"].append("%d prospect(s) held back: large company, wrong fit" % skipped_big)
 
-    def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, str]:
+    def niche_of(row: Dict[str, str]) -> Tuple[str, str, int]:
+        return detect_demand_niche(targeting, str(row.get("notes", "")))
+
+    def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, int, str]:
         notes = str(row.get("notes", "")).lower()
         partner = 0 if any(word in notes for word in partner_words) else 1
         industry = str(row.get("industry", "")).lower()
-        return (partner, 0 if industry in focus else 1,
+        # Demand-led niches lead: thin supply and rising demand is where a
+        # specialist is likeliest to have work it cannot absorb.
+        niche = 0 if niche_of(row)[2] else 1
+        return (niche, partner, 0 if industry in focus else 1,
                 -to_int(row.get("score"), 0), row.get("discovered_at", ""))
 
     # Partnership-minded small pharma first, then by score.
@@ -1947,8 +1997,18 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
     if held:
         stats["warnings"].append("%d prospect(s) held back: no formulation or manufacturing "
                                  "work on their site" % len(held))
+    chosen = candidates[:remaining]
+    niche_rows = [row for row in chosen if niche_of(row)[2]]
+    if niche_rows:
+        names: List[str] = []
+        for row in niche_rows:
+            label = niche_of(row)[0] or "demand niche"
+            if label not in names:
+                names.append(label)
+        stats["warnings"].append("%d prospect(s) in demand niches this pass: %s"
+                                 % (len(niche_rows), ", ".join(names)))
     delay = float(cfg["sending"].get("delay_seconds", 3) or 0)
-    for row in candidates[:remaining]:
+    for row in chosen:
         try:
             send_sequence(cfg, templates, row, "initial", state, dry, stats)
             contacted_domains.add(row["domain"].lower())
