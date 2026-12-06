@@ -932,6 +932,13 @@ def build_profile(cfg: Dict[str, Any], info: Dict[str, Any], source: str) -> Dic
         notes_parts.append("big: " + ", ".join(big_hits))
     if size_hits:
         notes_parts.append("size: " + ", ".join(str(s) for s in size_hits))
+    record = trial_record(source)
+    if record:
+        # The registry record is why this row exists, so it travels with the
+        # contact and the intro can name the study.
+        notes_parts.append("trial: %s %s (%s, %s)" % (
+            record.get("phase") or "study", record.get("condition", ""),
+            record.get("status", ""), record.get("nct", "")))
     if niche_phrase:
         notes_parts.append("niche: " + niche_phrase)
     if info.get("description"):
@@ -1018,10 +1025,291 @@ def add_need(needs: List[Dict[str, str]], domain: str, company: str, source: str
     })
 
 
+CLINICALTRIALS_API = "https://clinicaltrials.gov/api/v2/studies"
+# A registry hit for a directory or a namesake is not the sponsor's own site,
+# and mailing one wastes a daily slot.
+TRIAL_DIRECTORIES = {
+    "clinicaltrials.gov", "linkedin.com", "crunchbase.com", "zoominfo.com",
+    "bloomberg.com", "wikipedia.org", "pitchbook.com", "owler.com",
+    "glassdoor.com", "facebook.com", "x.com", "twitter.com", "youtube.com",
+    "biospace.com", "prnewswire.com", "businesswire.com", "globenewswire.com",
+    "sec.gov", "apollo.io", "rocketreach.co", "dnb.com", "indeed.com",
+}
+SPONSOR_LEGAL_WORDS = {"co", "ltd", "limited", "inc", "llc", "plc", "ag", "sa", "as",
+                       "gmbh", "bv", "nv", "oy", "srl", "spa", "corp", "corporation",
+                       "company", "holdings", "group", "the", "of", "and", "pvt"}
+SPONSOR_GENERIC_WORDS = SPONSOR_LEGAL_WORDS | {
+    "biotech", "biopharma", "biopharmaceutical", "biopharmaceuticals", "pharmaceutical",
+    "pharmaceuticals", "pharma", "therapeutics", "medical", "sciences", "science",
+    "labs", "laboratories", "laboratory", "healthcare", "biosciences", "biologics",
+    "research", "clinical",
+}
+# A namesake domain (an energy or food company with the same first word) passes
+# a name check but never mentions the clinic, so the guess needs both.
+LIFE_SCIENCE_HINTS = ("pharma", "therapeu", "biotech", "biopharma", "clinic", "medical",
+                      "drug", "patient", "laborator", "bioscience", "life science",
+                      "medicine", "diagnos", "device", "trial", "study")
+
+
+def trial_phase_label(raw: Any) -> str:
+    text = re.sub(r"[^A-Z0-9]", "", str(raw or "").upper())
+    match = re.match(r"^(EARLY)?PHASE(\d+)$", text)
+    if not match:
+        return ""
+    return ("Early Phase %s" if match.group(1) else "Phase %s") % match.group(2)
+
+
+def trial_condition_label(values: Any) -> str:
+    """Keep the condition to something a stranger can read in one breath."""
+    if not isinstance(values, list) or not values:
+        return ""
+    text = re.sub(r"\s+", " ", str(values[0]))
+    text = re.sub(r"\s*\([^)]*\)", "", text).strip(" .,;")
+    words = text.split()
+    if len(words) > 6:
+        text = " ".join(words[:6])
+    return text[:60]
+
+
+def trial_record(source: str) -> Dict[str, str]:
+    """Read back the trial a prospect was found through.
+
+    The registry pass packs the study into the contact's ``source`` field
+    (``clinicaltrials: NCT... | Phase 2 | condition | Recruiting``) so the email
+    can name it without a second CSV schema.
+    """
+    text = str(source or "").strip()
+    if not text.lower().startswith("clinicaltrials") or ":" not in text:
+        return {}
+    pieces = [re.sub(r"\s+", " ", piece).strip()
+              for piece in text.split(":", 1)[1].split("|")]
+    record = dict(zip(("nct", "phase", "condition", "status"), pieces[:4]))
+    return record if record.get("condition") else {}
+
+
+def trial_line_from(record: Dict[str, str]) -> str:
+    phase = record.get("phase", "")
+    condition = record.get("condition", "")
+    if phase and condition:
+        return "your %s study in %s" % (phase, condition)
+    if condition:
+        return "the study in %s" % condition
+    return ""
+
+
+def trial_summary_from(record: Dict[str, str]) -> str:
+    phase = record.get("phase", "")
+    condition = record.get("condition", "")
+    return ("%s in %s" % (phase, condition)) if phase and condition else condition
+
+
+def clinicaltrial_studies(cfg: Dict[str, Any], condition: str) -> List[Dict[str, Any]]:
+    """One page of industry-sponsored studies for a condition, no key needed."""
+    trials = cfg["discovery"].get("clinicaltrials") or {}
+    statuses = [str(item).upper() for item in trials.get("statuses") or ["RECRUITING"]
+                if str(item).strip()]
+    params = {
+        "query.cond": condition,
+        "filter.overallStatus": ",".join(statuses),
+        "filter.advanced": "AREA[LeadSponsorClass]INDUSTRY",
+        "pageSize": str(max(10, min(200, to_int(trials.get("page_size"), 100)))),
+        "fields": "NCTId,LeadSponsorName,LeadSponsorClass,Phase,OverallStatus,Condition",
+    }
+    url = CLINICALTRIALS_API + "?" + urllib.parse.urlencode(params)
+    return list(http_json(url, timeout=30).get("studies") or [])
+
+
+def sponsor_guess_domain(name: str) -> str:
+    """Fallback when the search engine blocks us: build the domain from the name.
+
+    "SpinaFX Medical Inc" is spinafx.com, not spinafxmedical.com, so the legal
+    and generic industry words come off before the guesses are made, and the
+    first word alone is tried before longer joins.
+    """
+    base = re.sub(r"\(.*?\)", " ", name.lower())
+    words = [word for word in re.split(r"[^a-z0-9]+", base) if word]
+    core = [word for word in words if word not in SPONSOR_GENERIC_WORDS]
+    stems: List[str] = []
+    for part in (core[:1], core[:2], core, words[:1], words[:2]):
+        stem = "".join(part)[:40]
+        if len(stem) >= 4 and stem not in stems:
+            stems.append(stem)
+    # The whole name has to be on the page, not just its first word: "Lantern
+    # Pharma Inc" resolves to lantern.com otherwise, and an unrelated company
+    # would get the email.
+    token = re.sub(r"[^a-z0-9]", "", "".join(core) or "".join(words))[:24]
+    attempts: List[Tuple[str, str]] = []
+    for stem in stems[:2]:
+        attempts.append((stem, "com"))
+    if stems:
+        attempts.append((stems[0], "cn"))
+    for stem, tld in attempts:
+        domain = "%s.%s" % (stem, tld)
+        try:
+            raw, _ = http_get("https://" + domain, timeout=5)
+        except Exception:
+            continue
+        text = page_text(raw).lower()
+        flat = re.sub(r"[^a-z0-9]", "", text)
+        if (len(flat) > 200 and token and token in flat
+                and any(hint in text for hint in LIFE_SCIENCE_HINTS)):
+            return domain
+    return ""
+
+
+def sponsor_site(cfg: Dict[str, Any], name: str, blocked: set) -> str:
+    """The registry names the sponsor but never its website; find the real one."""
+    domain = ""
+    try:
+        results = search_web(cfg, '"%s" official site' % name)
+    except Exception as exc:
+        log("clinicaltrials: search unavailable for %s (%s)" % (name, exc))
+        results = []
+    compact = re.sub(r"[^a-z0-9]", "", name.lower())
+    for item in results:
+        found = domain_of(item.get("url", ""))
+        if not found or is_freemail(found):
+            continue
+        base = bare_domain(found)
+        if base in blocked or base in TRIAL_DIRECTORIES:
+            continue
+        label = base.split(".")[0]
+        # Only a domain carrying the sponsor's own name is safe to mail.
+        if len(label) < 4 or label not in compact:
+            continue
+        domain = found
+        break
+    if not domain:
+        domain = sponsor_guess_domain(name)
+    if not domain or bare_domain(domain) in blocked:
+        return ""
+    return domain
+
+
+def discover_clinicaltrials(cfg: Dict[str, Any], contacts: List[Dict[str, str]],
+                            needs: List[Dict[str, str]], stats: Dict[str, Any],
+                            state: Optional[Dict[str, Any]] = None) -> None:
+    """Find companies whose pipeline is visible on ClinicalTrials.gov.
+
+    A sponsor paying for a study today still has to run the preclinical and
+    analytical work behind its next candidate, and a small sponsor has no spare
+    bench for it. That is the approach: the registry supplies a verified
+    pipeline record instead of a claim on a homepage, and the intro names the
+    study. Large pipelines are skipped, and so are the owner's exclusions.
+    """
+    trials = cfg["discovery"].get("clinicaltrials") or {}
+    if not trials.get("enabled"):
+        return
+    conditions = [str(item).strip() for item in trials.get("conditions") or []
+                  if str(item).strip()]
+    if not conditions:
+        stats["warnings"].append("clinicaltrials is on but no conditions are configured")
+        return
+    per_run = max(1, to_int(trials.get("conditions_per_run"), 4))
+    # Rotate through the condition list the same way discovery rotates its
+    # queries, so Monday's run does not re-read Sunday's page.
+    saved = to_int(state.get("trial_offset"), 0) if state else 0
+    start = saved % len(conditions)
+    chosen = [conditions[(start + offset) % len(conditions)]
+              for offset in range(min(per_run, len(conditions)))]
+    if state is not None:
+        state["trial_offset"] = (start + len(chosen)) % len(conditions)
+
+    known_domains = {row["domain"].lower() for row in contacts if row.get("domain")}
+    known_domains |= {row["domain"].lower() for row in needs if row.get("domain")}
+    known_names = {re.sub(r"[^a-z0-9]", "", str(row.get("company", "")).lower())
+                   for row in contacts + needs if row.get("company")}
+    blocked = set(DEFAULT_BLOCKED)
+    blocked |= {str(d).lower().strip() for d in cfg["discovery"].get("blocked_domains") or []}
+    blocked |= {str(d).lower().strip() for d in cfg["targeting"].get("exclude_domains") or []}
+    giant_words = [str(word).lower() for word in trials.get("skip_sponsor_words") or []
+                   if str(word).strip()]
+    max_studies = max(1, to_int(trials.get("max_trials_per_sponsor"), 6))
+
+    sponsors: Dict[str, Dict[str, Any]] = {}
+    for condition in chosen:
+        try:
+            studies = clinicaltrial_studies(cfg, condition)
+        except SetupError:
+            raise
+        except Exception as exc:
+            stats["errors"].append("clinicaltrials '%s': %s" % (condition, exc))
+            continue
+        for study in studies:
+            protocol = study.get("protocolSection") or {}
+            sponsor = (protocol.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}
+            name = re.sub(r"\s+", " ", str(sponsor.get("name") or "")).strip(" .,")
+            if not name or str(sponsor.get("class") or "").upper() != "INDUSTRY":
+                continue
+            key = re.sub(r"[^a-z0-9]", "", name.lower())
+            entry = sponsors.setdefault(key, {"name": name, "count": 0})
+            entry["count"] += 1
+            if entry.get("nct"):
+                continue
+            phases = (protocol.get("designModule") or {}).get("phases") or []
+            record = {
+                "nct": str((protocol.get("identificationModule") or {}).get("nctId") or ""),
+                "phase": trial_phase_label(phases[0] if phases else ""),
+                "condition": trial_condition_label(
+                    (protocol.get("conditionsModule") or {}).get("conditions")),
+                "status": (str((protocol.get("statusModule") or {}).get("overallStatus")
+                               or "").replace("_", " ").title()),
+            }
+            if record["condition"]:
+                entry.update(record)
+        log("clinicaltrials: %d sponsor(s) seen in %s" % (len(sponsors), condition[:40]))
+
+    max_sponsors = max(0, to_int(trials.get("max_sponsors_per_run"), 3))
+    # One lookup per sponsor is the only web search this pass needs, and the
+    # free engine blocks a burst of them: pace the lookups and stop early
+    # rather than spending the run on 403s.
+    max_lookups = max(4, max_sponsors * 3)
+    pace = max(1.5, float(cfg["discovery"].get("delay_seconds", 1.5) or 1.5))
+    picked = 0
+    attempts = 0
+    misses = 0
+    for key, entry in sorted(sponsors.items(), key=lambda item: item[1].get("count", 0)):
+        if picked >= max_sponsors or attempts >= max_lookups or misses >= 3:
+            break
+        name = str(entry.get("name") or "")
+        if not entry.get("nct") or to_int(entry.get("count"), 0) > max_studies:
+            # A company running a dozen studies has its own labs; the single
+            # study sponsor is the one short of a bench.
+            continue
+        if key in known_names or any(word in name.lower() for word in giant_words):
+            continue
+        if attempts:
+            time.sleep(pace)
+        attempts += 1
+        domain = sponsor_site(cfg, name, blocked)
+        if not domain or domain in known_domains:
+            misses += 1
+            continue
+        misses = 0
+        source = "clinicaltrials: %s | %s | %s | %s" % (
+            entry.get("nct", ""), entry.get("phase", ""),
+            entry.get("condition", ""), entry.get("status", ""))
+        add_need(needs, domain, name, source,
+                 "sponsor of %s" % entry.get("nct", ""),
+                 "Find the clinical operations or R&D inbox, then qualify")
+        known_domains.add(domain)
+        known_names.add(key)
+        stats["discovered"] += 1
+        picked += 1
+        log("clinicaltrials: %s -> %s (%s, %s)" % (
+            name, domain, entry.get("phase") or "study", entry.get("condition")))
+    if picked:
+        stats["warnings"].append(
+            "%d trial sponsor(s) queued from ClinicalTrials.gov" % picked)
+
+
 def discover(cfg: Dict[str, Any], contacts: List[Dict[str, str]],
              needs: List[Dict[str, str]], stats: Dict[str, Any],
              state: Optional[Dict[str, Any]] = None) -> None:
     discovery = cfg["discovery"]
+    # A registry record is harder evidence than a homepage claim, so the trial
+    # pass runs first and its sponsors sit at the front of the queue.
+    discover_clinicaltrials(cfg, contacts, needs, stats, state)
     known = {row["domain"].lower() for row in contacts if row.get("domain")}
     known |= {row["domain"].lower() for row in needs if row.get("domain")}
     blocked = set(DEFAULT_BLOCKED) | {d.lower().strip() for d in discovery.get("blocked_domains", [])}
@@ -1144,10 +1432,12 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
             seen = seen.replace(tzinfo=IST)
         return now - seen < dt.timedelta(days=retry_days)
 
-    def focus_rank(item: Dict[str, str]) -> Tuple[int, int]:
+    def focus_rank(item: Dict[str, str]) -> Tuple[int, int, int]:
         text = " ".join([str(item.get("company", "")), str(item.get("source", ""))]).lower()
         fresh = 1 if str(item.get("checked_at", "")).strip() else 0
-        return (fresh, 0 if any(word in text for word in focus_words) else 1)
+        # A trial sponsor is worth researching before an ordinary query hit.
+        trial = 0 if str(item.get("source", "")).lower().startswith("clinicaltrials") else 1
+        return (fresh, trial, 0 if any(word in text for word in focus_words) else 1)
 
     # Newest first inside each bucket: the labs found in this pass matter more
     # than a queue entry from two weeks ago.
@@ -1186,6 +1476,12 @@ def enrich_pending(cfg: Dict[str, Any], needs: List[Dict[str, str]],
             unreachable += 1
             continue
         profile = build_profile(cfg, info, need.get("source", "discovery"))
+        if (str(need.get("source", "")).lower().startswith("clinicaltrials")
+                and profile["industry"] in ("other", "food_beverage", "cosmetics",
+                                            "agrochemical")):
+            # A registered trial sponsor is a clinical-stage company whatever a
+            # thin homepage looks like, and the pharma profile is the one that fits.
+            profile["industry"] = "pharmaceutical"
         if not profile.get("email"):
             need.update({
                 "company": profile["company"] or need.get("company", ""),
@@ -1246,6 +1542,7 @@ KNOWN_PLACEHOLDERS = {
     "slot_1", "slot_2", "slot_3", "today", "date", "service_focus", "proof_point",
     "proof_point_title",
     "unsubscribe_email", "research_note", "site_summary", "need_line",
+    "trial_line", "trial_summary", "trial_phase", "trial_condition",
 }
 
 
@@ -1368,6 +1665,7 @@ def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
         if first_name.islower() or first_name.isupper():
             first_name = first_name.title()
     today = dt.datetime.now(IST)
+    record = trial_record(row.get("source", ""))
     return {
         "company": row.get("company") or row.get("domain", ""),
         "domain": row.get("domain", ""),
@@ -1397,6 +1695,10 @@ def build_context(cfg: Dict[str, Any], row: Dict[str, str]) -> Dict[str, str]:
         "research_note": row.get("notes", ""),
         "site_summary": site_summary_from(row.get("notes", "")),
         "need_line": need_line_from(row.get("notes", "")),
+        "trial_line": trial_line_from(record),
+        "trial_summary": trial_summary_from(record),
+        "trial_phase": record.get("phase", ""),
+        "trial_condition": record.get("condition", ""),
     }
 
 
@@ -1404,9 +1706,16 @@ def pick_variant(templates: Dict[str, Any], sequence: str, row: Dict[str, str]) 
     block = templates["sequences"][sequence]
     variants = block.get("variants") or []
     industry = row.get("industry", "")
+    source = str(row.get("source", "")).lower()
+    # A prospect found through its own trial record gets the copy written for
+    # that record, whatever its website happens to call itself.
+    by_source = [v for v in variants
+                 if any(source.startswith(str(tag).lower())
+                        for tag in (v.get("when", {}).get("sources") or []))]
     matching = [v for v in variants if industry in (v.get("when", {}).get("industries") or [])]
-    fallback = [v for v in variants if not v.get("when", {}).get("industries")]
-    pool = matching or fallback or variants
+    fallback = [v for v in variants if not v.get("when", {}).get("industries")
+                and not v.get("when", {}).get("sources")]
+    pool = by_source or matching or fallback or variants
     if not pool:
         raise ConfigError("templates.json sequence '%s' has no usable variant" % sequence)
     digest = hashlib.sha256((row.get("email", "") + "|" + sequence).encode()).hexdigest()
@@ -1914,6 +2223,10 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
             # the score says.
             continue
         notes_text = str(row.get("notes", "")).lower()
+        # A sponsor with a live trial has already proved it runs real work, so
+        # the registry record stands in for the size line and the industry label
+        # when neither matches the usual filters.
+        trial_source = str(row.get("source", "")).lower().startswith("clinicaltrials")
         if "big:" in notes_text:
             # A household-name manufacturer or a global CRO does not need us.
             skipped_big += 1
@@ -1933,10 +2246,12 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
             row["industry"] = "testing_lab"
             industry_key = "testing_lab"
         lab_flags[row_key] = partner_lab
-        if require_focus and focus and industry_key not in focus and not partner_lab:
+        if (require_focus and focus and industry_key not in focus
+                and not partner_lab and not trial_source):
             skipped_focus += 1
             continue
-        if require_size and "size:" not in notes_text and not partner_lab:
+        if (require_size and "size:" not in notes_text and not partner_lab
+                and not trial_source):
             near_miss.append(row)
             continue
         candidates.append(row)
@@ -1948,14 +2263,15 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
     def niche_of(row: Dict[str, str]) -> Tuple[str, str, int]:
         return detect_demand_niche(targeting, str(row.get("notes", "")))
 
-    def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, int, str]:
+    def candidate_rank(row: Dict[str, str]) -> Tuple[int, int, int, int, int, str]:
         notes = str(row.get("notes", "")).lower()
         partner = 0 if any(word in notes for word in partner_words) else 1
         industry = str(row.get("industry", "")).lower()
-        # Demand-led niches lead: thin supply and rising demand is where a
-        # specialist is likeliest to have work it cannot absorb.
+        # A company paying for a trial today is the most concrete need we can
+        # find, so it leads; then demand-led niches, where supply is thin.
+        trial = 0 if str(row.get("source", "")).lower().startswith("clinicaltrials") else 1
         niche = 0 if niche_of(row)[2] else 1
-        return (niche, partner, 0 if industry in focus else 1,
+        return (trial, niche, partner, 0 if industry in focus else 1,
                 -to_int(row.get("score"), 0), row.get("discovered_at", ""))
 
     # Partnership-minded small pharma first, then by score.
@@ -1998,6 +2314,11 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         stats["warnings"].append("%d prospect(s) held back: no formulation or manufacturing "
                                  "work on their site" % len(held))
     chosen = candidates[:remaining]
+    trial_rows = [row for row in chosen
+                  if str(row.get("source", "")).lower().startswith("clinicaltrials")]
+    if trial_rows:
+        stats["warnings"].append(
+            "%d prospect(s) mailed through their own trial record" % len(trial_rows))
     niche_rows = [row for row in chosen if niche_of(row)[2]]
     if niche_rows:
         names: List[str] = []
@@ -2490,6 +2811,11 @@ def check(strict: bool = False) -> int:
     print("  queries:   %d configured, %d per run" % (
         len(cfg["discovery"].get("queries", [])),
         to_int(cfg["discovery"].get("queries_per_run"), 6)))
+    trials = cfg["discovery"].get("clinicaltrials") or {}
+    if trials.get("enabled"):
+        print("  trials:    clinicaltrials.gov - %d conditions, %d sponsors/run" % (
+            len(trials.get("conditions") or []),
+            to_int(trials.get("max_sponsors_per_run"), 6)))
     print("  limits:    %d emails/day, min score %s" % (
         to_int(cfg["sending"].get("daily_limit"), 15),
         cfg["sending"].get("min_score") or cfg["targeting"].get("min_score")))

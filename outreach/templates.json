@@ -125,6 +125,26 @@
           },
           "subject": "one more bench for your lab?",
           "body": "Hi {{first_name}},\n\nDoes a study wait because the bench is already committed to another client?\n\nYour site mentions {{need_line}}, which is where a second bench helps most.\n\nWe work as your lab's overflow partner, so your client sees your report, not a new vendor.\n\n{{proof_point_title}}, 25+ years, and one defined study is enough to start.\n\nWould a standing monthly slot be more use than one-off work? {{booking_line}}\n\nBest regards,"
+        },
+        {
+          "id": "trial-preclinical-next",
+          "when": {
+            "sources": [
+              "clinicaltrials"
+            ]
+          },
+          "subject": "where does the next asset run?",
+          "body": "Hi {{first_name}},\n\nIs {{trial_condition}} the only programme moving, or is the next asset still in preclinical?\n\nYou have {{trial_line}} recruiting, and the next candidate still needs preclinical work from someone.\n\nWe run that stage whole: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, documented so the file holds up at a regulator.\n\nWorth 20 minutes on what is queued behind it? {{booking_line}}\n\nBest regards,"
+        },
+        {
+          "id": "trial-bench-gap",
+          "when": {
+            "sources": [
+              "clinicaltrials"
+            ]
+          },
+          "subject": "who runs the preclinical batch?",
+          "body": "Hi {{first_name}},\n\nDoes the preclinical work behind your pipeline wait until a clinical batch leaves the bench?\n\n{{trial_summary}} is recruiting, and the next candidate rarely fits in the same queue.\n\nWe take that stage as an extension of your team: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, one defined study at a time.\n\nShall we look at one candidate together? {{booking_line}}\n\nBest regards,"
         }
       ]
     },
