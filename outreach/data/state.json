@@ -21,7 +21,8 @@
     "<feabcf5f1f7347c7a380a244eebbcef3@PAWPR05MB9845.eurprd05.prod.outlook.com>",
     "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>",
     "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>",
-    "<6b12ccbc.08b71b9a.30e7a2.4934.GMR@mx.google.com>"
+    "<6b12ccbc.08b71b9a.30e7a2.4934.GMR@mx.google.com>",
+    "<6b16b639.11fc6910.c1ed9.a95f.GMR@mx.google.com>"
   ],
   "suppression": [
     {
@@ -43,6 +44,11 @@
       "email": "info@dermasensepharma.com",
       "reason": "bounced",
       "at": "2026-12-08T21:36:35+05:30"
+    },
+    {
+      "email": "info@labigenix.com",
+      "reason": "bounced",
+      "at": "2026-12-07T21:12:44+05:30"
     }
   ],
   "escalations": [],
@@ -1493,6 +1499,134 @@
         "unclear": 0
       },
       "errors": []
+    },
+    {
+      "at": "2026-12-07T21:13:32+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 3,
+        "enriched": 2,
+        "qualified": 1,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 1,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 1,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": [
+        "search 'herbal pharmaceutical manufacturer contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'ayurvedic pharmaceutical company contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'veterinary pharmaceutical company product development contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'biotech startup formulation development contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'pharmaceutical company in-licensing partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'pharmaceutical company clinical trial supply contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
+      ]
+    },
+    {
+      "at": "2026-12-08T02:29:33+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 1,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 1,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": [
+        "search 'pharmaceutical company microbiology testing partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'extractables and leachables testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'nitrosamine impurity testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'elemental impurities ICH Q3D testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'container closure integrity testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'ISO 10993 biocompatibility testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
+      ]
+    },
+    {
+      "at": "2026-12-08T06:01:35+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": [
+        "search 'single-use system extractables testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'nitrosamine method development laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'contract testing laboratory pharmaceutical partnership contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'small CRO bioanalytical testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'independent analytical testing laboratory pharmaceutical clients contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'third party pharmaceutical testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
+      ]
+    },
+    {
+      "at": "2026-12-08T21:10:58+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 1,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 1,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": [
+        "search 'contract research organization small team partnership contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'stability testing laboratory outsourcing partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'microbiology testing laboratory pharma contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'method validation laboratory pharmaceutical contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'small pharmaceutical company looking for research partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'pharmaceutical startup seeking formulation development partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
+      ]
     },
     {
       "at": "2026-12-08T21:38:56+05:30",
