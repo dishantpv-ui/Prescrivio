@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "signature": {
     "text": "{{sender_name}}\n{{sender_title}} | {{sender_company}}\n{{sender_email}} | {{sender_phone}}\n{{sender_address}}\n\nNot relevant? Reply \"unsubscribe\" and I will not contact you again."
   },
@@ -13,8 +13,8 @@
               "pharmaceutical"
             ]
           },
-          "subject": "is your analytical queue backing up?",
-          "body": "Hi {{first_name}},\n\nIs your analytical queue backing up behind release testing?\n\nYour site mentions {{need_line}}, which is the kind of piece we take off a small team's hands.\n\nWe run those studies as an extension of your lab: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, documented so the data hold up under review.\n\nWorth 20 minutes to see if we can take one study off it? {{booking_line}}\n\nBest regards,"
+          "subject": "is release testing the bottleneck?",
+          "body": "Hi {{first_name}},\n\nIs {{need_line}} still queued behind release testing?\n\nMost small pharma teams only reach it after the batch releases, and that is where the timeline quietly slips.\n\nWe run that work from one lab in Mohali with 50+ scientists, documented the way an auditor expects to read it.\n\nWould a one-page scope for {{need_line}} be worth a look?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "pharma-one-roof",
@@ -23,8 +23,8 @@
               "pharmaceutical"
             ]
           },
-          "subject": "how many labs does one study need?",
-          "body": "Hi {{first_name}},\n\nHow many vendors does one study go through at the moment?\n\nIf {{need_line}} is on your list, that is the piece we would take whole.\n\nWe keep the whole study under one roof in Mohali: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, documented so a partner can read the data.\n\nWould it help to compare notes on one programme? {{booking_line}}\n\nBest regards,"
+          "subject": "how many vendors per study?",
+          "body": "Hi {{first_name}},\n\nHow many vendors does one study pass through before the report is signed?\n\nEach handover adds a method transfer, and the transfer is where the quiet delays come from.\n\nWe keep {{service_focus}} under one roof in Mohali, so a study stays with one team and one record set.\n\nWould it help to see how that looks for one study of yours?\n\nReply with the study type and I will send the one-page outline, no call needed.\n\nBest regards,"
         },
         {
           "id": "pharma-small-team",
@@ -33,8 +33,8 @@
               "pharmaceutical"
             ]
           },
-          "subject": "who runs your studies at capacity?",
-          "body": "Hi {{first_name}},\n\nIs one open question holding a programme up while hiring a full lab is not realistic?\n\nYour site mentions {{need_line}}, and if that is the blocker it is the piece we take first.\n\nWe act as that lab for the length of the question: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, one defined study your team can follow.\n\nCould we talk through the one piece you would hand over first? {{booking_line}}\n\nBest regards,"
+          "subject": "who runs it at capacity?",
+          "body": "Hi {{first_name}},\n\nWhen the team is at capacity, does {{need_line}} wait, or does it leave the building?\n\nHiring a full lab for one programme rarely pays, and waiting costs the quarter.\n\nWe act as that extra bench for the length of one study, in Mohali, with records a reviewer can follow.\n\nWould a one-page scope for that study be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "cro-overflow",
@@ -44,7 +44,7 @@
             ]
           },
           "subject": "are you turning work away?",
-          "body": "Hi {{first_name}},\n\nAre you turning work away when the bench is full?\n\nYour site mentions {{need_line}}, which sits well with what we do.\n\nWe take that overflow without it showing: {{service_focus}}.\n\n{{proof_point_title}}, and we stay under your client relationship, not around it.\n\nWould it help to know what we can take at short notice? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nAre you declining studies because the bench is already committed?\n\nA declined study is a client who finds another lab, and most come back only once.\n\nWe take that overflow under your method and your project number, from Mohali, so your client sees your report.\n\nWould it help to know what we can take at two weeks' notice?\n\nReply with the study type and I will confirm within a day, no call needed.\n\nBest regards,"
         },
         {
           "id": "biotech-bench",
@@ -53,8 +53,8 @@
               "biotechnology"
             ]
           },
-          "subject": "is your lab keeping up?",
-          "body": "Hi {{first_name}},\n\nIs the programme moving faster than the internal lab can absorb?\n\nYour site mentions {{need_line}}, which is the sort of piece we take on.\n\nThe options are usually hire, delay, or outsource one defined piece: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years behind the team.\n\nIs capacity a live question for you this quarter? {{booking_line}}\n\nBest regards,"
+          "subject": "is the lab the bottleneck?",
+          "body": "Hi {{first_name}},\n\nIs {{need_line}} moving slower than the programme needs?\n\nThe usual choices are hire, delay, or send one defined piece out.\n\nWe are the third option: one team in Mohali across {{service_focus}}, with data written for a regulator.\n\nIs capacity a live question for you this quarter?\n\nReply with the assay and I will say within a day whether we can take it, no call needed.\n\nBest regards,"
         },
         {
           "id": "nutra-claims",
@@ -65,7 +65,7 @@
             ]
           },
           "subject": "will the claim hold at shelf life?",
-          "body": "Hi {{first_name}},\n\nWill the data behind your claim still hold at the end of shelf life?\n\nYour site mentions {{need_line}}, which is the work we do every week.\n\nThat work is {{service_focus}}.\n\n{{proof_point_title}}, 25+ years in the field.\n\nIs a launch or label change on your roadmap this year? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nWill the data behind your claim still hold at the end of shelf life?\n\nLabel claims get checked long after launch, and reformulating is the expensive way to find out.\n\nWe run {{service_focus}} in one lab in Mohali, so the claim and the stability data come from the same place.\n\nWould a one-page scope for {{need_line}} be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "device-change",
@@ -75,7 +75,7 @@
             ]
           },
           "subject": "did a material change leave a gap?",
-          "body": "Hi {{first_name}},\n\nHas a supplier or material change left the technical file short of evidence?\n\nYour site mentions {{need_line}}, which is the piece we plan and run.\n\nThat work is {{service_focus}}.\n\n{{proof_point_title}}, 25+ years behind the team.\n\nWorth a short technical call before the next change? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nHas a supplier or material change left the technical file short of evidence?\n\nReviewers expect the biological evaluation to match the current materials, not the ones in the original submission.\n\nWe plan and run {{service_focus}} from Mohali, mapped to the contact type and duration in ISO 10993.\n\nWould a one-page gap list against your current file help?\n\nReply \"gap list\" and I will send it, no call needed.\n\nBest regards,"
         },
         {
           "id": "cosmetics-two-questions",
@@ -85,7 +85,7 @@
             ]
           },
           "subject": "will the formula pass at shelf life?",
-          "body": "Hi {{first_name}},\n\nWill the preservation system hold under challenge, and will the formula still meet spec at the end of shelf life?\n\nYour site mentions {{need_line}}, so this may already be on your list.\n\nWe test both: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years.\n\nIs either of those open for you right now? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nWill the preservation system hold under challenge, and will the formula still meet spec at the end of shelf life?\n\nBoth tend to be tested late, and both decide whether the launch date holds.\n\nWe run {{service_focus}} in one lab in Mohali, so the challenge test and the stability data sit together.\n\nWould a one-page scope for {{need_line}} be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "chem-agri-stall",
@@ -96,13 +96,13 @@
             ]
           },
           "subject": "where does the formulation stall?",
-          "body": "Hi {{first_name}},\n\nWhere do your formulation and stability programmes usually stall?\n\nYour site mentions {{need_line}}, so one of them may be live for you.\n\nWe work on all three: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years of practice.\n\nIs any of that on your list this year? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nWhere does {{need_line}} usually stall for you?\n\nIn complex matrices the method is the slow part, and it is the part most teams keep in house too long.\n\nWe handle {{service_focus}} in one lab in Mohali, including the validation package.\n\nWould a one-page scope for one product be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "generic-one-study",
           "when": {},
           "subject": "one study or a whole lab?",
-          "body": "Hi {{first_name}},\n\nDo you need one study run properly rather than a whole laboratory?\n\nYour site mentions {{need_line}}, which is close to what we do all day.\n\nThat work is {{service_focus}}, scoped around your decision.\n\n{{proof_point_title}}, 25+ years of practice.\n\nWorth 20 minutes to see whether we fit? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nDo you need one study run properly rather than a whole laboratory?\n\nStanding up a lab for a single question usually costs more than the question is worth.\n\nWe run that one study from Mohali, {{service_focus}}, scoped around the decision you have to make.\n\nWould a one-page scope be useful?\n\nReply with the study type and I will send it, no call needed.\n\nBest regards,"
         },
         {
           "id": "lab-overflow-partner",
@@ -112,8 +112,8 @@
               "contract_research"
             ]
           },
-          "subject": "overflow studies under your name?",
-          "body": "Hi {{first_name}},\n\nWhen the bench is full, do you turn the study away or send it out?\n\nYour site mentions {{need_line}}, and a lab already carrying client work is the easiest place to add a second bench.\n\nWe take that overflow under your method and your project number: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, written to the format your client expects.\n\nWould it help to scope one study you would otherwise decline? {{booking_line}}\n\nBest regards,"
+          "subject": "overflow under your own name?",
+          "body": "Hi {{first_name}},\n\nWhen the bench is full, do you turn the study away or send it out?\n\nA study sent out is a client who learns another lab's name.\n\nWe take that overflow under your method, your format and your project number, from Mohali.\n\nWould a standing second bench be more use than one-off work?\n\nReply with the study type and I will hold a slot, no call needed.\n\nBest regards,"
         },
         {
           "id": "lab-second-bench",
@@ -123,8 +123,8 @@
               "contract_research"
             ]
           },
-          "subject": "one more bench for your lab?",
-          "body": "Hi {{first_name}},\n\nDoes a study wait because the bench is already committed to another client?\n\nYour site mentions {{need_line}}, which is where a second bench helps most.\n\nWe work as your lab's overflow partner, so your client sees your report, not a new vendor.\n\n{{proof_point_title}}, 25+ years, and one defined study is enough to start.\n\nWould a standing monthly slot be more use than one-off work? {{booking_line}}\n\nBest regards,"
+          "subject": "one more bench this quarter?",
+          "body": "Hi {{first_name}},\n\nDoes a study wait because the bench is committed to another client?\n\nCapacity is easier to add than to hire, and your client never has to know.\n\nWe work as your second bench across {{service_focus}}, in Mohali, to your methods.\n\nWould a monthly slot be more use than one-off work?\n\nReply with the study type and I will hold a slot, no call needed.\n\nBest regards,"
         },
         {
           "id": "trial-preclinical-next",
@@ -134,7 +134,7 @@
             ]
           },
           "subject": "where does the next asset run?",
-          "body": "Hi {{first_name}},\n\nIs {{trial_condition}} the only programme moving, or is the next asset still in preclinical?\n\nYou have {{trial_line}} recruiting, and the next candidate still needs preclinical work from someone.\n\nWe run that stage whole: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, documented so the file holds up at a regulator.\n\nWorth 20 minutes on what is queued behind it? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nIs {{trial_condition}} the only programme moving, or is the next asset still in preclinical?\n\n{{#if trial_line}}You have {{trial_line}} recruiting, and the candidate behind it needs its own package before it can follow.{{/if}}\n\nWe run that stage whole from Mohali, {{service_focus}}, documented so the file survives a regulator's read.\n\nWould a one-page preclinical plan for that candidate be useful?\n\nReply \"plan\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
           "id": "trial-bench-gap",
@@ -144,20 +144,31 @@
             ]
           },
           "subject": "who runs the preclinical batch?",
-          "body": "Hi {{first_name}},\n\nDoes the preclinical work behind your pipeline wait until a clinical batch leaves the bench?\n\n{{trial_summary}} is recruiting, and the next candidate rarely fits in the same queue.\n\nWe take that stage as an extension of your team: {{service_focus}}.\n\n{{proof_point_title}}, 25+ years, one defined study at a time.\n\nShall we look at one candidate together? {{booking_line}}\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nDoes the preclinical work behind your pipeline wait until a clinical batch leaves the bench?\n\n{{#if trial_summary}}{{trial_summary}} is recruiting, and the next candidate rarely fits into the same queue.{{/if}}\n\nWe take that stage as an extension of your team, from Mohali, one defined study at a time.\n\nShall we look at one candidate together?\n\nReply with the candidate and I will send a one-page plan, no call needed.\n\nBest regards,"
         }
       ]
     },
     "followup_1": {
       "variants": [
         {
-          "id": "followup-1-small-start",
+          "id": "followup-1-pattern",
           "when": {},
-          "subject": "Quick follow-up - {{company}}",
-          "body": "Hi {{first_name}},\n\nOne more thought, then I will leave it with you.\n\nWe can start with one defined piece, so you see how we run a study before anything larger is discussed.\n\nWould that be easier than a call? Just reply with the question you are trying to answer.\n\nBest regards,"
+          "subject": "Re: {{company}}",
+          "body": "Hi {{first_name}},\n\nA pattern worth checking: the release method usually gets validated before the stability-indicating method, so the shelf-life work is repeated later.\n\nIf that is on your list, reply and I will send the checklist we use to sequence the two.\n\nBest regards,"
         },
         {
-          "id": "lab-followup-capacity",
+          "id": "followup-1-pharma-order",
+          "when": {
+            "industries": [
+              "pharmaceutical",
+              "biotechnology"
+            ]
+          },
+          "subject": "Re: {{company}}",
+          "body": "Hi {{first_name}},\n\nThe question I hear most is not capacity but order: which study has to run first so the filing is not held up.\n\nReply with the study you have in mind and I will send the one-page sequence we use.\n\nBest regards,"
+        },
+        {
+          "id": "followup-1-lab-capacity",
           "when": {
             "industries": [
               "testing_lab",
@@ -165,17 +176,17 @@
             ]
           },
           "subject": "Re: {{company}}",
-          "body": "Hi {{first_name}},\n\nOne practical thought: the studies that hurt are the ones you decline.\n\nIf a release batch or method transfer is due before the bench clears, we can hold a slot and start on your paperwork.\n\nReply with the study type and I will say within a day whether we can take it.\n\nBest regards,"
+          "body": "Hi {{first_name}},\n\nOne number worth comparing: a declined study costs you the client, not just the revenue.\n\nIf you have one due before the bench clears, tell me the study type and I will confirm capacity within a day.\n\nBest regards,"
         }
       ]
     },
     "followup_2": {
       "variants": [
         {
-          "id": "followup-2-close",
+          "id": "followup-2-referral",
           "when": {},
-          "subject": "Closing the loop - {{company}}",
-          "body": "Hi {{first_name}},\n\nI will stop here so I am not another name in your inbox.\n\nIf capacity, stability data or a second set of eyes becomes useful, reply to this email and I will pick it up.\n\nWe do {{service_focus}}, and we are not going anywhere.\n\nBest regards,"
+          "subject": "Re: {{company}}",
+          "body": "Hi {{first_name}},\n\nI will stop here so I am not just another name in your inbox.\n\nIf this belongs to someone else on your side, point me at them and I will take it up there instead.\n\nIf not, no further email from me on this one.\n\nBest regards,"
         }
       ]
     },

@@ -1,17 +1,18 @@
 name: Outreach agent
 
-# Three attempts a day, Monday to Saturday (Sunday is closed), all inside the
-# 09:30-18:30 IST send window and all on off-hour minutes because GitHub drops
-# or delays schedule events queued at the top of the hour. The morning run
-# finds and mails new prospects; the later runs pick up replies and follow-ups
-# that arrived during the day. The daily cap in data/state.json stops the
-# repeat runs from mailing anyone twice.
-#   04:23 UTC = 09:53 IST, 07:37 UTC = 13:07 IST, 11:13 UTC = 16:43 IST
+# Three attempts a day, Monday to Saturday (Sunday is closed), all on off-hour
+# minutes because GitHub drops or delays schedule events queued at the top of
+# the hour. The early run only researches (it lands before the send window, so
+# the agent writes the report and defers every email); the two evening runs sit
+# inside the 17:30-22:30 IST window, which is 12:00-17:00 UTC: mid-morning in
+# the United States and afternoon in Europe, where most of the list sits. The
+# daily cap in data/state.json stops the repeat runs from mailing anyone twice.
+#   04:23 UTC = 09:53 IST (research only), 12:07 UTC = 17:37 IST, 15:13 UTC = 20:43 IST
 on:
   schedule:
     - cron: "23 4 * * 1-6"
-    - cron: "37 7 * * 1-6"
-    - cron: "13 11 * * 1-6"
+    - cron: "7 12 * * 1-6"
+    - cron: "13 15 * * 1-6"
   workflow_dispatch:
     inputs:
       dry_run:

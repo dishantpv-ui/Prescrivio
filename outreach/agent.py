@@ -1777,7 +1777,11 @@ def build_message(cfg: Dict[str, Any], row: Dict[str, str], subject: str, body: 
         message["In-Reply-To"] = thread_ids[-1]
         message["References"] = " ".join(thread_ids[-5:])
     message.set_content(body)
-    message.add_alternative(html_body(body), subtype="html")
+    # Cold outreach goes out as plain text unless config asks for the HTML part:
+    # a single short text body reads like a person writing, and it keeps the
+    # intro out of the promotions tab that swallows template-shaped mail.
+    if cfg.get("sending", {}).get("html_part", True):
+        message.add_alternative(html_body(body), subtype="html")
     if ics:
         message.add_attachment(ics.encode("utf-8"), maintype="text", subtype="calendar",
                                filename="prescrivio-intro-call.ics")

@@ -11,8 +11,8 @@
         "Fri",
         "Sat"
       ],
-      "start": "09:30",
-      "end": "18:30"
+      "start": "17:30",
+      "end": "22:30"
     }
   },
   "sender": {
@@ -711,6 +711,7 @@
     "min_score": 45,
     "size_fallback_limit": 5,
     "delay_seconds": 4,
+    "html_part": false,
     "followups": [
       {
         "sequence": "followup_1",
