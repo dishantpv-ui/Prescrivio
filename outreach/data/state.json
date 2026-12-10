@@ -1,20 +1,1008 @@
 {
-  "discovery_offset": 50,
-  "escalations": [],
-  "last_reply_check": "2026-12-10T18:34:33+05:30",
-  "last_run": "2026-12-10T18:36:29+05:30",
+  "version": 1,
+  "last_run": "2026-12-11T01:23:17+05:30",
+  "last_reply_check": "2026-12-11T01:22:52+05:30",
+  "sent": {
+    "2026-11-29": 7,
+    "2026-11-30": 15,
+    "2026-12-01": 15,
+    "2026-12-02": 14,
+    "2026-12-03": 11,
+    "2026-12-04": 15,
+    "2026-12-05": 15,
+    "2026-12-07": 14,
+    "2026-12-08": 12,
+    "2026-12-09": 15,
+    "2026-12-10": 15
+  },
   "processed_ids": [
-    "<6b12ccbc.08b71b9a.30e7a2.4934.GMR@mx.google.com>",
-    "<6b182b43.f357cdc0.297983.0001.GMR@mx.google.com>",
-    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>",
-    "<6b101e27.590e9ade.16028d.e058.GMR@mx.google.com>",
-    "<feabcf5f1f7347c7a380a244eebbcef3@PAWPR05MB9845.eurprd05.prod.outlook.com>",
-    "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>",
-    "<6b182589.02d7aa27.28275f.b4a3.GMR@mx.google.com>",
-    "<6b16b639.11fc6910.c1ed9.a95f.GMR@mx.google.com>",
     "<6b101e67.124775e6.193ffd.43e4.GMR@mx.google.com>",
-    "<CAPBEZQ__3goGco15aGJ53uXZOL2PWONLkrnZWC=GbhXvcLpfgQ@mail.gmail.com>"
+    "<feabcf5f1f7347c7a380a244eebbcef3@PAWPR05MB9845.eurprd05.prod.outlook.com>",
+    "<CAPBEZQ__3goGco15aGJ53uXZOL2PWONLkrnZWC=GbhXvcLpfgQ@mail.gmail.com>",
+    "<6b1aa39b.a2f2386f.a12c1.f0ce.GMR@mx.google.com>",
+    "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>",
+    "<6b16b639.11fc6910.c1ed9.a95f.GMR@mx.google.com>",
+    "<6b1aa3b2.71540585.299f99.1358.GMR@mx.google.com>",
+    "<6b182b43.f357cdc0.297983.0001.GMR@mx.google.com>",
+    "<6b12ccbc.08b71b9a.30e7a2.4934.GMR@mx.google.com>",
+    "<6b182589.02d7aa27.28275f.b4a3.GMR@mx.google.com>",
+    "<6b101e27.590e9ade.16028d.e058.GMR@mx.google.com>",
+    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>"
   ],
+  "suppression": [
+    {
+      "at": "2026-12-02T19:07:58+05:30",
+      "email": "info@jdagrobiochem.com",
+      "reason": "bounced"
+    },
+    {
+      "at": "2026-12-02T19:07:58+05:30",
+      "email": "mailtosales@agrochemusa.com",
+      "reason": "bounced"
+    },
+    {
+      "at": "2026-12-04T20:09:48+05:30",
+      "email": "contact@beaute-consulting.com",
+      "reason": "bounced"
+    },
+    {
+      "at": "2026-12-08T21:36:35+05:30",
+      "email": "info@dermasensepharma.com",
+      "reason": "bounced"
+    },
+    {
+      "at": "2026-12-07T21:12:44+05:30",
+      "email": "info@labigenix.com",
+      "reason": "bounced"
+    },
+    {
+      "at": "2026-12-09T19:33:25+05:30",
+      "email": "ir@neulandlabs.com",
+      "reason": "bounced"
+    },
+    {
+      "email": "info@pharmington.co.uk",
+      "reason": "bounced",
+      "at": "2026-12-11T01:22:52+05:30"
+    },
+    {
+      "email": "info@growmedpharmaceutical.com",
+      "reason": "bounced",
+      "at": "2026-12-11T01:22:52+05:30"
+    }
+  ],
+  "escalations": [],
+  "threads": {
+    "aberger@iitri.org": {
+      "last_at": "2026-12-10T18:34:51+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690788773.2249.11649679668225876861@gmail.com>"
+      ]
+    },
+    "admin@indivirtus.com": {
+      "last_at": "2026-11-30T22:49:04+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179605914021.2553.9051198585341928950@gmail.com>"
+      ]
+    },
+    "advisory@blackmores.com.au": {
+      "last_at": "2026-11-29T00:28:41+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179589231794.5243.2462276304316359491@gmail.com>"
+      ]
+    },
+    "bd@laxai.com": {
+      "last_at": "2026-12-09T19:34:15+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682505148.2706.15470626340180414665@gmail.com>"
+      ]
+    },
+    "bd@pharmaron.com": {
+      "last_at": "2026-12-09T19:34:07+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682504430.2706.6408164147112201682@gmail.com>"
+      ]
+    },
+    "bd_global@crystalpharmatech.com": {
+      "last_at": "2026-12-10T18:36:25+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690798095.2249.12955871646640303850@gmail.com>"
+      ]
+    },
+    "clientservices@mbresearch.com": {
+      "last_at": "2026-12-05T19:07:58+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647787435.1940.9409345254870863474@gmail.com>"
+      ]
+    },
+    "contact@beaute-consulting.com": {
+      "last_at": "2026-12-04T19:52:48+05:30",
+      "last_subject": "Beauty Product Development - preservation and shelf life",
+      "message_ids": [
+        "<179605917642.2553.6750081525475696059@gmail.com>",
+        "<179639416458.1565.13637294956005319513@gmail.com>"
+      ]
+    },
+    "contact@btllc.solutions": {
+      "last_at": "2026-12-01T19:58:05+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613528199.1874.1854293283963580115@gmail.com>"
+      ]
+    },
+    "contact@injectcare.com": {
+      "last_at": "2026-12-08T21:38:20+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674609673.2958.8899950752913141021@gmail.com>"
+      ]
+    },
+    "contact@nabi.bio": {
+      "last_at": "2026-12-05T19:08:14+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647789010.1940.7707550868229852661@gmail.com>"
+      ]
+    },
+    "contact@parimer.com": {
+      "last_at": "2026-12-01T19:58:46+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613532266.1874.7574915318826371691@gmail.com>"
+      ]
+    },
+    "contact@rottendorf.com": {
+      "last_at": "2026-12-07T19:07:44+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665065939.2005.13783994872738251495@gmail.com>"
+      ]
+    },
+    "contact@upperton.com": {
+      "last_at": "2026-12-01T19:58:31+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613530728.1874.13325969485460060658@gmail.com>"
+      ]
+    },
+    "customer.services@galen-pharma.com": {
+      "last_at": "2026-12-05T18:29:51+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647558833.1715.5460333724469465196@gmail.com>"
+      ]
+    },
+    "customerservice@empharma.co.uk": {
+      "last_at": "2026-12-09T19:35:13+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682511021.2706.9535033331695051703@gmail.com>"
+      ]
+    },
+    "customerservices@vitabiotics.com": {
+      "last_at": "2026-12-03T19:02:48+05:30",
+      "last_subject": "Vitabiotics - data behind your label claims",
+      "message_ids": [
+        "<179589233247.5243.9809757325190450325@gmail.com>",
+        "<179630476531.1282.17222648056332573989@gmail.com>"
+      ]
+    },
+    "dataprivacy@ddltesting.com": {
+      "last_at": "2026-12-07T19:06:19+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665057402.2005.5654201856310042424@gmail.com>"
+      ]
+    },
+    "dishantpv@gmail.com": {
+      "last_at": "2026-12-03T19:02:41+05:30",
+      "last_subject": "Dishant PV - analytical and preclinical capacity for your pipeline",
+      "message_ids": [
+        "<179589112101.5060.4607865090905682664@gmail.com>",
+        "<179589134083.5095.6930441720430505214@gmail.com>",
+        "<179630475809.1282.1259361836190654090@gmail.com>"
+      ]
+    },
+    "dscsasupport@zydususa.com": {
+      "last_at": "2026-12-01T19:59:32+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613536839.1874.6874153501378904562@gmail.com>"
+      ]
+    },
+    "engage@csanalytical.com": {
+      "last_at": "2026-12-05T19:08:06+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647788274.1940.7859985705028183954@gmail.com>"
+      ]
+    },
+    "export@diosmalifesciences.com": {
+      "last_at": "2026-12-10T18:36:09+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690796530.2249.13609842476313059805@gmail.com>"
+      ]
+    },
+    "hello@aeroleads.com": {
+      "last_at": "2026-12-02T19:04:19+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621845153.1438.11415264598469363530@gmail.com>"
+      ]
+    },
+    "hello@atformulation.com": {
+      "last_at": "2026-12-04T19:53:11+05:30",
+      "last_subject": "Atformulation - preservation and shelf life",
+      "message_ids": [
+        "<179605911953.2553.3127428369618521418@gmail.com>",
+        "<179639418779.1565.8356490568135419103@gmail.com>"
+      ]
+    },
+    "hello@beautybrandr.com": {
+      "last_at": "2026-12-04T19:53:19+05:30",
+      "last_subject": "Beautybrandr - preservation and shelf life",
+      "message_ids": [
+        "<179605919194.2553.17063451810239888256@gmail.com>",
+        "<179639419547.1565.14536070320433588826@gmail.com>"
+      ]
+    },
+    "hello@cosmeticgroupusa.com": {
+      "last_at": "2026-12-04T19:53:03+05:30",
+      "last_subject": "Cosmetic Group USA - preservation and shelf life",
+      "message_ids": [
+        "<179605918425.2553.18075644992705599361@gmail.com>",
+        "<179639417988.1565.10903250476857763635@gmail.com>"
+      ]
+    },
+    "info.adgyl@adgyllifesciences.com": {
+      "last_at": "2026-12-04T20:25:13+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179639610716.2131.9545364670254723802@gmail.com>"
+      ]
+    },
+    "info@abe-labs.com": {
+      "last_at": "2026-12-05T18:29:36+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647557279.1715.72533303058369398@gmail.com>"
+      ]
+    },
+    "info@abilchempharma.in": {
+      "last_at": "2026-12-03T19:42:16+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179630713235.1725.8697027207583803260@gmail.com>"
+      ]
+    },
+    "info@aenova-group.com": {
+      "last_at": "2026-12-03T19:03:19+05:30",
+      "last_subject": "Aenova Group - one lab for the whole study",
+      "message_ids": [
+        "<179589230255.5243.4048070333744252011@gmail.com>",
+        "<179630479519.1282.2334718019726658211@gmail.com>"
+      ]
+    },
+    "info@alborbiotech.com": {
+      "last_at": "2026-12-02T19:03:47+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621842046.1438.15917403974603143790@gmail.com>"
+      ]
+    },
+    "info@ananyaherbal.com": {
+      "last_at": "2026-12-04T19:52:03+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179639412068.1565.7066292261734648987@gmail.com>"
+      ]
+    },
+    "info@anapharmbioanalytics.com": {
+      "last_at": "2026-12-08T21:37:44+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674606109.2958.16591288407340707974@gmail.com>"
+      ]
+    },
+    "info@anazeal.com": {
+      "last_at": "2026-12-10T18:34:36+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690787321.2249.7568367335652759953@gmail.com>"
+      ]
+    },
+    "info@anilocus.com": {
+      "last_at": "2026-12-01T19:59:24+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613536130.1874.12141236772812087075@gmail.com>"
+      ]
+    },
+    "info@argonautms.com": {
+      "last_at": "2026-12-01T19:58:13+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613528953.1874.13662343881962211919@gmail.com>"
+      ]
+    },
+    "info@arlok.com": {
+      "last_at": "2026-12-09T19:33:53+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682502956.2706.10645224163527128671@gmail.com>"
+      ]
+    },
+    "info@aromaremedies.co.in": {
+      "last_at": "2026-12-07T19:07:27+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665064367.2005.6076064503330967920@gmail.com>"
+      ]
+    },
+    "info@axelerospreclinical.com": {
+      "last_at": "2026-12-01T19:59:10+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613534675.1874.12555338648274507119@gmail.com>"
+      ]
+    },
+    "info@bharatagrochem.com": {
+      "last_at": "2026-12-02T19:03:36+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621841135.1438.9475285051623741298@gmail.com>"
+      ]
+    },
+    "info@bharavipharmaceuticals.com": {
+      "last_at": "2026-12-04T19:51:56+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179639411335.1565.556917315066421943@gmail.com>"
+      ]
+    },
+    "info@biobostonconsulting.com": {
+      "last_at": "2026-12-01T19:58:23+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613529793.1874.15464088828422588774@gmail.com>"
+      ]
+    },
+    "info@bioresearchpartner.com": {
+      "last_at": "2026-12-07T19:06:43+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665059995.2005.16146710022642569246@gmail.com>"
+      ]
+    },
+    "info@clinirx.com": {
+      "last_at": "2026-12-09T19:33:29+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682500596.2706.13207739222334936723@gmail.com>"
+      ]
+    },
+    "info@cmcpharm.com": {
+      "last_at": "2026-12-01T19:59:39+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613537627.1874.2912714468245819908@gmail.com>"
+      ]
+    },
+    "info@cosmeticformulators.com": {
+      "last_at": "2026-12-04T19:53:26+05:30",
+      "last_subject": "Cosmetic Formulators - preservation and shelf life",
+      "message_ids": [
+        "<179605919881.2553.5280801779447081222@gmail.com>",
+        "<179639420331.1565.17332241614527511878@gmail.com>"
+      ]
+    },
+    "info@crolaboratories.com": {
+      "last_at": "2026-12-08T21:37:37+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674605406.2958.8472825598434702967@gmail.com>"
+      ]
+    },
+    "info@dermasensepharma.com": {
+      "last_at": "2026-12-05T18:45:20+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647651731.1715.4786335163065887145@gmail.com>"
+      ]
+    },
+    "info@emerypharma.com": {
+      "last_at": "2026-12-05T18:29:44+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647558053.1715.13416857826555703477@gmail.com>"
+      ]
+    },
+    "info@eurekaserv.com": {
+      "last_at": "2026-12-08T21:38:12+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674608966.2958.2399881254862311978@gmail.com>"
+      ]
+    },
+    "info@eurofins.com": {
+      "last_at": "2026-12-02T19:19:13+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621934295.1575.146600912731201536@gmail.com>"
+      ]
+    },
+    "info@evotec.com": {
+      "last_at": "2026-12-02T19:03:56+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621843123.1438.13224329906604122466@gmail.com>"
+      ]
+    },
+    "info@extractus.co.uk": {
+      "last_at": "2026-12-04T20:25:22+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179639611734.2131.17264213854327385139@gmail.com>"
+      ]
+    },
+    "info@farbefirma.com": {
+      "last_at": "2026-12-08T21:38:27+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674610418.2958.13089281869098606977@gmail.com>"
+      ]
+    },
+    "info@fitoblox.com": {
+      "last_at": "2026-12-04T19:52:18+05:30",
+      "last_subject": "Fitoblox d.o.o. - data behind your label claims",
+      "message_ids": [
+        "<179605915584.2553.10226786422210474726@gmail.com>",
+        "<179639413564.1565.5725973492583375603@gmail.com>"
+      ]
+    },
+    "info@garypharma.com": {
+      "last_at": "2026-12-05T18:45:28+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647652502.1715.13649066017867320435@gmail.com>"
+      ]
+    },
+    "info@gatewayanalytical.com": {
+      "last_at": "2026-12-07T19:06:10+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665056554.2005.5993599509857155630@gmail.com>"
+      ]
+    },
+    "info@growmedpharmaceutical.com": {
+      "last_at": "2026-12-10T18:35:53+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690795001.2249.3386427891836729654@gmail.com>"
+      ]
+    },
+    "info@healionpharma.co.uk": {
+      "last_at": "2026-12-09T19:34:31+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682506761.2706.15161499189766616210@gmail.com>"
+      ]
+    },
+    "info@htdcorp.com": {
+      "last_at": "2026-12-10T18:35:15+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690791246.2249.1791587917178724333@gmail.com>"
+      ]
+    },
+    "info@huatengbiotech.com": {
+      "last_at": "2026-12-02T19:04:07+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621844054.1438.14320017860938990108@gmail.com>"
+      ]
+    },
+    "info@jdagrobiochem.com": {
+      "last_at": "2026-12-02T19:03:27+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621840093.1438.4723529723278375762@gmail.com>"
+      ]
+    },
+    "info@jnspreclinical.com": {
+      "last_at": "2026-12-02T19:18:58+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621933384.1575.1741136143987736511@gmail.com>"
+      ]
+    },
+    "info@jstar-research.com": {
+      "last_at": "2026-12-10T18:35:23+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690791980.2249.3205840305413273429@gmail.com>"
+      ]
+    },
+    "info@labigenix.com": {
+      "last_at": "2026-12-07T19:05:54+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665054952.2005.15298395706859334650@gmail.com>"
+      ]
+    },
+    "info@logixxpharma.com": {
+      "last_at": "2026-12-09T19:35:21+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682511722.2706.2249877188680601558@gmail.com>"
+      ]
+    },
+    "info@losan.de": {
+      "last_at": "2026-12-03T19:03:11+05:30",
+      "last_subject": "Losan Pharma - one lab for the whole study",
+      "message_ids": [
+        "<179589229541.5243.3240203531962639456@gmail.com>",
+        "<179630478712.1282.12141745488168715577@gmail.com>"
+      ]
+    },
+    "info@mai-cdmo.com": {
+      "last_at": "2026-12-02T19:03:09+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621838475.1438.14035310418195977559@gmail.com>"
+      ]
+    },
+    "info@medcentpharma.com": {
+      "last_at": "2026-12-09T19:33:45+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682502246.2706.15580004872014181991@gmail.com>"
+      ]
+    },
+    "info@menamed.in": {
+      "last_at": "2026-12-10T18:36:01+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690795779.2249.13085466209185049403@gmail.com>"
+      ]
+    },
+    "info@metslab.in": {
+      "last_at": "2026-12-05T17:58:49+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647372544.1715.6318167586360840195@gmail.com>"
+      ]
+    },
+    "info@nutraceuticalsfactory.com": {
+      "last_at": "2026-12-04T19:52:26+05:30",
+      "last_subject": "Nutraceuticals FCTY - data behind your label claims",
+      "message_ids": [
+        "<179605916273.2553.11848977779006845048@gmail.com>",
+        "<179639414259.1565.9197891214629806913@gmail.com>"
+      ]
+    },
+    "info@nuvexbiotech.com": {
+      "last_at": "2026-12-08T21:38:49+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674612520.2958.10991241627372953461@gmail.com>"
+      ]
+    },
+    "info@pharmapproach.com": {
+      "last_at": "2026-12-01T19:59:17+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613535402.1874.6210835170960070255@gmail.com>"
+      ]
+    },
+    "info@pharmington.co.uk": {
+      "last_at": "2026-12-10T18:35:31+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690792747.2249.10012619548743725269@gmail.com>"
+      ]
+    },
+    "info@plsanalytical.com": {
+      "last_at": "2026-12-10T18:35:08+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690790506.2249.4191872256636901920@gmail.com>"
+      ]
+    },
+    "info@privilonhealthcare.com": {
+      "last_at": "2026-12-10T18:35:46+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690794314.2249.15638468904820816168@gmail.com>"
+      ]
+    },
+    "info@raadal.com": {
+      "last_at": "2026-12-03T19:42:23+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179630714023.1725.12866029615741005540@gmail.com>"
+      ]
+    },
+    "info@rdlaboratories.com": {
+      "last_at": "2026-12-09T19:34:00+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674607512.2958.3205830200752801603@gmail.com>",
+        "<179682503739.2706.12330312197834731518@gmail.com>"
+      ]
+    },
+    "info@reechpharma.com": {
+      "last_at": "2026-11-30T22:50:08+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179605920557.2553.5763179079617199287@gmail.com>"
+      ]
+    },
+    "info@rkapsilan.com": {
+      "last_at": "2026-12-07T19:06:01+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665055818.2005.2019176692590102758@gmail.com>"
+      ]
+    },
+    "info@rokshaw.co.uk": {
+      "last_at": "2026-12-09T19:35:06+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682510097.2706.12656150535329530152@gmail.com>"
+      ]
+    },
+    "info@scientech-labs.com": {
+      "last_at": "2026-12-05T17:57:08+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647362389.1715.6849078801481031339@gmail.com>"
+      ]
+    },
+    "info@shilpapharma.com": {
+      "last_at": "2026-12-02T19:03:16+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621839333.1438.11741926099067266251@gmail.com>"
+      ]
+    },
+    "info@siegfried.ch": {
+      "last_at": "2026-12-07T19:07:35+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665065172.2005.9810834217405948916@gmail.com>"
+      ]
+    },
+    "info@smolecule.com": {
+      "last_at": "2026-12-07T19:07:09+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665062466.2005.15923222108932374800@gmail.com>"
+      ]
+    },
+    "info@spinafx.com": {
+      "last_at": "2026-12-07T19:07:00+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665061596.2005.14264790864688358620@gmail.com>"
+      ]
+    },
+    "info@startuppharma.com": {
+      "last_at": "2026-12-05T18:30:06+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647560304.1715.8754453736753238749@gmail.com>"
+      ]
+    },
+    "info@stepharmaceuticals.com": {
+      "last_at": "2026-12-09T19:34:40+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682507538.2706.3142714114333194980@gmail.com>"
+      ]
+    },
+    "info@stirapharma.com": {
+      "last_at": "2026-12-03T19:42:44+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179630716138.1725.1107209150435607010@gmail.com>"
+      ]
+    },
+    "info@sygnaturediscovery.com": {
+      "last_at": "2026-12-07T19:06:35+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665059160.2005.300333900217013192@gmail.com>"
+      ]
+    },
+    "info@symeres.com": {
+      "last_at": "2026-12-08T21:38:34+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674611137.2958.14271153763015249565@gmail.com>"
+      ]
+    },
+    "info@synergybioscience.com": {
+      "last_at": "2026-12-05T17:56:52+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647360852.1715.2494451193341158910@gmail.com>"
+      ]
+    },
+    "info@thestability.com": {
+      "last_at": "2026-12-09T19:33:38+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682501371.2706.15483861722271632682@gmail.com>"
+      ]
+    },
+    "info@topioxresearch.com": {
+      "last_at": "2026-11-30T22:48:49+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179605912640.2553.12166030325839618265@gmail.com>"
+      ]
+    },
+    "info@totaltrials.com": {
+      "last_at": "2026-12-07T19:06:27+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665058319.2005.10733562003336433156@gmail.com>"
+      ]
+    },
+    "info@trears.com": {
+      "last_at": "2026-12-09T19:34:23+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682505991.2706.17551665314151882108@gmail.com>"
+      ]
+    },
+    "info@ussfgmp.com": {
+      "last_at": "2026-11-30T22:48:56+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179605913328.2553.11804634275643355514@gmail.com>"
+      ]
+    },
+    "info@validationassociates.com": {
+      "last_at": "2026-12-01T19:58:38+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613531549.1874.16370126486234429040@gmail.com>"
+      ]
+    },
+    "info@vasishtapharma.com": {
+      "last_at": "2026-12-03T19:42:29+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179630714708.1725.573475768282983445@gmail.com>"
+      ]
+    },
+    "info@veralyxlabs.com": {
+      "last_at": "2026-12-08T21:37:51+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674606816.2958.17898552914098828647@gmail.com>"
+      ]
+    },
+    "info@vicihealthsciences.com": {
+      "last_at": "2026-12-02T19:18:49+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621932498.1575.14708289211812546622@gmail.com>"
+      ]
+    },
+    "info@virtualpharmaalliance.com": {
+      "last_at": "2026-12-08T21:38:41+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674611837.2958.16816522802936832076@gmail.com>"
+      ]
+    },
+    "info@weleda.com": {
+      "last_at": "2026-12-03T19:03:03+05:30",
+      "last_subject": "Weleda - overflow capacity, quietly",
+      "message_ids": [
+        "<179589232555.5243.9698719997025820572@gmail.com>",
+        "<179630478001.1282.16283316532119670937@gmail.com>"
+      ]
+    },
+    "info@wellma-europe.com": {
+      "last_at": "2026-12-04T19:52:11+05:30",
+      "last_subject": "Wellma Europe - data behind your label claims",
+      "message_ids": [
+        "<179605910475.2553.8453799954707939517@gmail.com>",
+        "<179639412779.1565.18311600531301404833@gmail.com>"
+      ]
+    },
+    "innovation@extrashinydevelopments.com": {
+      "last_at": "2026-12-04T19:52:55+05:30",
+      "last_subject": "Extra Shiny Developments - preservation and shelf life",
+      "message_ids": [
+        "<179605914804.2553.3446626789612694079@gmail.com>",
+        "<179639417248.1565.1169274957519571725@gmail.com>"
+      ]
+    },
+    "ir@neulandlabs.com": {
+      "last_at": "2026-12-08T21:37:30+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674604655.2958.4122575675006540618@gmail.com>"
+      ]
+    },
+    "iregene@iregene.com": {
+      "last_at": "2026-12-07T19:06:51+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665060780.2005.5475179043600033203@gmail.com>"
+      ]
+    },
+    "jane@beaumontpharma.com": {
+      "last_at": "2026-12-09T19:34:49+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682508496.2706.15178687323270999401@gmail.com>"
+      ]
+    },
+    "mailtosales@agrochemusa.com": {
+      "last_at": "2026-12-02T19:04:31+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621846337.1438.15874983229360897827@gmail.com>"
+      ]
+    },
+    "mwatson@eliteformulations.com": {
+      "last_at": "2026-12-02T19:03:00+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621837471.1438.18000293222438852906@gmail.com>"
+      ]
+    },
+    "pharmasolutions@pharm-int.com": {
+      "last_at": "2026-12-01T19:58:54+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613533073.1874.10649281448374282019@gmail.com>"
+      ]
+    },
+    "pravin.shinde@nalandalabs.in": {
+      "last_at": "2026-12-05T17:56:59+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647361650.1715.10942648123463409684@gmail.com>"
+      ]
+    },
+    "products@healthspan.co.uk": {
+      "last_at": "2026-12-03T19:02:56+05:30",
+      "last_subject": "Healthspan UK - data behind your label claims",
+      "message_ids": [
+        "<179589231017.5243.11989345875994286059@gmail.com>",
+        "<179630477239.1282.553120257762489780@gmail.com>"
+      ]
+    },
+    "pvg@aurobindousa.com": {
+      "last_at": "2026-12-07T19:07:19+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179665063394.2005.7428310123035529782@gmail.com>"
+      ]
+    },
+    "requestinfo@cgmpvalidation.com": {
+      "last_at": "2026-12-01T19:59:02+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613533840.1874.8422711512763580626@gmail.com>"
+      ]
+    },
+    "saisarvabiotech@gmail.com": {
+      "last_at": "2026-12-10T18:35:39+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690793569.2249.1638032254440936710@gmail.com>"
+      ]
+    },
+    "sales2@vitaminlabs.eu": {
+      "last_at": "2026-12-01T19:59:56+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613539086.1874.6438012603946153527@gmail.com>"
+      ]
+    },
+    "sales@astoriom.com": {
+      "last_at": "2026-12-05T18:29:58+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647559559.1715.13777540297827092737@gmail.com>"
+      ]
+    },
+    "sales@cooperpharma.com": {
+      "last_at": "2026-12-10T18:36:16+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690797347.2249.17224600373189979791@gmail.com>"
+      ]
+    },
+    "sales@cormica.com": {
+      "last_at": "2026-12-05T18:30:14+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179647561117.1715.10959250604775983221@gmail.com>"
+      ]
+    },
+    "sales@itclabs.com": {
+      "last_at": "2026-12-08T21:38:05+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179674608229.2958.3811256481654653360@gmail.com>"
+      ]
+    },
+    "sales@nutrizainc.com": {
+      "last_at": "2026-12-04T19:52:40+05:30",
+      "last_subject": "Nutriza - data behind your label claims",
+      "message_ids": [
+        "<179605911266.2553.14919789537888623587@gmail.com>",
+        "<179639415743.1565.4297549355247095224@gmail.com>"
+      ]
+    },
+    "sales@proteinresearch.com": {
+      "last_at": "2026-12-04T19:52:33+05:30",
+      "last_subject": "Protein Research - data behind your label claims",
+      "message_ids": [
+        "<179605916956.2553.12562686490115049378@gmail.com>",
+        "<179639415021.1565.1011985336982652382@gmail.com>"
+      ]
+    },
+    "sandoz.b2b@sandoz.com": {
+      "last_at": "2026-12-02T19:04:41+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179621847544.1438.350722981528093475@gmail.com>"
+      ]
+    },
+    "service@genericspecialties.com": {
+      "last_at": "2026-12-01T19:59:46+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179613538378.1874.18156368484677260442@gmail.com>"
+      ]
+    },
+    "serviceprovidermanagement@allucent.com": {
+      "last_at": "2026-12-10T18:35:01+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690789572.2249.10599313732818023694@gmail.com>"
+      ]
+    },
+    "support@unitedpharma.co.in": {
+      "last_at": "2026-12-03T19:42:37+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179630715376.1725.16869278807806832070@gmail.com>"
+      ]
+    },
+    "tfm@brfchennai.com": {
+      "last_at": "2026-12-10T18:34:43+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179690788024.2249.3786152265762142776@gmail.com>"
+      ]
+    },
+    "vikas@medicarepharma.org": {
+      "last_at": "2026-12-09T19:34:56+05:30",
+      "last_subject": "",
+      "message_ids": [
+        "<179682509351.2706.16530755066600294711@gmail.com>"
+      ]
+    }
+  },
   "runs": [
     {
       "at": "2026-11-29T00:08:15+05:30",
@@ -1041,984 +2029,40 @@
         "search 'virtual pharmaceutical company development partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
       ],
       "mode": "live"
+    },
+    {
+      "at": "2026-12-11T01:23:18+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 0,
+        "booking_emails": 0,
+        "sends": 0,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 2,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": [
+        "search 'elemental impurities ICH Q3D testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'container closure integrity testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'ISO 10993 biocompatibility testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'PFAS testing laboratory pharmaceutical contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'single-use system extractables testing laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
+        "search 'nitrosamine method development laboratory contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
+      ]
     }
   ],
-  "sent": {
-    "2026-11-29": 7,
-    "2026-11-30": 15,
-    "2026-12-01": 15,
-    "2026-12-02": 14,
-    "2026-12-03": 11,
-    "2026-12-04": 15,
-    "2026-12-05": 15,
-    "2026-12-07": 14,
-    "2026-12-08": 12,
-    "2026-12-09": 15,
-    "2026-12-10": 15
-  },
-  "suppression": [
-    {
-      "at": "2026-12-02T19:07:58+05:30",
-      "email": "info@jdagrobiochem.com",
-      "reason": "bounced"
-    },
-    {
-      "at": "2026-12-02T19:07:58+05:30",
-      "email": "mailtosales@agrochemusa.com",
-      "reason": "bounced"
-    },
-    {
-      "at": "2026-12-04T20:09:48+05:30",
-      "email": "contact@beaute-consulting.com",
-      "reason": "bounced"
-    },
-    {
-      "at": "2026-12-08T21:36:35+05:30",
-      "email": "info@dermasensepharma.com",
-      "reason": "bounced"
-    },
-    {
-      "at": "2026-12-07T21:12:44+05:30",
-      "email": "info@labigenix.com",
-      "reason": "bounced"
-    },
-    {
-      "at": "2026-12-09T19:33:25+05:30",
-      "email": "ir@neulandlabs.com",
-      "reason": "bounced"
-    }
-  ],
-  "threads": {
-    "aberger@iitri.org": {
-      "last_at": "2026-12-10T18:34:51+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690788773.2249.11649679668225876861@gmail.com>"
-      ]
-    },
-    "admin@indivirtus.com": {
-      "last_at": "2026-11-30T22:49:04+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179605914021.2553.9051198585341928950@gmail.com>"
-      ]
-    },
-    "advisory@blackmores.com.au": {
-      "last_at": "2026-11-29T00:28:41+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179589231794.5243.2462276304316359491@gmail.com>"
-      ]
-    },
-    "bd@laxai.com": {
-      "last_at": "2026-12-09T19:34:15+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682505148.2706.15470626340180414665@gmail.com>"
-      ]
-    },
-    "bd@pharmaron.com": {
-      "last_at": "2026-12-09T19:34:07+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682504430.2706.6408164147112201682@gmail.com>"
-      ]
-    },
-    "bd_global@crystalpharmatech.com": {
-      "last_at": "2026-12-10T18:36:25+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690798095.2249.12955871646640303850@gmail.com>"
-      ]
-    },
-    "clientservices@mbresearch.com": {
-      "last_at": "2026-12-05T19:07:58+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647787435.1940.9409345254870863474@gmail.com>"
-      ]
-    },
-    "contact@beaute-consulting.com": {
-      "last_at": "2026-12-04T19:52:48+05:30",
-      "last_subject": "Beauty Product Development - preservation and shelf life",
-      "message_ids": [
-        "<179605917642.2553.6750081525475696059@gmail.com>",
-        "<179639416458.1565.13637294956005319513@gmail.com>"
-      ]
-    },
-    "contact@btllc.solutions": {
-      "last_at": "2026-12-01T19:58:05+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613528199.1874.1854293283963580115@gmail.com>"
-      ]
-    },
-    "contact@injectcare.com": {
-      "last_at": "2026-12-08T21:38:20+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674609673.2958.8899950752913141021@gmail.com>"
-      ]
-    },
-    "contact@nabi.bio": {
-      "last_at": "2026-12-05T19:08:14+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647789010.1940.7707550868229852661@gmail.com>"
-      ]
-    },
-    "contact@parimer.com": {
-      "last_at": "2026-12-01T19:58:46+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613532266.1874.7574915318826371691@gmail.com>"
-      ]
-    },
-    "contact@rottendorf.com": {
-      "last_at": "2026-12-07T19:07:44+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665065939.2005.13783994872738251495@gmail.com>"
-      ]
-    },
-    "contact@upperton.com": {
-      "last_at": "2026-12-01T19:58:31+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613530728.1874.13325969485460060658@gmail.com>"
-      ]
-    },
-    "customer.services@galen-pharma.com": {
-      "last_at": "2026-12-05T18:29:51+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647558833.1715.5460333724469465196@gmail.com>"
-      ]
-    },
-    "customerservice@empharma.co.uk": {
-      "last_at": "2026-12-09T19:35:13+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682511021.2706.9535033331695051703@gmail.com>"
-      ]
-    },
-    "customerservices@vitabiotics.com": {
-      "last_at": "2026-12-03T19:02:48+05:30",
-      "last_subject": "Vitabiotics - data behind your label claims",
-      "message_ids": [
-        "<179589233247.5243.9809757325190450325@gmail.com>",
-        "<179630476531.1282.17222648056332573989@gmail.com>"
-      ]
-    },
-    "dataprivacy@ddltesting.com": {
-      "last_at": "2026-12-07T19:06:19+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665057402.2005.5654201856310042424@gmail.com>"
-      ]
-    },
-    "dishantpv@gmail.com": {
-      "last_at": "2026-12-03T19:02:41+05:30",
-      "last_subject": "Dishant PV - analytical and preclinical capacity for your pipeline",
-      "message_ids": [
-        "<179589112101.5060.4607865090905682664@gmail.com>",
-        "<179589134083.5095.6930441720430505214@gmail.com>",
-        "<179630475809.1282.1259361836190654090@gmail.com>"
-      ]
-    },
-    "dscsasupport@zydususa.com": {
-      "last_at": "2026-12-01T19:59:32+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613536839.1874.6874153501378904562@gmail.com>"
-      ]
-    },
-    "engage@csanalytical.com": {
-      "last_at": "2026-12-05T19:08:06+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647788274.1940.7859985705028183954@gmail.com>"
-      ]
-    },
-    "export@diosmalifesciences.com": {
-      "last_at": "2026-12-10T18:36:09+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690796530.2249.13609842476313059805@gmail.com>"
-      ]
-    },
-    "hello@aeroleads.com": {
-      "last_at": "2026-12-02T19:04:19+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621845153.1438.11415264598469363530@gmail.com>"
-      ]
-    },
-    "hello@atformulation.com": {
-      "last_at": "2026-12-04T19:53:11+05:30",
-      "last_subject": "Atformulation - preservation and shelf life",
-      "message_ids": [
-        "<179605911953.2553.3127428369618521418@gmail.com>",
-        "<179639418779.1565.8356490568135419103@gmail.com>"
-      ]
-    },
-    "hello@beautybrandr.com": {
-      "last_at": "2026-12-04T19:53:19+05:30",
-      "last_subject": "Beautybrandr - preservation and shelf life",
-      "message_ids": [
-        "<179605919194.2553.17063451810239888256@gmail.com>",
-        "<179639419547.1565.14536070320433588826@gmail.com>"
-      ]
-    },
-    "hello@cosmeticgroupusa.com": {
-      "last_at": "2026-12-04T19:53:03+05:30",
-      "last_subject": "Cosmetic Group USA - preservation and shelf life",
-      "message_ids": [
-        "<179605918425.2553.18075644992705599361@gmail.com>",
-        "<179639417988.1565.10903250476857763635@gmail.com>"
-      ]
-    },
-    "info.adgyl@adgyllifesciences.com": {
-      "last_at": "2026-12-04T20:25:13+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179639610716.2131.9545364670254723802@gmail.com>"
-      ]
-    },
-    "info@abe-labs.com": {
-      "last_at": "2026-12-05T18:29:36+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647557279.1715.72533303058369398@gmail.com>"
-      ]
-    },
-    "info@abilchempharma.in": {
-      "last_at": "2026-12-03T19:42:16+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179630713235.1725.8697027207583803260@gmail.com>"
-      ]
-    },
-    "info@aenova-group.com": {
-      "last_at": "2026-12-03T19:03:19+05:30",
-      "last_subject": "Aenova Group - one lab for the whole study",
-      "message_ids": [
-        "<179589230255.5243.4048070333744252011@gmail.com>",
-        "<179630479519.1282.2334718019726658211@gmail.com>"
-      ]
-    },
-    "info@alborbiotech.com": {
-      "last_at": "2026-12-02T19:03:47+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621842046.1438.15917403974603143790@gmail.com>"
-      ]
-    },
-    "info@ananyaherbal.com": {
-      "last_at": "2026-12-04T19:52:03+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179639412068.1565.7066292261734648987@gmail.com>"
-      ]
-    },
-    "info@anapharmbioanalytics.com": {
-      "last_at": "2026-12-08T21:37:44+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674606109.2958.16591288407340707974@gmail.com>"
-      ]
-    },
-    "info@anazeal.com": {
-      "last_at": "2026-12-10T18:34:36+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690787321.2249.7568367335652759953@gmail.com>"
-      ]
-    },
-    "info@anilocus.com": {
-      "last_at": "2026-12-01T19:59:24+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613536130.1874.12141236772812087075@gmail.com>"
-      ]
-    },
-    "info@argonautms.com": {
-      "last_at": "2026-12-01T19:58:13+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613528953.1874.13662343881962211919@gmail.com>"
-      ]
-    },
-    "info@arlok.com": {
-      "last_at": "2026-12-09T19:33:53+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682502956.2706.10645224163527128671@gmail.com>"
-      ]
-    },
-    "info@aromaremedies.co.in": {
-      "last_at": "2026-12-07T19:07:27+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665064367.2005.6076064503330967920@gmail.com>"
-      ]
-    },
-    "info@axelerospreclinical.com": {
-      "last_at": "2026-12-01T19:59:10+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613534675.1874.12555338648274507119@gmail.com>"
-      ]
-    },
-    "info@bharatagrochem.com": {
-      "last_at": "2026-12-02T19:03:36+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621841135.1438.9475285051623741298@gmail.com>"
-      ]
-    },
-    "info@bharavipharmaceuticals.com": {
-      "last_at": "2026-12-04T19:51:56+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179639411335.1565.556917315066421943@gmail.com>"
-      ]
-    },
-    "info@biobostonconsulting.com": {
-      "last_at": "2026-12-01T19:58:23+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613529793.1874.15464088828422588774@gmail.com>"
-      ]
-    },
-    "info@bioresearchpartner.com": {
-      "last_at": "2026-12-07T19:06:43+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665059995.2005.16146710022642569246@gmail.com>"
-      ]
-    },
-    "info@clinirx.com": {
-      "last_at": "2026-12-09T19:33:29+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682500596.2706.13207739222334936723@gmail.com>"
-      ]
-    },
-    "info@cmcpharm.com": {
-      "last_at": "2026-12-01T19:59:39+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613537627.1874.2912714468245819908@gmail.com>"
-      ]
-    },
-    "info@cosmeticformulators.com": {
-      "last_at": "2026-12-04T19:53:26+05:30",
-      "last_subject": "Cosmetic Formulators - preservation and shelf life",
-      "message_ids": [
-        "<179605919881.2553.5280801779447081222@gmail.com>",
-        "<179639420331.1565.17332241614527511878@gmail.com>"
-      ]
-    },
-    "info@crolaboratories.com": {
-      "last_at": "2026-12-08T21:37:37+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674605406.2958.8472825598434702967@gmail.com>"
-      ]
-    },
-    "info@dermasensepharma.com": {
-      "last_at": "2026-12-05T18:45:20+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647651731.1715.4786335163065887145@gmail.com>"
-      ]
-    },
-    "info@emerypharma.com": {
-      "last_at": "2026-12-05T18:29:44+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647558053.1715.13416857826555703477@gmail.com>"
-      ]
-    },
-    "info@eurekaserv.com": {
-      "last_at": "2026-12-08T21:38:12+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674608966.2958.2399881254862311978@gmail.com>"
-      ]
-    },
-    "info@eurofins.com": {
-      "last_at": "2026-12-02T19:19:13+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621934295.1575.146600912731201536@gmail.com>"
-      ]
-    },
-    "info@evotec.com": {
-      "last_at": "2026-12-02T19:03:56+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621843123.1438.13224329906604122466@gmail.com>"
-      ]
-    },
-    "info@extractus.co.uk": {
-      "last_at": "2026-12-04T20:25:22+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179639611734.2131.17264213854327385139@gmail.com>"
-      ]
-    },
-    "info@farbefirma.com": {
-      "last_at": "2026-12-08T21:38:27+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674610418.2958.13089281869098606977@gmail.com>"
-      ]
-    },
-    "info@fitoblox.com": {
-      "last_at": "2026-12-04T19:52:18+05:30",
-      "last_subject": "Fitoblox d.o.o. - data behind your label claims",
-      "message_ids": [
-        "<179605915584.2553.10226786422210474726@gmail.com>",
-        "<179639413564.1565.5725973492583375603@gmail.com>"
-      ]
-    },
-    "info@garypharma.com": {
-      "last_at": "2026-12-05T18:45:28+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647652502.1715.13649066017867320435@gmail.com>"
-      ]
-    },
-    "info@gatewayanalytical.com": {
-      "last_at": "2026-12-07T19:06:10+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665056554.2005.5993599509857155630@gmail.com>"
-      ]
-    },
-    "info@growmedpharmaceutical.com": {
-      "last_at": "2026-12-10T18:35:53+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690795001.2249.3386427891836729654@gmail.com>"
-      ]
-    },
-    "info@healionpharma.co.uk": {
-      "last_at": "2026-12-09T19:34:31+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682506761.2706.15161499189766616210@gmail.com>"
-      ]
-    },
-    "info@htdcorp.com": {
-      "last_at": "2026-12-10T18:35:15+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690791246.2249.1791587917178724333@gmail.com>"
-      ]
-    },
-    "info@huatengbiotech.com": {
-      "last_at": "2026-12-02T19:04:07+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621844054.1438.14320017860938990108@gmail.com>"
-      ]
-    },
-    "info@jdagrobiochem.com": {
-      "last_at": "2026-12-02T19:03:27+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621840093.1438.4723529723278375762@gmail.com>"
-      ]
-    },
-    "info@jnspreclinical.com": {
-      "last_at": "2026-12-02T19:18:58+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621933384.1575.1741136143987736511@gmail.com>"
-      ]
-    },
-    "info@jstar-research.com": {
-      "last_at": "2026-12-10T18:35:23+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690791980.2249.3205840305413273429@gmail.com>"
-      ]
-    },
-    "info@labigenix.com": {
-      "last_at": "2026-12-07T19:05:54+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665054952.2005.15298395706859334650@gmail.com>"
-      ]
-    },
-    "info@logixxpharma.com": {
-      "last_at": "2026-12-09T19:35:21+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682511722.2706.2249877188680601558@gmail.com>"
-      ]
-    },
-    "info@losan.de": {
-      "last_at": "2026-12-03T19:03:11+05:30",
-      "last_subject": "Losan Pharma - one lab for the whole study",
-      "message_ids": [
-        "<179589229541.5243.3240203531962639456@gmail.com>",
-        "<179630478712.1282.12141745488168715577@gmail.com>"
-      ]
-    },
-    "info@mai-cdmo.com": {
-      "last_at": "2026-12-02T19:03:09+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621838475.1438.14035310418195977559@gmail.com>"
-      ]
-    },
-    "info@medcentpharma.com": {
-      "last_at": "2026-12-09T19:33:45+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682502246.2706.15580004872014181991@gmail.com>"
-      ]
-    },
-    "info@menamed.in": {
-      "last_at": "2026-12-10T18:36:01+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690795779.2249.13085466209185049403@gmail.com>"
-      ]
-    },
-    "info@metslab.in": {
-      "last_at": "2026-12-05T17:58:49+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647372544.1715.6318167586360840195@gmail.com>"
-      ]
-    },
-    "info@nutraceuticalsfactory.com": {
-      "last_at": "2026-12-04T19:52:26+05:30",
-      "last_subject": "Nutraceuticals FCTY - data behind your label claims",
-      "message_ids": [
-        "<179605916273.2553.11848977779006845048@gmail.com>",
-        "<179639414259.1565.9197891214629806913@gmail.com>"
-      ]
-    },
-    "info@nuvexbiotech.com": {
-      "last_at": "2026-12-08T21:38:49+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674612520.2958.10991241627372953461@gmail.com>"
-      ]
-    },
-    "info@pharmapproach.com": {
-      "last_at": "2026-12-01T19:59:17+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613535402.1874.6210835170960070255@gmail.com>"
-      ]
-    },
-    "info@pharmington.co.uk": {
-      "last_at": "2026-12-10T18:35:31+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690792747.2249.10012619548743725269@gmail.com>"
-      ]
-    },
-    "info@plsanalytical.com": {
-      "last_at": "2026-12-10T18:35:08+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690790506.2249.4191872256636901920@gmail.com>"
-      ]
-    },
-    "info@privilonhealthcare.com": {
-      "last_at": "2026-12-10T18:35:46+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690794314.2249.15638468904820816168@gmail.com>"
-      ]
-    },
-    "info@raadal.com": {
-      "last_at": "2026-12-03T19:42:23+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179630714023.1725.12866029615741005540@gmail.com>"
-      ]
-    },
-    "info@rdlaboratories.com": {
-      "last_at": "2026-12-09T19:34:00+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674607512.2958.3205830200752801603@gmail.com>",
-        "<179682503739.2706.12330312197834731518@gmail.com>"
-      ]
-    },
-    "info@reechpharma.com": {
-      "last_at": "2026-11-30T22:50:08+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179605920557.2553.5763179079617199287@gmail.com>"
-      ]
-    },
-    "info@rkapsilan.com": {
-      "last_at": "2026-12-07T19:06:01+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665055818.2005.2019176692590102758@gmail.com>"
-      ]
-    },
-    "info@rokshaw.co.uk": {
-      "last_at": "2026-12-09T19:35:06+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682510097.2706.12656150535329530152@gmail.com>"
-      ]
-    },
-    "info@scientech-labs.com": {
-      "last_at": "2026-12-05T17:57:08+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647362389.1715.6849078801481031339@gmail.com>"
-      ]
-    },
-    "info@shilpapharma.com": {
-      "last_at": "2026-12-02T19:03:16+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621839333.1438.11741926099067266251@gmail.com>"
-      ]
-    },
-    "info@siegfried.ch": {
-      "last_at": "2026-12-07T19:07:35+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665065172.2005.9810834217405948916@gmail.com>"
-      ]
-    },
-    "info@smolecule.com": {
-      "last_at": "2026-12-07T19:07:09+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665062466.2005.15923222108932374800@gmail.com>"
-      ]
-    },
-    "info@spinafx.com": {
-      "last_at": "2026-12-07T19:07:00+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665061596.2005.14264790864688358620@gmail.com>"
-      ]
-    },
-    "info@startuppharma.com": {
-      "last_at": "2026-12-05T18:30:06+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647560304.1715.8754453736753238749@gmail.com>"
-      ]
-    },
-    "info@stepharmaceuticals.com": {
-      "last_at": "2026-12-09T19:34:40+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682507538.2706.3142714114333194980@gmail.com>"
-      ]
-    },
-    "info@stirapharma.com": {
-      "last_at": "2026-12-03T19:42:44+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179630716138.1725.1107209150435607010@gmail.com>"
-      ]
-    },
-    "info@sygnaturediscovery.com": {
-      "last_at": "2026-12-07T19:06:35+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665059160.2005.300333900217013192@gmail.com>"
-      ]
-    },
-    "info@symeres.com": {
-      "last_at": "2026-12-08T21:38:34+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674611137.2958.14271153763015249565@gmail.com>"
-      ]
-    },
-    "info@synergybioscience.com": {
-      "last_at": "2026-12-05T17:56:52+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647360852.1715.2494451193341158910@gmail.com>"
-      ]
-    },
-    "info@thestability.com": {
-      "last_at": "2026-12-09T19:33:38+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682501371.2706.15483861722271632682@gmail.com>"
-      ]
-    },
-    "info@topioxresearch.com": {
-      "last_at": "2026-11-30T22:48:49+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179605912640.2553.12166030325839618265@gmail.com>"
-      ]
-    },
-    "info@totaltrials.com": {
-      "last_at": "2026-12-07T19:06:27+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665058319.2005.10733562003336433156@gmail.com>"
-      ]
-    },
-    "info@trears.com": {
-      "last_at": "2026-12-09T19:34:23+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682505991.2706.17551665314151882108@gmail.com>"
-      ]
-    },
-    "info@ussfgmp.com": {
-      "last_at": "2026-11-30T22:48:56+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179605913328.2553.11804634275643355514@gmail.com>"
-      ]
-    },
-    "info@validationassociates.com": {
-      "last_at": "2026-12-01T19:58:38+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613531549.1874.16370126486234429040@gmail.com>"
-      ]
-    },
-    "info@vasishtapharma.com": {
-      "last_at": "2026-12-03T19:42:29+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179630714708.1725.573475768282983445@gmail.com>"
-      ]
-    },
-    "info@veralyxlabs.com": {
-      "last_at": "2026-12-08T21:37:51+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674606816.2958.17898552914098828647@gmail.com>"
-      ]
-    },
-    "info@vicihealthsciences.com": {
-      "last_at": "2026-12-02T19:18:49+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621932498.1575.14708289211812546622@gmail.com>"
-      ]
-    },
-    "info@virtualpharmaalliance.com": {
-      "last_at": "2026-12-08T21:38:41+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674611837.2958.16816522802936832076@gmail.com>"
-      ]
-    },
-    "info@weleda.com": {
-      "last_at": "2026-12-03T19:03:03+05:30",
-      "last_subject": "Weleda - overflow capacity, quietly",
-      "message_ids": [
-        "<179589232555.5243.9698719997025820572@gmail.com>",
-        "<179630478001.1282.16283316532119670937@gmail.com>"
-      ]
-    },
-    "info@wellma-europe.com": {
-      "last_at": "2026-12-04T19:52:11+05:30",
-      "last_subject": "Wellma Europe - data behind your label claims",
-      "message_ids": [
-        "<179605910475.2553.8453799954707939517@gmail.com>",
-        "<179639412779.1565.18311600531301404833@gmail.com>"
-      ]
-    },
-    "innovation@extrashinydevelopments.com": {
-      "last_at": "2026-12-04T19:52:55+05:30",
-      "last_subject": "Extra Shiny Developments - preservation and shelf life",
-      "message_ids": [
-        "<179605914804.2553.3446626789612694079@gmail.com>",
-        "<179639417248.1565.1169274957519571725@gmail.com>"
-      ]
-    },
-    "ir@neulandlabs.com": {
-      "last_at": "2026-12-08T21:37:30+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674604655.2958.4122575675006540618@gmail.com>"
-      ]
-    },
-    "iregene@iregene.com": {
-      "last_at": "2026-12-07T19:06:51+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665060780.2005.5475179043600033203@gmail.com>"
-      ]
-    },
-    "jane@beaumontpharma.com": {
-      "last_at": "2026-12-09T19:34:49+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682508496.2706.15178687323270999401@gmail.com>"
-      ]
-    },
-    "mailtosales@agrochemusa.com": {
-      "last_at": "2026-12-02T19:04:31+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621846337.1438.15874983229360897827@gmail.com>"
-      ]
-    },
-    "mwatson@eliteformulations.com": {
-      "last_at": "2026-12-02T19:03:00+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621837471.1438.18000293222438852906@gmail.com>"
-      ]
-    },
-    "pharmasolutions@pharm-int.com": {
-      "last_at": "2026-12-01T19:58:54+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613533073.1874.10649281448374282019@gmail.com>"
-      ]
-    },
-    "pravin.shinde@nalandalabs.in": {
-      "last_at": "2026-12-05T17:56:59+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647361650.1715.10942648123463409684@gmail.com>"
-      ]
-    },
-    "products@healthspan.co.uk": {
-      "last_at": "2026-12-03T19:02:56+05:30",
-      "last_subject": "Healthspan UK - data behind your label claims",
-      "message_ids": [
-        "<179589231017.5243.11989345875994286059@gmail.com>",
-        "<179630477239.1282.553120257762489780@gmail.com>"
-      ]
-    },
-    "pvg@aurobindousa.com": {
-      "last_at": "2026-12-07T19:07:19+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179665063394.2005.7428310123035529782@gmail.com>"
-      ]
-    },
-    "requestinfo@cgmpvalidation.com": {
-      "last_at": "2026-12-01T19:59:02+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613533840.1874.8422711512763580626@gmail.com>"
-      ]
-    },
-    "saisarvabiotech@gmail.com": {
-      "last_at": "2026-12-10T18:35:39+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690793569.2249.1638032254440936710@gmail.com>"
-      ]
-    },
-    "sales2@vitaminlabs.eu": {
-      "last_at": "2026-12-01T19:59:56+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613539086.1874.6438012603946153527@gmail.com>"
-      ]
-    },
-    "sales@astoriom.com": {
-      "last_at": "2026-12-05T18:29:58+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647559559.1715.13777540297827092737@gmail.com>"
-      ]
-    },
-    "sales@cooperpharma.com": {
-      "last_at": "2026-12-10T18:36:16+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690797347.2249.17224600373189979791@gmail.com>"
-      ]
-    },
-    "sales@cormica.com": {
-      "last_at": "2026-12-05T18:30:14+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179647561117.1715.10959250604775983221@gmail.com>"
-      ]
-    },
-    "sales@itclabs.com": {
-      "last_at": "2026-12-08T21:38:05+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179674608229.2958.3811256481654653360@gmail.com>"
-      ]
-    },
-    "sales@nutrizainc.com": {
-      "last_at": "2026-12-04T19:52:40+05:30",
-      "last_subject": "Nutriza - data behind your label claims",
-      "message_ids": [
-        "<179605911266.2553.14919789537888623587@gmail.com>",
-        "<179639415743.1565.4297549355247095224@gmail.com>"
-      ]
-    },
-    "sales@proteinresearch.com": {
-      "last_at": "2026-12-04T19:52:33+05:30",
-      "last_subject": "Protein Research - data behind your label claims",
-      "message_ids": [
-        "<179605916956.2553.12562686490115049378@gmail.com>",
-        "<179639415021.1565.1011985336982652382@gmail.com>"
-      ]
-    },
-    "sandoz.b2b@sandoz.com": {
-      "last_at": "2026-12-02T19:04:41+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179621847544.1438.350722981528093475@gmail.com>"
-      ]
-    },
-    "service@genericspecialties.com": {
-      "last_at": "2026-12-01T19:59:46+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179613538378.1874.18156368484677260442@gmail.com>"
-      ]
-    },
-    "serviceprovidermanagement@allucent.com": {
-      "last_at": "2026-12-10T18:35:01+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690789572.2249.10599313732818023694@gmail.com>"
-      ]
-    },
-    "support@unitedpharma.co.in": {
-      "last_at": "2026-12-03T19:42:37+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179630715376.1725.16869278807806832070@gmail.com>"
-      ]
-    },
-    "tfm@brfchennai.com": {
-      "last_at": "2026-12-10T18:34:43+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179690788024.2249.3786152265762142776@gmail.com>"
-      ]
-    },
-    "vikas@medicarepharma.org": {
-      "last_at": "2026-12-09T19:34:56+05:30",
-      "last_subject": "",
-      "message_ids": [
-        "<179682509351.2706.16530755066600294711@gmail.com>"
-      ]
-    }
-  },
-  "trial_offset": 0,
-  "version": 1
+  "discovery_offset": 2,
+  "trial_offset": 4
 }
