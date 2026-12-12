@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "signature": {
     "text": "{{sender_name}}\n{{sender_title}} | {{sender_company}}\n{{sender_email}} | {{sender_phone}}\n{{sender_address}}\n\nNot relevant? Reply \"unsubscribe\" and I will not contact you again."
   },
@@ -7,144 +7,113 @@
     "initial": {
       "variants": [
         {
-          "id": "pharma-overflow",
+          "id": "v6-method-order",
           "when": {
             "industries": [
               "pharmaceutical"
             ]
           },
-          "subject": "is release testing the bottleneck?",
-          "body": "Hi {{first_name}},\n\nIs {{need_line}} still queued behind release testing?\n\nMost small pharma teams only reach it after the batch releases, and that is where the timeline quietly slips.\n\nWe run that work from one lab in Mohali with 50+ scientists, documented the way an auditor expects to read it.\n\nWould a one-page scope for {{need_line}} be worth a look?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
+          "subject": "the method nobody validates first",
+          "body": "Hi {{first_name}},\n\nOne small thing catches most teams after the filing: the release method gets validated first, and the stability-indicating method a year later, so the same work is done twice.\n\nWe keep a sheet for the order that avoids the repeat.\n\nWe run {{service_focus}} in one lab in Mohali, so both methods are written against the same data and the same analyst.\n\nWant the sheet? Reply \"sheet\" and it is yours today, no call needed.\n\nBest regards,"
         },
         {
-          "id": "pharma-one-roof",
+          "id": "v6-qc-queue",
           "when": {
             "industries": [
               "pharmaceutical"
             ]
           },
-          "subject": "how many vendors per study?",
-          "body": "Hi {{first_name}},\n\nHow many vendors does one study pass through before the report is signed?\n\nEach handover adds a method transfer, and the transfer is where the quiet delays come from.\n\nWe keep {{service_focus}} under one roof in Mohali, so a study stays with one team and one record set.\n\nWould it help to see how that looks for one study of yours?\n\nReply with the study type and I will send the one-page outline, no call needed.\n\nBest regards,"
+          "subject": "when your QC lab is the queue",
+          "body": "Hi {{first_name}},\n\nA plant with its own QC lab usually has one queue, and release, stability and complaint samples all wait in it.\n\nThat queue is the reason a three-week study takes three months.\n\nWe take one of those queues for a single study, to your methods, from Mohali, and hand back a report in your format.\n\nWould a two-line estimate for one product help?\n\nReply with the product and I will send it, no call needed.\n\nBest regards,"
         },
         {
-          "id": "pharma-small-team",
+          "id": "v6-tech-transfer",
+          "when": {
+            "industries": [
+              "pharmaceutical",
+              "contract_research"
+            ]
+          },
+          "subject": "the transfer that eats the quarter",
+          "body": "Hi {{first_name}},\n\nTech transfer looks like a paperwork task until the first batch at the receiving site fails.\n\nBy then the fix is expensive, because the cause was decided months earlier at the sending end.\n\nWe write and run transfer studies in Mohali, {{service_focus}}, so the receiving lab gets a method that already works on its own equipment.\n\nWant the one-page transfer checklist? Reply \"transfer\" and I will send it, no call needed.\n\nBest regards,"
+        },
+        {
+          "id": "v6-one-dossier",
           "when": {
             "industries": [
               "pharmaceutical"
             ]
           },
-          "subject": "who runs it at capacity?",
-          "body": "Hi {{first_name}},\n\nWhen the team is at capacity, does {{need_line}} wait, or does it leave the building?\n\nHiring a full lab for one programme rarely pays, and waiting costs the quarter.\n\nWe act as that extra bench for the length of one study, in Mohali, with records a reviewer can follow.\n\nWould a one-page scope for that study be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
+          "subject": "one dossier, no room for a repeat",
+          "body": "Hi {{first_name}},\n\nWith a small portfolio, one failed study is a whole filing, not a line item in a budget.\n\nThat is why the study design matters more than the size of the lab that runs it.\n\nWe scope each study around the decision it has to support, then run it in Mohali under GMP records a reviewer can follow.\n\nShall I send a one-page design for one product of yours?\n\nReply with the product and dosage form, no call needed.\n\nBest regards,"
         },
         {
-          "id": "cro-overflow",
+          "id": "v6-second-lab",
+          "when": {
+            "industries": [
+              "testing_lab",
+              "contract_research"
+            ]
+          },
+          "subject": "who checks the checker?",
+          "body": "Hi {{first_name}},\n\nEvery lab gets asked who checks its work, and the honest answer is usually another lab.\n\nWe are that second lab for testing labs: your methods, your report format, our bench in Mohali.\n\nA first study is normally enough to see whether the data lines up with yours.\n\nReply with one method you would send first and I will confirm capacity within a day, no call needed.\n\nBest regards,"
+        },
+        {
+          "id": "v6-lab-sample-queue",
+          "when": {
+            "industries": [
+              "testing_lab"
+            ]
+          },
+          "subject": "the sample that waits three weeks",
+          "body": "Hi {{first_name}},\n\nA sample that sits three weeks before the first injection is a client who calls every week, and then calls someone else.\n\nThe usual cause is not the instrument, it is the queue behind it.\n\nWe take that queue for one method at a time from Mohali, on your protocol, and give you the raw data in your own format.\n\nWould a trial run on one method be a fair test?\n\nReply with the method and I will confirm the slot within a day, no call needed.\n\nBest regards,"
+        },
+        {
+          "id": "v6-lab-accreditation-gap",
+          "when": {
+            "industries": [
+              "testing_lab"
+            ]
+          },
+          "subject": "the method on your scope nobody runs",
+          "body": "Hi {{first_name}},\n\nMost labs carry one or two methods on their scope that no bench really likes to run, and those are the ones that slow a project down.\n\nIt is cheaper to place that method elsewhere than to train for it again.\n\nWe run it in Mohali under your SOP, with the validation package included.\n\nIs there one method like that on your list?\n\nReply with its name and I will say within a day whether we can take it, no call needed.\n\nBest regards,"
+        },
+        {
+          "id": "v6-cro-sponsor-audit",
           "when": {
             "industries": [
               "contract_research"
             ]
           },
-          "subject": "are you turning work away?",
-          "body": "Hi {{first_name}},\n\nAre you declining studies because the bench is already committed?\n\nA declined study is a client who finds another lab, and most come back only once.\n\nWe take that overflow under your method and your project number, from Mohali, so your client sees your report.\n\nWould it help to know what we can take at two weeks' notice?\n\nReply with the study type and I will confirm within a day, no call needed.\n\nBest regards,"
+          "subject": "the audit question you cannot dodge",
+          "body": "Hi {{first_name}},\n\nWhen a sponsor audits a study you sent out, the finding lands on your file, not on the lab that caused it.\n\nSo the partner lab matters as much as the method.\n\nWe take defined pieces of work in Mohali under your SOPs, with a change control trail your QA can audit.\n\nWould a short capability note for your QA file be useful?\n\nReply 'capability' and I will send it, no call needed.\n\nBest regards,"
         },
         {
-          "id": "biotech-bench",
-          "when": {
-            "industries": [
-              "biotechnology"
-            ]
-          },
-          "subject": "is the lab the bottleneck?",
-          "body": "Hi {{first_name}},\n\nIs {{need_line}} moving slower than the programme needs?\n\nThe usual choices are hire, delay, or send one defined piece out.\n\nWe are the third option: one team in Mohali across {{service_focus}}, with data written for a regulator.\n\nIs capacity a live question for you this quarter?\n\nReply with the assay and I will say within a day whether we can take it, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "nutra-claims",
+          "id": "v6-label-defend",
           "when": {
             "industries": [
               "nutraceutical",
               "food_beverage"
             ]
           },
-          "subject": "will the claim hold at shelf life?",
-          "body": "Hi {{first_name}},\n\nWill the data behind your claim still hold at the end of shelf life?\n\nLabel claims get checked long after launch, and reformulating is the expensive way to find out.\n\nWe run {{service_focus}} in one lab in Mohali, so the claim and the stability data come from the same place.\n\nWould a one-page scope for {{need_line}} be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
+          "subject": "the label is the easy part",
+          "body": "Hi {{first_name}},\n\nA supplement claim is easy to print and hard to defend at month 24.\n\nStability drift and assay loss are what usually decide it, and both get tested after the launch date is fixed.\n\nWe run claim support, stability and assay work in one lab in Mohali, so the data behind the label comes from one place.\n\nWould a one-page scope for your top product be useful?\n\nReply \"label\" and I will send it the same day, no call needed.\n\nBest regards,"
         },
         {
-          "id": "device-change",
+          "id": "v6-trial-next-asset",
           "when": {
-            "industries": [
-              "medical_device"
+            "sources": [
+              "clinicaltrials"
             ]
           },
-          "subject": "did a material change leave a gap?",
-          "body": "Hi {{first_name}},\n\nHas a supplier or material change left the technical file short of evidence?\n\nReviewers expect the biological evaluation to match the current materials, not the ones in the original submission.\n\nWe plan and run {{service_focus}} from Mohali, mapped to the contact type and duration in ISO 10993.\n\nWould a one-page gap list against your current file help?\n\nReply \"gap list\" and I will send it, no call needed.\n\nBest regards,"
+          "subject": "the asset behind the trial",
+          "body": "Hi {{first_name}},\n\n{{#if trial_condition}}{{trial_condition}} is the programme everyone can see, and the candidate behind it needs its own package before it can follow.{{/if}}\n\nThat package is usually the part with no owner yet.\n\nWe run that stage whole from Mohali, {{service_focus}}, with data written the way a reviewer expects to read it.\n\nWould a one-page preclinical plan for that candidate be useful?\n\nReply \"plan\" and I will send it, no call needed.\n\nBest regards,"
         },
         {
-          "id": "cosmetics-two-questions",
-          "when": {
-            "industries": [
-              "cosmetics"
-            ]
-          },
-          "subject": "will the formula pass at shelf life?",
-          "body": "Hi {{first_name}},\n\nWill the preservation system hold under challenge, and will the formula still meet spec at the end of shelf life?\n\nBoth tend to be tested late, and both decide whether the launch date holds.\n\nWe run {{service_focus}} in one lab in Mohali, so the challenge test and the stability data sit together.\n\nWould a one-page scope for {{need_line}} be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "chem-agri-stall",
-          "when": {
-            "industries": [
-              "agrochemical",
-              "specialty_chemical"
-            ]
-          },
-          "subject": "where does the formulation stall?",
-          "body": "Hi {{first_name}},\n\nWhere does {{need_line}} usually stall for you?\n\nIn complex matrices the method is the slow part, and it is the part most teams keep in house too long.\n\nWe handle {{service_focus}} in one lab in Mohali, including the validation package.\n\nWould a one-page scope for one product be useful?\n\nReply \"scope\" and I will send it the same day, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "generic-one-study",
+          "id": "v6-question-before-quote",
           "when": {},
-          "subject": "one study or a whole lab?",
-          "body": "Hi {{first_name}},\n\nDo you need one study run properly rather than a whole laboratory?\n\nStanding up a lab for a single question usually costs more than the question is worth.\n\nWe run that one study from Mohali, {{service_focus}}, scoped around the decision you have to make.\n\nWould a one-page scope be useful?\n\nReply with the study type and I will send it, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "lab-overflow-partner",
-          "when": {
-            "industries": [
-              "testing_lab",
-              "contract_research"
-            ]
-          },
-          "subject": "overflow under your own name?",
-          "body": "Hi {{first_name}},\n\nWhen the bench is full, do you turn the study away or send it out?\n\nA study sent out is a client who learns another lab's name.\n\nWe take that overflow under your method, your format and your project number, from Mohali.\n\nWould a standing second bench be more use than one-off work?\n\nReply with the study type and I will hold a slot, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "lab-second-bench",
-          "when": {
-            "industries": [
-              "testing_lab",
-              "contract_research"
-            ]
-          },
-          "subject": "one more bench this quarter?",
-          "body": "Hi {{first_name}},\n\nDoes a study wait because the bench is committed to another client?\n\nCapacity is easier to add than to hire, and your client never has to know.\n\nWe work as your second bench across {{service_focus}}, in Mohali, to your methods.\n\nWould a monthly slot be more use than one-off work?\n\nReply with the study type and I will hold a slot, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "trial-preclinical-next",
-          "when": {
-            "sources": [
-              "clinicaltrials"
-            ]
-          },
-          "subject": "where does the next asset run?",
-          "body": "Hi {{first_name}},\n\nIs {{trial_condition}} the only programme moving, or is the next asset still in preclinical?\n\n{{#if trial_line}}You have {{trial_line}} recruiting, and the candidate behind it needs its own package before it can follow.{{/if}}\n\nWe run that stage whole from Mohali, {{service_focus}}, documented so the file survives a regulator's read.\n\nWould a one-page preclinical plan for that candidate be useful?\n\nReply \"plan\" and I will send it the same day, no call needed.\n\nBest regards,"
-        },
-        {
-          "id": "trial-bench-gap",
-          "when": {
-            "sources": [
-              "clinicaltrials"
-            ]
-          },
-          "subject": "who runs the preclinical batch?",
-          "body": "Hi {{first_name}},\n\nDoes the preclinical work behind your pipeline wait until a clinical batch leaves the bench?\n\n{{#if trial_summary}}{{trial_summary}} is recruiting, and the next candidate rarely fits into the same queue.{{/if}}\n\nWe take that stage as an extension of your team, from Mohali, one defined study at a time.\n\nShall we look at one candidate together?\n\nReply with the candidate and I will send a one-page plan, no call needed.\n\nBest regards,"
+          "subject": "one question before any quote",
+          "body": "Hi {{first_name}},\n\nMost quote requests we receive are for a test, and the real question behind them is a decision: file, launch, or hold.\n\nWe answer that question first, on one page, before anyone books a bench.\n\nThen we run the work in Mohali with 50+ scientists and records a reviewer can follow.\n\nWould that page be useful for something on your list this quarter?\n\nReply with the study type and I will send it, no call needed.\n\nBest regards,"
         }
       ]
     },
