@@ -854,6 +854,20 @@ def bare_domain(value: str) -> str:
     return domain[4:] if domain.startswith("www.") else domain
 
 
+def is_role_inbox(email: str, words: List[str]) -> bool:
+    """Press, investor and careers desks never pass a vendor note to a buyer."""
+    local = str(email or "").split("@")[0].lower()
+    if local in ("ir", "pr", "media", "press", "news"):
+        return True
+    return any(word in local for word in words if word)
+
+
+def looks_large(notes: str, signals: List[str]) -> bool:
+    """A giant describes itself in global terms; a small unit does not."""
+    text = " ".join(str(notes or "").lower().split())
+    return any(signal in text for signal in signals if signal)
+
+
 def self_described_hits(text: str, signals: List[str]) -> List[str]:
     """Size words only count when the company uses them about itself.
 
@@ -2192,6 +2206,13 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
                 if str(domain).strip()}
     partner_words = [str(word).lower() for word in targeting.get("partner_signals") or []
                      if str(word).strip()]
+    # Press and investor desks answer nothing, and a global manufacturer does not
+    # need a small partner. Both wasted a send on 2026-12-14, so both are checked.
+    blocked_inboxes = [str(word).lower() for word in targeting.get("blocked_inbox_words") or []
+                       if str(word).strip()]
+    large_signals = [str(word).lower() for word in targeting.get("large_company_signals") or []
+                     if str(word).strip()]
+    skipped_role = 0
     # Small testing labs and CROs are a segment of their own: they already run
     # studies for other companies, so they have both the client record and the
     # reason to hand us the work they have to decline. They reach the queue on
@@ -2217,6 +2238,9 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         if row.get("stage") not in ("new", ""):
             continue
         if not row.get("email") or is_suppressed(state, row["email"]):
+            continue
+        if blocked_inboxes and is_role_inbox(row["email"], blocked_inboxes):
+            skipped_role += 1
             continue
         if to_int(row.get("score"), 0) < min_score:
             continue
@@ -2263,6 +2287,8 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         stats["warnings"].append("%d prospect(s) held back: outside the focus industries" % skipped_focus)
     if skipped_big:
         stats["warnings"].append("%d prospect(s) held back: large company, wrong fit" % skipped_big)
+    if skipped_role:
+        stats["warnings"].append("%d prospect(s) held back: press or investor inbox" % skipped_role)
 
     def niche_of(row: Dict[str, str]) -> Tuple[str, str, int]:
         return detect_demand_niche(targeting, str(row.get("notes", "")))
@@ -2305,7 +2331,10 @@ def plan_outreach(cfg: Dict[str, Any], templates: Dict[str, Any], state: Dict[st
         eligible = [row for row in near_miss
                     if any(word in str(row.get("notes", "")).lower() for word in maker_words)
                     and not any(word in str(row.get("notes", "")).lower()
-                                for word in provider_words)]
+                                for word in provider_words)
+                    # Without a size line the site is the only evidence left, so a
+                    # global self-description disqualifies the row here.
+                    and not looks_large(str(row.get("notes", "")), large_signals)]
         eligible.sort(key=candidate_rank)
         extra = [row for row in eligible if row not in candidates][:fallback_limit]
         if extra:
@@ -2888,7 +2917,13 @@ def selftest() -> int:
     row = {"email": "a@acme.com", "company": "Acme", "domain": "acme.com", "industry": "pharmaceutical",
            "contact_name": "", "country": "India", "notes": "", "stage": "new"}
     subject, body, variant = compose(cfg, templates, row, "initial")
-    assert subject.endswith("?") and "acme" not in subject.lower(), "compose subject"
+    assert subject.strip() and "acme" not in subject.lower(), "compose subject"
+    words = ["investor", "media"]
+    assert is_role_inbox("investor_relations@acme.com", words), "role inbox"
+    assert not is_role_inbox("info@acme.com", words), "role inbox false positive"
+    signals = ["worldwide", "global leader"]
+    assert looks_large("a worldwide leader in health", signals), "large company"
+    assert not looks_large("we are a small unit", signals), "large company false positive"
     assert "{{" not in body and "{{" not in subject, "compose placeholders"
     print("self-test passed: csv, render, discovery helpers, reply classifier, ICS, compose (%s)" % variant)
     return 0

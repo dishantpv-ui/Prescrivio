@@ -165,14 +165,22 @@
       "nelsonlabs.com",
       "smithers.com",
       "toxikon.com",
-      "pacificbiolabs.com"
+      "pacificbiolabs.com",
+      "merck.com",
+      "msd.com",
+      "hikma.com",
+      "vantagegrp.com"
     ],
     "demand_niches": [
       {
         "name": "extractables and leachables",
         "phrase": "extractables and leachables work",
         "weight": 10,
-        "signals": ["extractable", "leachable", "e&l"]
+        "signals": [
+          "extractable",
+          "leachable",
+          "e&l"
+        ]
       },
       {
         "name": "nitrosamine and impurity profiling",
@@ -190,7 +198,12 @@
         "name": "elemental impurities",
         "phrase": "ICH Q3D elemental impurity work",
         "weight": 8,
-        "signals": ["elemental impurity", "ich q3d", "trace metal", "heavy metal testing"]
+        "signals": [
+          "elemental impurity",
+          "ich q3d",
+          "trace metal",
+          "heavy metal testing"
+        ]
       },
       {
         "name": "container closure integrity",
@@ -218,7 +231,11 @@
         "name": "PFAS",
         "phrase": "PFAS screening work",
         "weight": 8,
-        "signals": ["pfas", "perfluoro", "polyfluoro"]
+        "signals": [
+          "pfas",
+          "perfluoro",
+          "polyfluoro"
+        ]
       }
     ],
     "industry_profiles": {
@@ -462,7 +479,35 @@
         "iso 17025",
         "nabl"
       ]
-    }
+    },
+    "blocked_inbox_words": [
+      "investor",
+      "media",
+      "press",
+      "newsroom",
+      "careers",
+      "jobs",
+      "recruitment",
+      "webmaster",
+      "postmaster",
+      "abuse",
+      "noreply",
+      "no-reply",
+      "pr@",
+      "ir@"
+    ],
+    "large_company_signals": [
+      "fortune 500",
+      "multinational",
+      "worldwide",
+      "around the world",
+      "leading global",
+      "global leader",
+      "global supplier",
+      "billion",
+      "global pharmaceutical company",
+      "our global team"
+    ]
   },
   "discovery": {
     "provider": "duckduckgo",
