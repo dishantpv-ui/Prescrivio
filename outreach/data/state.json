@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_run": "2026-12-17T23:23:13+05:30",
-  "last_reply_check": "2026-12-17T23:22:49+05:30",
+  "last_run": "2026-12-17T23:33:10+05:30",
+  "last_reply_check": "2026-12-17T23:33:03+05:30",
   "sent": {
     "2026-11-29": 7,
     "2026-11-30": 15,
@@ -19,31 +19,32 @@
     "2026-12-13": 15,
     "2026-12-14": 10,
     "2026-12-15": 15,
-    "2026-12-16": 15
+    "2026-12-16": 15,
+    "2026-12-17": 15
   },
   "processed_ids": [
+    "<6b101e27.590e9ade.16028d.e058.GMR@mx.google.com>",
+    "<6b16b639.11fc6910.c1ed9.a95f.GMR@mx.google.com>",
+    "<CAKJxBh2AOynu+CGBrda3=miV7aAdk3NLo9wXC_DSi6R912vuKA@mail.gmail.com>",
+    "<6b212cec.8aa3cd3b.32b4be.0cc0SMTPIN_ADDED_MISSING@mx.google.com>",
     "<6b1d50d0.40c975ab.330c8c.2b24.GMR@mx.google.com>",
     "<02C9F885F2234469822A3A41E8B48B9A1DD7F6A9C4A3@ADVICE.BLACKMORES.COM.AU>",
-    "<6b216197.d86bb85c.51dc7.2b7b.GMR@mx.google.com>",
-    "<6b182589.02d7aa27.28275f.b4a3.GMR@mx.google.com>",
-    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>",
-    "<6b23601f.8254ca6f.1411bd.9d53.GMR@mx.google.com>",
     "<6b1d5107.c55d9ff1.13bc00.085b.GMR@mx.google.com>",
-    "<CAPBEZQ__3goGco15aGJ53uXZOL2PWONLkrnZWC=GbhXvcLpfgQ@mail.gmail.com>",
-    "<feabcf5f1f7347c7a380a244eebbcef3@PAWPR05MB9845.eurprd05.prod.outlook.com>",
-    "<6b182b43.f357cdc0.297983.0001.GMR@mx.google.com>",
-    "<6b101e67.124775e6.193ffd.43e4.GMR@mx.google.com>",
-    "<6b16b639.11fc6910.c1ed9.a95f.GMR@mx.google.com>",
-    "<6b1eacaa.a6cbb81e.2ac168.40db.GMR@mx.google.com>",
+    "<6b2406a1.6f65273d.224ff3.04d3.GMR@mx.google.com>",
     "<6b1aa3b2.71540585.299f99.1358.GMR@mx.google.com>",
     "<6b12ccbc.08b71b9a.30e7a2.4934.GMR@mx.google.com>",
-    "<6b212cec.8aa3cd3b.32b4be.0cc0SMTPIN_ADDED_MISSING@mx.google.com>",
-    "<CAKJxBh2AOynu+CGBrda3=miV7aAdk3NLo9wXC_DSi6R912vuKA@mail.gmail.com>",
+    "<CAPBEZQ__3goGco15aGJ53uXZOL2PWONLkrnZWC=GbhXvcLpfgQ@mail.gmail.com>",
+    "<feabcf5f1f7347c7a380a244eebbcef3@PAWPR05MB9845.eurprd05.prod.outlook.com>",
     "<6b212cef.6ebbcfbc.1a7975.670e.GMR@mx.google.com>",
-    "<6b101e27.590e9ade.16028d.e058.GMR@mx.google.com>",
-    "<6b2406a1.6f65273d.224ff3.04d3.GMR@mx.google.com>",
+    "<6b216197.d86bb85c.51dc7.2b7b.GMR@mx.google.com>",
+    "<6b182b43.f357cdc0.297983.0001.GMR@mx.google.com>",
     "<6b1aa39b.a2f2386f.a12c1.f0ce.GMR@mx.google.com>",
-    "<6b22a81b.2381a73d.d0705.0357.GMR@mx.google.com>"
+    "<6b22a81b.2381a73d.d0705.0357.GMR@mx.google.com>",
+    "<6b1eacaa.a6cbb81e.2ac168.40db.GMR@mx.google.com>",
+    "<6b101e67.124775e6.193ffd.43e4.GMR@mx.google.com>",
+    "<6b182589.02d7aa27.28275f.b4a3.GMR@mx.google.com>",
+    "<6b23601f.8254ca6f.1411bd.9d53.GMR@mx.google.com>",
+    "<5708D584F10842ABA5F902FA234BCB741DD805E4CAED@ADVICE.BLACKMORES.COM.AU>"
   ],
   "suppression": [
     {
@@ -250,10 +251,11 @@
       ]
     },
     "contact@btllc.solutions": {
-      "last_at": "2026-12-01T19:58:05+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:03+05:30",
+      "last_subject": "Biopharma Technology LLC - a lab you do not have to hire",
       "message_ids": [
-        "<179613528199.1874.1854293283963580115@gmail.com>"
+        "<179613528199.1874.1854293283963580115@gmail.com>",
+        "<179753045852.7064.11784463971976000123@gmail.com>"
       ]
     },
     "contact@injectcare.com": {
@@ -293,10 +295,11 @@
       ]
     },
     "contact@upperton.com": {
-      "last_at": "2026-12-01T19:58:31+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:35+05:30",
+      "last_subject": "Upperton - one lab for the whole study",
       "message_ids": [
-        "<179613530728.1874.13325969485460060658@gmail.com>"
+        "<179613530728.1874.13325969485460060658@gmail.com>",
+        "<179753049173.7064.17390233122155732039@gmail.com>"
       ]
     },
     "customer.services@galen-pharma.com": {
@@ -448,10 +451,11 @@
       ]
     },
     "info@alborbiotech.com": {
-      "last_at": "2026-12-02T19:03:47+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:32:19+05:30",
+      "last_subject": "Albor Biotech - overflow capacity, quietly",
       "message_ids": [
-        "<179621842046.1438.15917403974603143790@gmail.com>"
+        "<179621842046.1438.15917403974603143790@gmail.com>",
+        "<179753053568.7064.12285243373449520846@gmail.com>"
       ]
     },
     "info@alrightmed.com": {
@@ -498,10 +502,11 @@
       ]
     },
     "info@argonautms.com": {
-      "last_at": "2026-12-01T19:58:13+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:20+05:30",
+      "last_subject": "Argonaut Manufacturing Services - one lab for the whole study",
       "message_ids": [
-        "<179613528953.1874.13662343881962211919@gmail.com>"
+        "<179613528953.1874.13662343881962211919@gmail.com>",
+        "<179753047643.7064.165659038547533703@gmail.com>"
       ]
     },
     "info@arlok.com": {
@@ -534,10 +539,11 @@
       ]
     },
     "info@bharatagrochem.com": {
-      "last_at": "2026-12-02T19:03:36+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:32:34+05:30",
+      "last_subject": "Bharat Agro Chem - formulation and stability capacity",
       "message_ids": [
-        "<179621841135.1438.9475285051623741298@gmail.com>"
+        "<179621841135.1438.9475285051623741298@gmail.com>",
+        "<179753055099.7064.560936688126410090@gmail.com>"
       ]
     },
     "info@bharavipharmaceuticals.com": {
@@ -548,10 +554,11 @@
       ]
     },
     "info@biobostonconsulting.com": {
-      "last_at": "2026-12-01T19:58:23+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:27+05:30",
+      "last_subject": "BioBoston Consulting - - overflow analytical capacity",
       "message_ids": [
-        "<179613529793.1874.15464088828422588774@gmail.com>"
+        "<179613529793.1874.15464088828422588774@gmail.com>",
+        "<179753048447.7064.18387926725917338930@gmail.com>"
       ]
     },
     "info@bioresearchpartner.com": {
@@ -627,10 +634,11 @@
       ]
     },
     "info@evotec.com": {
-      "last_at": "2026-12-02T19:03:56+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:32:26+05:30",
+      "last_subject": "Evotec Website (English) - extra bench capacity for your pipeline",
       "message_ids": [
-        "<179621843123.1438.13224329906604122466@gmail.com>"
+        "<179621843123.1438.13224329906604122466@gmail.com>",
+        "<179753054367.7064.16627759519085868404@gmail.com>"
       ]
     },
     "info@extractus.co.uk": {
@@ -705,10 +713,11 @@
       ]
     },
     "info@huatengbiotech.com": {
-      "last_at": "2026-12-02T19:04:07+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:32:11+05:30",
+      "last_subject": "HuaTeng Biotechnology - extra bench capacity for your pipeline",
       "message_ids": [
-        "<179621844054.1438.14320017860938990108@gmail.com>"
+        "<179621844054.1438.14320017860938990108@gmail.com>",
+        "<179753052737.7064.9120086177232120878@gmail.com>"
       ]
     },
     "info@ittslabs.com": {
@@ -783,10 +792,11 @@
       ]
     },
     "info@mai-cdmo.com": {
-      "last_at": "2026-12-02T19:03:09+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:33:06+05:30",
+      "last_subject": "MAI CDMO Network - overflow capacity, quietly",
       "message_ids": [
-        "<179621838475.1438.14035310418195977559@gmail.com>"
+        "<179621838475.1438.14035310418195977559@gmail.com>",
+        "<179753058351.7091.7657684862224819810@gmail.com>"
       ]
     },
     "info@medcentpharma.com": {
@@ -1069,10 +1079,11 @@
       ]
     },
     "info@validationassociates.com": {
-      "last_at": "2026-12-01T19:58:38+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:49+05:30",
+      "last_subject": "Validation Associates - one lab for the whole study",
       "message_ids": [
-        "<179613531549.1874.16370126486234429040@gmail.com>"
+        "<179613531549.1874.16370126486234429040@gmail.com>",
+        "<179753050626.7064.1781054295925753353@gmail.com>"
       ]
     },
     "info@vasishtapharma.com": {
@@ -1219,10 +1230,11 @@
       ]
     },
     "mwatson@eliteformulations.com": {
-      "last_at": "2026-12-02T19:03:00+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:56+05:30",
+      "last_subject": "Elite Formulations - a lab you do not have to hire",
       "message_ids": [
-        "<179621837471.1438.18000293222438852906@gmail.com>"
+        "<179621837471.1438.18000293222438852906@gmail.com>",
+        "<179753051356.7064.3756456741109663138@gmail.com>"
       ]
     },
     "nina.qin@vantagegrp.com": {
@@ -1254,10 +1266,11 @@
       ]
     },
     "pharmasolutions@pharm-int.com": {
-      "last_at": "2026-12-01T19:58:54+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:12+05:30",
+      "last_subject": "pharm-int - a lab you do not have to hire",
       "message_ids": [
-        "<179613533073.1874.10649281448374282019@gmail.com>"
+        "<179613533073.1874.10649281448374282019@gmail.com>",
+        "<179753046755.7064.9019546209640868103@gmail.com>"
       ]
     },
     "phillips@spearpharma.com": {
@@ -1311,10 +1324,11 @@
       ]
     },
     "requestinfo@cgmpvalidation.com": {
-      "last_at": "2026-12-01T19:59:02+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:31:42+05:30",
+      "last_subject": "cGMP Validation LLC - one lab for the whole study",
       "message_ids": [
-        "<179613533840.1874.8422711512763580626@gmail.com>"
+        "<179613533840.1874.8422711512763580626@gmail.com>",
+        "<179753049931.7064.9512512632418115954@gmail.com>"
       ]
     },
     "saisarvabiotech@gmail.com": {
@@ -1383,10 +1397,11 @@
       ]
     },
     "sandoz.b2b@sandoz.com": {
-      "last_at": "2026-12-02T19:04:41+05:30",
-      "last_subject": "",
+      "last_at": "2026-12-17T23:32:03+05:30",
+      "last_subject": "Sandoz - extra bench capacity for your pipeline",
       "message_ids": [
-        "<179621847544.1438.350722981528093475@gmail.com>"
+        "<179621847544.1438.350722981528093475@gmail.com>",
+        "<179753052033.7064.7871691437394831725@gmail.com>"
       ]
     },
     "service@genericspecialties.com": {
@@ -1606,6 +1621,13 @@
       ],
       "last_subject": "",
       "last_at": "2026-12-16T20:38:52+05:30"
+    },
+    "customerservice@mimedx.com": {
+      "message_ids": [
+        "<179753045117.7064.6428056769658654377@gmail.com>"
+      ],
+      "last_subject": "",
+      "last_at": "2026-12-17T23:30:54+05:30"
     }
   },
   "runs": [
@@ -3403,6 +3425,56 @@
         "search 'virtual pharmaceutical company development partner contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/",
         "search 'niche pharmaceutical company co-development partnership contact us': duckduckgo search failed: no results parsed from https://lite.duckduckgo.com/lite/"
       ]
+    },
+    {
+      "at": "2026-12-17T23:32:42+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 1,
+        "followed_up": 13,
+        "booking_emails": 0,
+        "sends": 14,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-17T23:33:14+05:30",
+      "mode": "live",
+      "counts": {
+        "discovered": 0,
+        "enriched": 0,
+        "qualified": 0,
+        "seeded": 0,
+        "contacted": 0,
+        "followed_up": 1,
+        "booking_emails": 0,
+        "sends": 1,
+        "needs_contact": 0,
+        "interested": 0,
+        "booked": 0,
+        "declined": 0,
+        "unsubscribed": 0,
+        "bounces": 0,
+        "auto_replies": 0,
+        "later": 0,
+        "replies": 0,
+        "unclear": 0
+      },
+      "errors": []
     }
   ],
   "discovery_offset": 8,
